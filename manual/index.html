@@ -7,16 +7,16 @@
 <meta name="description" content="Manual de marca da GestOdonto: essência, logo, cores, tipografia, grafismo, aplicações e tom de voz.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Manual em capítulos. Midnight e marfim como base, champagne só no ponto e nos destaques, o Arco como grafismo */
 :root{
   --midnight:#0A2540; --slate:#1A3A5C; --champagne:#C9A961; --ivory:#FAF8F3; --sand:#F5F2EA; --ceu:#8FB6DC; --noite:#061A30;
   --bg:#FFFFFF; --surface:#FAF8F3; --fg:#0A2540; --muted:#4F6378; --line:#E6E1D6; --chip:#F1ECE1;
   --accent-text:#1A3A5C; --gold-text:#8A6D2C; --link:#1A3A5C;
-  --f-title:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
-  --f-body:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,sans-serif;
-  --f-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --f-title:"Fraunces",Georgia,serif;
+  --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#061A30; --surface:#0C2440; --fg:#F2EEE5; --muted:#A9B8C8; --line:#1E3A58; --chip:#12304F;
@@ -26,7 +26,7 @@
   --accent-text:#8FB6DC; --gold-text:#D9BE80; --link:#8FB6DC; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{font-family:var(--f-title);font-weight:700;line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1,h2,h3,h4{font-family:var(--f-title);font-weight:500;line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
 p{margin:0} a{color:var(--link)} img{max-width:100%}
 .wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .prose{max-width:66ch;display:grid;gap:14px;color:var(--muted)}
@@ -39,7 +39,7 @@ p.prose{display:block}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
 .rules{display:grid;gap:12px;padding:0;margin:0;list-style:none}
 .rules li{display:grid;grid-template-columns:26px 1fr;gap:10px;color:var(--muted)}
-.rules li b{font:700 .85rem var(--f-title);color:var(--gold-text);padding-top:3px}
+.rules li b{font:500 .85rem var(--f-mono);color:var(--gold-text);padding-top:3px}
 .rules strong{color:var(--fg)}
 .pending{display:inline-block;font-size:.72rem;font-weight:700;background:#C9A96126;color:var(--fg);border:1px solid #C9A96199;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:2px}
 
@@ -62,7 +62,7 @@ nav.toc a:hover,nav.toc a:focus-visible{background:var(--chip);color:var(--fg);o
 /* capítulos */
 section.ch{padding-block:80px;border-bottom:1px solid var(--line)}
 .ch-head{display:grid;gap:12px;margin-bottom:36px}
-.eyebrow{font-family:var(--f-title);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:700}
+.eyebrow{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:500}
 .ch h2{font-size:clamp(1.9rem,4vw,2.6rem)}
 .ch h3{font-size:1.2rem;margin-bottom:6px}
 .panel{border-radius:14px;display:grid;place-items:center;padding:40px 24px;min-height:220px;position:relative;overflow:hidden}
@@ -75,7 +75,7 @@ section.ch{padding-block:80px;border-bottom:1px solid var(--line)}
 .p-mid{background:#0A2540}.p-slate{background:#1A3A5C}.p-champ{background:#C9A961}.p-ceu{background:#8FB6DC}
 
 /* essência */
-.quote{color:var(--fg);font-family:var(--f-title);font-size:clamp(1.4rem,3vw,2rem);line-height:1.25;font-weight:700}
+.quote{color:var(--fg);font-family:var(--f-title);font-size:clamp(1.4rem,3vw,2rem);line-height:1.25;font-weight:500}
 .quote em{font-style:normal;color:var(--gold-text)}
 .attrs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .attrs span{background:var(--chip);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:500}
@@ -86,19 +86,19 @@ section.ch{padding-block:80px;border-bottom:1px solid var(--line)}
 .anat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
 .anat .card b{display:block;font-family:var(--f-title);font-size:1.05rem;margin-bottom:6px}
 .anat .card p{color:var(--muted);font-size:.93rem}
-.anat .num{font:800 .8rem var(--f-title);color:var(--gold-text);letter-spacing:.1em;display:block;margin-bottom:10px}
+.anat .num{font:500 .8rem var(--f-mono);color:var(--gold-text);letter-spacing:.1em;display:block;margin-bottom:10px}
 
 /* proteção */
 .clear{position:relative;display:inline-block;padding:44px;border:1.5px dashed var(--champagne);background:#fff;border-radius:6px;max-width:100%}
 .clear img{width:min(440px,62vw);display:block}
-.clear .x{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--midnight);color:#FAF8F3;font:700 .8rem var(--f-title);display:grid;place-items:center}
+.clear .x{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--midnight);color:#FAF8F3;font:600 .8rem var(--f-body);display:grid;place-items:center}
 .minis{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end}
 .minis figure{margin:0;display:grid;gap:8px;justify-items:start;font-size:.8rem;color:var(--muted)}
 .minis .box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;place-items:center}
 
 /* cores */
 .swatch{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
-.swatch .chipc{height:140px;padding:16px;display:flex;align-items:flex-end;font-family:var(--f-title);font-weight:700;font-size:1.15rem}
+.swatch .chipc{height:140px;padding:16px;display:flex;align-items:flex-end;font-family:var(--f-title);font-weight:500;font-size:1.15rem}
 .swatch .data{padding:16px;display:grid;gap:4px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
 .swatch .data b{font-family:var(--f-body);font-size:.95rem;color:var(--fg)}
 .swatch .role{font-family:var(--f-body);font-size:.82rem;margin-top:6px;color:var(--muted)}
@@ -112,14 +112,14 @@ th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
 th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
 tr:last-child td{border-bottom:none}
 td.num{font-variant-numeric:tabular-nums;font-weight:600}
-.pair{display:inline-flex;align-items:center;justify-content:center;width:64px;height:34px;border-radius:6px;font:700 .95rem var(--f-title);border:1px solid var(--line)}
+.pair{display:inline-flex;align-items:center;justify-content:center;width:64px;height:34px;border-radius:6px;font:600 .95rem var(--f-body);border:1px solid var(--line)}
 .ok{color:#15803D;font-weight:600}.no{color:#B91C1C;font-weight:600}.mid{color:#A16207;font-weight:600}
 :root[data-theme="dark"] .ok{color:#4ADE80}:root[data-theme="dark"] .no{color:#F87171}:root[data-theme="dark"] .mid{color:#FACC15}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok{color:#4ADE80}:root:not([data-theme="light"]) .no{color:#F87171}:root:not([data-theme="light"]) .mid{color:#FACC15}}
 
 /* tipografia */
-.spec{font-family:var(--f-title);font-weight:800;font-size:clamp(3.5rem,9vw,6rem);line-height:1;color:var(--fg)}
-.spec span{font-weight:500}
+.spec{font-family:var(--f-title);font-weight:500;letter-spacing:-.02em;font-size:clamp(3.5rem,9vw,6rem);line-height:1;color:var(--fg)}
+.spec span{font-weight:400;color:var(--gold-text)}
 .weights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:18px 12px;margin-top:24px}
 .wt span{font-family:var(--f-title);font-size:2rem;line-height:1.1;display:block}
 .wt small{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -245,12 +245,12 @@ footer img{width:170px}
 
 <section class="ch" id="logo"><div class="wrap">
   <div class="ch-head"><span class="eyebrow">02 · Logo</span><h2>Símbolo, nome e o ponto</h2>
-    <p class="prose">O logo junta três partes que nunca se separam na versão principal.<span class="pending">Reconstruído a partir do favicon do site. Trocar pelos arquivos oficiais</span></p></div>
+    <p class="prose">O logo junta três partes que nunca se separam na versão principal.</p></div>
   <div class="panel p-ivory" style="min-height:260px"><img src="/brand/gestodonto-horizontal-dark.svg" alt="Logo GestOdonto horizontal"></div>
   <div class="anat" style="margin-top:20px">
-    <div class="card"><span class="num">01</span><b>O dente</b><p>Forma limpa, de traço único, com as raízes abertas. Representa o cuidado clínico, o centro de tudo que a clínica faz.</p></div>
+    <div class="card"><span class="num">01</span><b>O dente no círculo</b><p>Forma limpa, com as raízes abertas, dentro de um círculo de traço fino. Representa o cuidado clínico, o centro de tudo que a clínica faz.</p></div>
     <div class="card"><span class="num">02</span><b>O ponto champagne</b><p>É o lembrete que chegou, a consulta confirmada, o paciente que veio. O único elemento dourado do logo e a assinatura da marca.</p></div>
-    <div class="card"><span class="num">03</span><b>GestOdonto</b><p>“Gest” em ExtraBold e “Odonto” em Medium. A gestão vem primeiro e com peso, a odontologia completa o nome com leveza.</p></div>
+    <div class="card"><span class="num">03</span><b>GestOdonto</b><p>Em Fraunces: “Gest” em Medium e “Odonto” em Regular, que vira champagne na versão sobre fundo escuro. A gestão vem primeiro e com peso, a odontologia completa o nome com leveza.</p></div>
   </div>
 </div></section>
 
@@ -267,8 +267,8 @@ footer img{width:170px}
   <div class="grid g4">
     <div><div class="panel p-white" style="min-height:180px"><img class="s" src="/brand/gestodonto-symbol-dark.svg" alt="Ícone Midnight"></div><div class="cap"><b>Ícone de app</b><span>Fundo Midnight</span></div></div>
     <div><div class="panel p-mid" style="min-height:180px"><img class="s" src="/brand/gestodonto-symbol-light.svg" alt="Ícone marfim"></div><div class="cap"><b>Ícone invertido</b><span>Fundo marfim</span></div></div>
-    <div><div class="panel p-ivory" style="min-height:180px"><img class="s" src="/brand/gestodonto-dente-dark.svg" alt="Dente Midnight"></div><div class="cap"><b>Dente solto</b><span>Sobre claro</span></div></div>
-    <div><div class="panel p-slate" style="min-height:180px"><img class="s" src="/brand/gestodonto-dente-light.svg" alt="Dente marfim"></div><div class="cap"><b>Dente solto</b><span>Sobre escuro</span></div></div>
+    <div><div class="panel p-ivory" style="min-height:180px"><img class="s" src="/brand/gestodonto-dente-dark.svg" alt="Dente Midnight"></div><div class="cap"><b>Símbolo</b><span>Sobre claro</span></div></div>
+    <div><div class="panel p-slate" style="min-height:180px"><img class="s" src="/brand/gestodonto-dente-light.svg" alt="Dente marfim"></div><div class="cap"><b>Símbolo</b><span>Sobre escuro</span></div></div>
   </div>
 </div></section>
 
@@ -313,24 +313,24 @@ footer img{width:170px}
 </div></section>
 
 <section class="ch" id="tipografia"><div class="wrap">
-  <div class="ch-head"><span class="eyebrow">06 · Tipografia</span><h2>Plus Jakarta Sans</h2>
-    <p class="prose">Uma família só, do título ao texto do sistema. Geométrica e arejada, lê bem em tela pequena e tem números claros para agenda e financeiro. Gratuita no Google Fonts.<span class="pending">Confirmar com a fonte do site oficial</span></p></div>
+  <div class="ch-head"><span class="eyebrow">06 · Tipografia</span><h2>Fraunces, Inter e JetBrains Mono</h2>
+    <p class="prose">As mesmas três famílias do site. Fraunces, uma serifa calorosa, assina o logo e os títulos. Inter cuida do texto e da interface do sistema, com leitura fácil em tela pequena. JetBrains Mono aparece em números, horários e rótulos técnicos. Todas gratuitas no Google Fonts.</p></div>
   <div class="spec">Gest<span>Odonto</span></div>
   <div class="weights">
-    <div class="wt"><span style="font-weight:400">Aa</span><small>Regular 400 · textos</small></div>
-    <div class="wt"><span style="font-weight:500">Aa</span><small>Medium 500 · “Odonto”, interface</small></div>
-    <div class="wt"><span style="font-weight:600">Aa</span><small>SemiBold 600 · botões, rótulos</small></div>
-    <div class="wt"><span style="font-weight:700">Aa</span><small>Bold 700 · títulos</small></div>
-    <div class="wt"><span style="font-weight:800">Aa</span><small>ExtraBold 800 · “Gest”, números</small></div>
+    <div class="wt"><span style="font-weight:400">Aa</span><small>Fraunces 400 · “Odonto”, citações</small></div>
+    <div class="wt"><span style="font-weight:500">Aa</span><small>Fraunces 500 · “Gest”, títulos</small></div>
+    <div class="wt"><span style="font:400 2rem/1.1 var(--f-body)">Aa</span><small>Inter 400 · textos</small></div>
+    <div class="wt"><span style="font:600 2rem/1.1 var(--f-body)">Aa</span><small>Inter 600 · botões, interface</small></div>
+    <div class="wt"><span style="font:500 2rem/1.1 var(--f-mono)">08:30</span><small>JetBrains Mono · números, horários</small></div>
   </div>
   <p class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ÁÉÍÓÚÂÊÔÃÕÇ R$ % · 08:30 · 14/03</p>
   <h3 style="margin:44px 0 8px">Escala</h3>
   <div class="scale">
-    <div class="row"><span class="meta">Display · 56/60 · 800</span><span style="font:800 clamp(2rem,5vw,3.5rem)/1.07 var(--f-title)">Agenda cheia.</span></div>
-    <div class="row"><span class="meta">Título · 36/42 · 700</span><span style="font:700 clamp(1.6rem,3.4vw,2.25rem)/1.17 var(--f-title)">Prontuário em dia</span></div>
-    <div class="row"><span class="meta">Subtítulo · 22/30 · 600</span><span style="font:600 1.375rem/1.36 var(--f-title)">Financeiro no controle, sem planilha paralela</span></div>
-    <div class="row"><span class="meta">Texto · 16/26 · 400</span><span>A equipe sabe o que foi agendado, atendido, cobrado e registrado sem procurar em vários lugares.</span></div>
-    <div class="row"><span class="meta">Legenda · 13/18 · 600</span><span style="font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Teste grátis por 7 dias · sem cartão</span></div>
+    <div class="row"><span class="meta">Display · Fraunces 56/60 · 500</span><span style="font:500 clamp(2rem,5vw,3.5rem)/1.07 var(--f-title)">Agenda cheia.</span></div>
+    <div class="row"><span class="meta">Título · Fraunces 36/42 · 500</span><span style="font:500 clamp(1.6rem,3.4vw,2.25rem)/1.17 var(--f-title)">Prontuário em dia</span></div>
+    <div class="row"><span class="meta">Subtítulo · Inter 22/30 · 600</span><span style="font:600 1.375rem/1.36 var(--f-body)">Financeiro no controle, sem planilha paralela</span></div>
+    <div class="row"><span class="meta">Texto · Inter 16/26 · 400</span><span>A equipe sabe o que foi agendado, atendido, cobrado e registrado sem procurar em vários lugares.</span></div>
+    <div class="row"><span class="meta">Legenda · JetBrains Mono 13/18</span><span style="font-family:var(--f-mono);font-size:.8125rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Teste grátis por 7 dias · sem cartão</span></div>
   </div>
 </div></section>
 
@@ -438,11 +438,11 @@ footer img{width:170px}
 <section class="ch" id="ficha" style="border-bottom:none"><div class="wrap">
   <div class="ch-head"><span class="eyebrow">11 · Ficha técnica</span><h2>Resumo e próximos passos</h2></div>
   <dl class="spec-list">
-    <div><dt>Logo</dt><dd>Dente + ponto champagne + “GestOdonto” (Gest 800, Odonto 500). Arquivos em <a href="/brand/gestodonto-horizontal-dark.svg">/brand</a>: horizontal clara e escura, ícone e dente solto, em SVG.</dd></div>
+    <div><dt>Logo</dt><dd>Dente no círculo + ponto champagne + “GestOdonto” em Fraunces (Gest 500, Odonto 400). Arquivos em <a href="/brand/gestodonto-horizontal-dark.svg">/brand</a>, iguais aos oficiais do site, com o texto convertido em curvas: horizontal clara e escura, ícone de app e símbolo, em SVG e PNG.</dd></div>
     <div><dt>Cores</dt><dd>Midnight #0A2540 · Slate #1A3A5C · Champagne #C9A961 · Marfim #FAF8F3 · Areia #F5F2EA · Céu #8FB6DC · Noite #061A30</dd></div>
-    <div><dt>Tipografia</dt><dd>Plus Jakarta Sans (Google Fonts), pesos 400 a 800.</dd></div>
+    <div><dt>Tipografia</dt><dd>Fraunces (logo e títulos), Inter (texto e interface) e JetBrains Mono (números), todas no Google Fonts.</dd></div>
     <div><dt>Grafismo</dt><dd>O Arco: 16 pontos em arcada, um em champagne.</dd></div>
-    <div><dt>Pendências</dt><dd>Substituir os arquivos de logo pelos oficiais do site; confirmar a fonte usada no site; registrar a marca no INPI (classes 9 e 42).</dd></div>
+    <div><dt>Pendências</dt><dd>Registrar a marca no INPI (classes 9 e 42).</dd></div>
     <div><dt>Veja também</dt><dd><a href="/enxoval">Enxoval da marca</a> · <a href="/estrutura">Mapa estratégico</a></dd></div>
   </dl>
 </div></section>
