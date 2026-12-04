@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GestOdonto · Enxoval da marca</title>
+<meta name="description" content="Enxoval da marca GestOdonto: uniformes, papelaria, brindes, sinalização e eventos com o sistema visual do Arco.">
+<meta property="og:title" content="GestOdonto · Enxoval da marca">
+<meta property="og:image" content="/enxoval/img/equipe-polo.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#061A30;--mid:#0A2540;--slate:#1A3A5C;--ink:#F2EEE5;--mute:#A9B8C8;--gold:#C9A961;--ceu:#8FB6DC;--line:rgba(255,255,255,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+header{position:fixed;inset:0 0 auto;z-index:20;backdrop-filter:blur(14px);background:rgba(6,26,48,.62);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+header img{height:26px;display:block}
+header nav{display:flex;gap:26px;font-size:15px;font-weight:600;color:var(--mute)}
+header nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;background:var(--gold);color:var(--mid);box-shadow:0 10px 40px rgba(201,169,97,.18);white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.22);box-shadow:none}
+.hero{padding:140px 0 10px;background:radial-gradient(ellipse at 75% 0%,rgba(143,182,220,.14),transparent 60%)}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 46px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.eyebrow:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+h1{font-size:clamp(42px,7vw,100px);line-height:.98;font-weight:800;letter-spacing:-.035em;margin:18px 0 22px;max-width:15ch}
+.gold{color:var(--gold)}
+.lead{font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:var(--mute);max-width:58ch}
+section.blk{padding:110px 0 30px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+h2{font-size:clamp(34px,4.4vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.025em;margin-top:14px}
+.head p{max-width:46ch;color:var(--mute);font-size:17px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.card{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:#0B2038;cursor:zoom-in;grid-column:span 6;aspect-ratio:1024/701}
+.card.w12{grid-column:span 12;aspect-ratio:2.2/1}
+.card.w4{grid-column:span 4}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card .tag{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.card .tag b{flex:none;font-size:17px;font-weight:700;background:rgba(6,26,48,.66);backdrop-filter:blur(10px);padding:9px 15px;border-radius:999px;border:1px solid var(--line)}
+.card .tag span{font-size:13px;color:#DCE4EC;background:rgba(6,26,48,.55);backdrop-filter:blur(10px);padding:7px 12px;border-radius:999px;max-width:60%;text-align:right}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.spec{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))}
+.spec h3{font-size:17px;font-weight:700;margin-bottom:6px}.spec p{font-size:14.5px;color:var(--mute);line-height:1.55}
+.spec i{display:block;width:10px;height:10px;border-radius:50%;background:var(--gold);margin-bottom:14px}
+.cta{margin:120px auto 0;border-radius:32px;padding:70px 56px;position:relative;overflow:hidden;background:var(--mid);border:1px solid var(--line)}
+.cta svg{position:absolute;right:-60px;bottom:-140px;width:min(720px,90%);z-index:0}
+.cta>*:not(svg){position:relative;z-index:1}
+.cta h2{max-width:16ch}
+.cta p{color:#C9D5E1;margin:16px 0 28px;max-width:52ch;font-size:18px;line-height:1.55}
+.note{margin-top:28px;font-size:13.5px;color:var(--mute);max-width:70ch;line-height:1.6}
+footer{padding:60px 0 50px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:28px}
+footer a:hover{color:#fff}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(3,12,24,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:88vh;border-radius:18px;box-shadow:0 30px 120px rgba(0,0,0,.6)}
+.lb button{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:22px;cursor:pointer}
+.lb .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--mute);font-size:15px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.dot{opacity:.25;transition:opacity .5s}.dot.on{opacity:1}
+@media (max-width:900px){header nav{display:none}.card,.card.w4{grid-column:span 12}.card.w12{aspect-ratio:1024/701}.specs{grid-template-columns:1fr 1fr}.cta{padding:48px 24px}}
+@media (max-width:520px){.specs{grid-template-columns:1fr}.card .tag span{display:none}header .btn{padding:10px 16px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card img{transition:none}.dot{opacity:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="/manual" aria-label="GestOdonto: manual de marca"><img src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto"></a>
+<nav><a href="#uniformes">Uniformes</a><a href="#papelaria">Papelaria</a><a href="#brindes">Brindes</a><a href="#sinalizacao">Sinalização</a><a href="#eventos">Eventos</a></nav>
+<a class="btn" href="https://wa.me/5562996410568" target="_blank" rel="noopener">Falar no WhatsApp</a></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">Enxoval da marca</div>
+<h1>A GestOdonto inteira, <span class="gold">no mesmo cuidado.</span></h1>
+<p class="lead">Uniformes, papelaria, brindes, sinalização e eventos com a identidade da GestOdonto. Midnight, marfim e um ponto champagne: a mesma calma que o sistema leva para a rotina da clínica.</p>
+<div class="ctas"><a class="btn" href="#uniformes">Ver os uniformes</a><a class="btn ghost" href="/manual">Abrir o manual de marca</a></div>
+<a class="card w12 rv" data-full="/enxoval/img/equipe-polo.jpg"><img src="/enxoval/img/equipe-polo.jpg" alt="Equipe GestOdonto com polos azul-marinho e logo no peito"><div class="tag"><b>Equipe GestOdonto</b><span>Polo Midnight com logo bordado</span></div></a>
+</div></section>
+
+<section class="blk" id="uniformes"><div class="wrap">
+<div class="head rv"><div><div class="eyebrow">Uniformes</div><h2>Quem veste<br><span class="gold">a marca.</span></h2></div>
+<p>Peças em Midnight com o logo em marfim, e o jaleco branco com o logo em azul, para quem vai a campo nas clínicas.</p></div>
+<div class="grid">
+<a class="card rv" data-full="/enxoval/img/jaleco.jpg"><img loading="lazy" src="/enxoval/img/jaleco-sm.jpg" alt="Jaleco branco com logo GestOdonto bordado em azul"><div class="tag"><b>Jaleco</b><span>Branco, logo bordado no peito</span></div></a>
+<a class="card rv" data-full="/enxoval/img/scrub.jpg"><img loading="lazy" src="/enxoval/img/scrub-sm.jpg" alt="Assistente em consultório vestindo scrub azul-marinho GestOdonto"><div class="tag"><b>Scrub</b><span>Para implantação e treinamento nas clínicas</span></div></a>
+<a class="card rv" data-full="/enxoval/img/camiseta.jpg"><img loading="lazy" src="/enxoval/img/camiseta-sm.jpg" alt="Camiseta azul-marinho com logo GestOdonto grande"><div class="tag"><b>Camiseta</b><span>Silk marfim com ponto champagne</span></div></a>
+<a class="card rv" data-full="/enxoval/img/moletom.jpg"><img loading="lazy" src="/enxoval/img/moletom-sm.jpg" alt="Moletom azul-marinho com logo GestOdonto"><div class="tag"><b>Moletom</b><span>Capuz e bolso canguru</span></div></a>
+</div></div></section>
+
+<section class="blk" id="papelaria"><div class="wrap">
+<div class="head rv"><div><div class="eyebrow">Papelaria institucional</div><h2>Primeira impressão<br><span class="gold">organizada.</span></h2></div>
+<p>Papel timbrado, envelope, cartões e pasta de proposta. Marfim e Midnight, com um fio champagne no rodapé.</p></div>
+<div class="grid">
+<a class="card rv" data-full="/enxoval/img/papelaria.jpg"><img loading="lazy" src="/enxoval/img/papelaria-sm.jpg" alt="Papel timbrado, envelope e cartões de visita GestOdonto"><div class="tag"><b>Timbrado, envelope e cartões</b><span>A4, DL e 85×55 mm</span></div></a>
+<a class="card rv" data-full="/enxoval/img/pasta.jpg"><img loading="lazy" src="/enxoval/img/pasta-sm.jpg" alt="Pasta de proposta azul-marinho GestOdonto sobre a mesa"><div class="tag"><b>Pasta e proposta</b><span>Para reuniões de implantação</span></div></a>
+</div></div></section>
+
+<section class="blk" id="brindes"><div class="wrap">
+<div class="head rv"><div><div class="eyebrow">Brindes</div><h2>A marca que<br><span class="gold">fica na clínica.</span></h2></div>
+<p>Objetos que a recepção usa todo dia e um kit de boas-vindas para cada clínica que vira cliente.</p></div>
+<div class="grid">
+<a class="card w12 rv" data-full="/enxoval/img/kit-boas-vindas.jpg"><img loading="lazy" src="/enxoval/img/kit-boas-vindas-sm.jpg" alt="Caixa de boas-vindas GestOdonto com caderno, caneta, caneca e cartão"><div class="tag"><b>Kit de boas-vindas</b><span>Caderno, caneta, caneca e cartão para a clínica nova</span></div></a>
+<a class="card rv" data-full="/enxoval/img/caneca-garrafa.jpg"><img loading="lazy" src="/enxoval/img/caneca-garrafa-sm.jpg" alt="Caneca marfim e garrafa térmica azul-marinho GestOdonto"><div class="tag"><b>Caneca e garrafa</b><span>Cerâmica marfim e inox Midnight</span></div></a>
+<a class="card rv" data-full="/enxoval/img/ecobag.jpg"><img loading="lazy" src="/enxoval/img/ecobag-sm.jpg" alt="Ecobag de algodão cru com logo GestOdonto"><div class="tag"><b>Ecobag</b><span>Algodão cru, logo grande</span></div></a>
+</div></div></section>
+
+<section class="blk" id="sinalizacao"><div class="wrap">
+<div class="head rv"><div><div class="eyebrow">Sinalização</div><h2>Onde a GestOdonto<br><span class="gold">recebe.</span></h2></div>
+<p>Parede Midnight com letras em relevo marfim e o ponto em dourado escovado.</p></div>
+<div class="grid">
+<a class="card w12 rv" data-full="/enxoval/img/recepcao.jpg"><img loading="lazy" src="/enxoval/img/recepcao-sm.jpg" alt="Recepção GestOdonto com logo em letras 3D na parede azul"><div class="tag"><b>Recepção</b><span>Letras em relevo e balcão marfim com madeira</span></div></a>
+</div></div></section>
+
+<section class="blk" id="eventos"><div class="wrap">
+<div class="head rv"><div><div class="eyebrow">Eventos</div><h2>A marca<br><span class="gold">nos congressos.</span></h2></div>
+<p>Estande e roll-ups para feiras e congressos de odontologia, com o Arco de pontos e o ponto champagne.</p></div>
+<div class="grid">
+<a class="card w12 rv" data-full="/enxoval/img/estande.jpg"><img loading="lazy" src="/enxoval/img/estande-sm.jpg" alt="Estande GestOdonto em feira de odontologia"><div class="tag"><b>Estande</b><span>Feiras e congressos de odontologia</span></div></a>
+<a class="card rv" data-full="/enxoval/img/rollup.jpg"><img loading="lazy" src="/enxoval/img/rollup-sm.jpg" alt="Dois banners roll-up GestOdonto, um azul e um marfim"><div class="tag"><b>Roll-up</b><span>Versões Midnight e marfim</span></div></a>
+</div></div></section>
+
+<section class="blk" id="detalhes"><div class="wrap">
+<div class="head rv"><div><div class="eyebrow">O sistema por trás</div><h2>Uma calma só,<br><span class="gold">todas as peças.</span></h2></div></div>
+<div class="specs rv">
+<div class="spec"><i></i><h3>O Arco</h3><p>Dezesseis pontos em arcada, como horários da agenda. Um deles é champagne: o paciente que veio.</p></div>
+<div class="spec"><i></i><h3>Cores</h3><p>Midnight #0A2540 como base, Marfim #FAF8F3 no fundo claro e Champagne #C9A961 só no destaque.</p></div>
+<div class="spec"><i></i><h3>Tipografia</h3><p>Plus Jakarta Sans em toda a família, do ExtraBold de “Gest” ao Regular dos textos.</p></div>
+<div class="spec"><i></i><h3>Logo</h3><p>Dente de traço único, ponto champagne e “GestOdonto”. Regras completas no <a href="/manual" style="text-decoration:underline">manual</a>.</p></div>
+</div>
+<div class="cta rv">
+<svg viewBox="0 0 680 340" aria-hidden="true" id="arco"><g fill="#1A3A5C"><circle class="dot" cx="60" cy="300" r="9"/><circle class="dot" cx="72" cy="240" r="9"/><circle class="dot" cx="94" cy="184" r="9"/><circle class="dot" cx="126" cy="134" r="9"/><circle class="dot" cx="166" cy="92" r="9"/><circle class="dot" cx="212" cy="60" r="9"/><circle class="dot" cx="262" cy="38" r="9"/><circle class="dot" cx="314" cy="27" r="9"/><circle class="dot" cx="366" cy="27" r="9"/><circle class="dot" cx="418" cy="38" r="9"/><circle class="dot" cx="468" cy="60" r="9"/><circle class="dot" cx="514" cy="92" r="9"/><circle class="dot" cx="554" cy="134" r="9"/><circle class="dot" cx="586" cy="184" r="9"/><circle class="dot" cx="608" cy="240" r="9"/></g><circle class="dot" cx="620" cy="300" r="13" fill="#C9A961"/></svg>
+<div class="eyebrow">Para a sua clínica</div><h2>Agenda cheia começa <span class="gold">com a casa organizada.</span></h2>
+<p>Teste a GestOdonto por 7 dias, sem cartão e sem fidelidade. A gente importa a sua planilha e confere com você.</p>
+<a class="btn" href="https://wa.me/5562996410568" target="_blank" rel="noopener">Quero testar</a></div>
+<p class="note">Mockups gerados por IA para visualizar o enxoval, com o logo reconstruído a partir do símbolo do site. Antes de produzir qualquer peça, aplicar os arquivos oficiais do logo e conferir com o fornecedor.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>GestOdonto · Gestão para clínicas odontológicas · Goiânia, GO</span><span><a href="/manual">Manual de marca</a> · <a href="https://www.instagram.com/gestodonto.com.br/" target="_blank" rel="noopener">@gestodonto.com.br</a></span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada"><button aria-label="Fechar">×</button><img alt=""><div class="cap"></div></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.cap');
+document.querySelectorAll('.card').forEach(c=>{c.setAttribute('tabindex','0');c.setAttribute('role','button');const open=()=>{li.src=c.dataset.full;li.alt=c.querySelector('img').alt;lc.textContent=c.querySelector('b').textContent;lb.classList.add('on')};c.addEventListener('click',open);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+lb.addEventListener('click',e=>{if(e.target!==li)lb.classList.remove('on')});addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// Arco: os pontos acendem em sequência, como horários confirmados; o último é champagne
+const dots=[...document.querySelectorAll('#arco .dot')],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(still){dots.forEach(d=>d.classList.add('on'))}else{let i=0;setInterval(()=>{if(i<dots.length){dots[i].classList.add('on');i++}else{dots.forEach(d=>d.classList.remove('on'));i=0}},380)}
+</script>
+</body>
+</html>
