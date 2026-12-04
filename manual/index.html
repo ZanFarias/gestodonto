@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Manual de Marca GestOdonto</title>
+<meta name="description" content="Manual de marca da GestOdonto: essência, logo, cores, tipografia, grafismo, aplicações e tom de voz.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Manual em capítulos. Midnight e marfim como base, champagne só no ponto e nos destaques, o Arco como grafismo */
+:root{
+  --midnight:#0A2540; --slate:#1A3A5C; --champagne:#C9A961; --ivory:#FAF8F3; --sand:#F5F2EA; --ceu:#8FB6DC; --noite:#061A30;
+  --bg:#FFFFFF; --surface:#FAF8F3; --fg:#0A2540; --muted:#4F6378; --line:#E6E1D6; --chip:#F1ECE1;
+  --accent-text:#1A3A5C; --gold-text:#8A6D2C; --link:#1A3A5C;
+  --f-title:"Fraunces",Georgia,serif;
+  --f-body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#061A30; --surface:#0C2440; --fg:#F2EEE5; --muted:#A9B8C8; --line:#1E3A58; --chip:#12304F;
+  --accent-text:#8FB6DC; --gold-text:#D9BE80; --link:#8FB6DC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#061A30; --surface:#0C2440; --fg:#F2EEE5; --muted:#A9B8C8; --line:#1E3A58; --chip:#12304F;
+  --accent-text:#8FB6DC; --gold-text:#D9BE80; --link:#8FB6DC; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-title);font-weight:500;line-height:1.12;text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0} a{color:var(--link)} img{max-width:100%}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.prose{max-width:66ch;display:grid;gap:14px;color:var(--muted)}
+p.prose{display:block}
+.prose strong{color:var(--fg);font-weight:600}
+.grid{display:grid;gap:20px}.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.rules{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.rules li{display:grid;grid-template-columns:26px 1fr;gap:10px;color:var(--muted)}
+.rules li b{font:500 .85rem var(--f-mono);color:var(--gold-text);padding-top:3px}
+.rules strong{color:var(--fg)}
+.pending{display:inline-block;font-size:.72rem;font-weight:700;background:#C9A96126;color:var(--fg);border:1px solid #C9A96199;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+
+/* capa */
+.hero{background:var(--midnight);color:#FAF8F3;position:relative;overflow:hidden}
+.hero .arco{position:absolute;right:-120px;top:-40px;width:min(760px,90vw);opacity:.9;pointer-events:none}
+.hero .wrap{position:relative;padding-block:96px 76px;display:grid;gap:34px}
+.hero .logo{width:min(560px,90%)}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem)}
+.hero h1 span{color:var(--champagne)}
+.hero p{max-width:52ch;font-size:1.06rem;color:#D3DCE6}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#B7C5D4}
+
+/* navegação */
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav.toc a{flex:none;text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--chip);color:var(--fg);outline:none}
+
+/* capítulos */
+section.ch{padding-block:80px;border-bottom:1px solid var(--line)}
+.ch-head{display:grid;gap:12px;margin-bottom:36px}
+.eyebrow{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);font-weight:500}
+.ch h2{font-size:clamp(1.9rem,4vw,2.6rem)}
+.ch h3{font-size:1.2rem;margin-bottom:6px}
+.panel{border-radius:14px;display:grid;place-items:center;padding:40px 24px;min-height:220px;position:relative;overflow:hidden}
+.panel img{width:min(100%,400px)}
+.panel img.s{width:96px}
+.cap{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.cap b{color:var(--fg);font-weight:600}
+.p-white{background:#fff;border:1px solid var(--line)}
+.p-ivory{background:#FAF8F3;border:1px solid var(--line)}
+.p-mid{background:#0A2540}.p-slate{background:#1A3A5C}.p-champ{background:#C9A961}.p-ceu{background:#8FB6DC}
+
+/* essência */
+.quote{color:var(--fg);font-family:var(--f-title);font-size:clamp(1.4rem,3vw,2rem);line-height:1.25;font-weight:500}
+.quote em{font-style:normal;color:var(--gold-text)}
+.attrs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.attrs span{background:var(--chip);border-radius:999px;padding:6px 14px;font-size:.85rem;font-weight:500}
+.ponto{display:grid;place-items:center;min-height:280px;border-radius:14px;background:var(--midnight)}
+.ponto img{width:150px}
+
+/* anatomia */
+.anat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.anat .card b{display:block;font-family:var(--f-title);font-size:1.05rem;margin-bottom:6px}
+.anat .card p{color:var(--muted);font-size:.93rem}
+.anat .num{font:500 .8rem var(--f-mono);color:var(--gold-text);letter-spacing:.1em;display:block;margin-bottom:10px}
+
+/* proteção */
+.clear{position:relative;display:inline-block;padding:44px;border:1.5px dashed var(--champagne);background:#fff;border-radius:6px;max-width:100%}
+.clear img{width:min(440px,62vw);display:block}
+.clear .x{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--midnight);color:#FAF8F3;font:600 .8rem var(--f-body);display:grid;place-items:center}
+.minis{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end}
+.minis figure{margin:0;display:grid;gap:8px;justify-items:start;font-size:.8rem;color:var(--muted)}
+.minis .box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;place-items:center}
+
+/* cores */
+.swatch{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+.swatch .chipc{height:140px;padding:16px;display:flex;align-items:flex-end;font-family:var(--f-title);font-weight:500;font-size:1.15rem}
+.swatch .data{padding:16px;display:grid;gap:4px;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.swatch .data b{font-family:var(--f-body);font-size:.95rem;color:var(--fg)}
+.swatch .role{font-family:var(--f-body);font-size:.82rem;margin-top:6px;color:var(--muted)}
+.copy{background:none;border:1px solid var(--line);border-radius:6px;color:var(--fg);font:600 .75rem var(--f-body);padding:4px 10px;cursor:pointer;justify-self:start;margin-top:6px}
+.copy:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.ratio{display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.ratio div{display:flex;align-items:center;padding:0 12px;font-size:.75rem;font-weight:600;white-space:nowrap;overflow:hidden}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:560px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;font-weight:600}
+.pair{display:inline-flex;align-items:center;justify-content:center;width:64px;height:34px;border-radius:6px;font:600 .95rem var(--f-body);border:1px solid var(--line)}
+.ok{color:#15803D;font-weight:600}.no{color:#B91C1C;font-weight:600}.mid{color:#A16207;font-weight:600}
+:root[data-theme="dark"] .ok{color:#4ADE80}:root[data-theme="dark"] .no{color:#F87171}:root[data-theme="dark"] .mid{color:#FACC15}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ok{color:#4ADE80}:root:not([data-theme="light"]) .no{color:#F87171}:root:not([data-theme="light"]) .mid{color:#FACC15}}
+
+/* tipografia */
+.spec{font-family:var(--f-title);font-weight:500;letter-spacing:-.02em;font-size:clamp(3.5rem,9vw,6rem);line-height:1;color:var(--fg)}
+.spec span{font-weight:400;color:var(--gold-text)}
+.weights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:18px 12px;margin-top:24px}
+.wt span{font-family:var(--f-title);font-size:2rem;line-height:1.1;display:block}
+.wt small{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.glyphs{font-size:1rem;color:var(--muted);word-break:break-all;margin-top:12px}
+.scale .row{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.scale .row:last-child{border-bottom:none}
+.scale .meta{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+@media (max-width:560px){.scale .row{grid-template-columns:1fr;gap:4px}}
+
+/* grafismo */
+.gfx{border-radius:14px;overflow:hidden;aspect-ratio:16/9;display:grid;place-items:center;position:relative}
+.gfx svg{width:100%;height:100%;display:block}
+
+/* aplicações */
+.app{background:#F5F2EA;border-radius:14px;padding:20px;display:grid;gap:16px;color:#0A2540;border:1px solid var(--line)}
+.app-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:10px;padding:12px 16px;flex-wrap:wrap}
+.app-bar img{width:170px}
+.app-bar nav{display:flex;gap:16px;font-size:.8rem;font-weight:600;color:#4F6378;flex-wrap:wrap}
+.app-bar nav span:first-child{color:#0A2540}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.kpi{background:#fff;border-radius:10px;padding:14px}
+.kpi small{display:block;font-size:.7rem;color:#4F6378;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.kpi b{font-family:var(--f-title);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.kpi .up{color:#15803D;font-size:.78rem;font-weight:600}
+.agenda{background:#fff;border-radius:10px;padding:14px;display:grid;gap:8px}
+.slot{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;font-size:.85rem;padding:8px 10px;border-radius:8px;background:#FAF8F3}
+.slot time{font-weight:700;font-variant-numeric:tabular-nums;color:#4F6378}
+.slot .st{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.st.ok2{background:#E3EEF8;color:#1A3A5C}.st.gold{background:#F3EAD3;color:#6B5320}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 .9rem var(--f-body);border-radius:10px;padding:11px 18px;border:2px solid transparent}
+.btn.pri{background:#0A2540;color:#FAF8F3}
+.btn.cta{background:#C9A961;color:#0A2540}
+.btn.sec{background:transparent;border-color:#0A2540;color:#0A2540}
+.post{aspect-ratio:1/1;border-radius:14px;color:#FAF8F3;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:#0A2540;position:relative;overflow:hidden}
+.post svg.arc{position:absolute;right:-30%;bottom:-25%;width:110%;opacity:.95}
+.post>*:not(svg){position:relative}
+.post h4{font-size:clamp(1.4rem,3.2vw,2rem)}
+.post h4 span{color:#C9A961}
+.post img{width:170px}
+.bcard{aspect-ratio:85/55;border-radius:12px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.bcard.front{display:grid;place-items:center;background:#0A2540}
+.bcard.front img{width:66%}
+.bcard.back{background:#FAF8F3;border:1px solid var(--line);color:#0A2540;font-size:.78rem}
+.bcard.back b{font-family:var(--f-title);font-size:1.05rem;display:block}
+.bcard.back img{width:140px}
+.zap{background:#E9E4DA;border-radius:14px;padding:18px;display:grid;gap:10px;color:#0A2540}
+.zap .bub{background:#fff;border-radius:10px 10px 10px 2px;padding:12px 14px;max-width:88%;font-size:.9rem;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.zap .bub small{display:block;color:#7A8796;font-size:.7rem;text-align:right;margin-top:4px}
+.zap .me{justify-self:end;background:#DCEAF6;border-radius:10px 10px 2px 10px}
+.zap .head{display:flex;gap:10px;align-items:center;font-weight:700;font-size:.9rem}
+.zap .head img{width:34px;border-radius:8px}
+
+/* incorretos */
+.wrong .panel{min-height:170px}
+.wrong .panel img{width:220px}
+.wrong .tag{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:.85rem;color:var(--muted)}
+.wrong .tag i{flex:none;width:20px;height:20px;border-radius:50%;background:#DC2626;color:#fff;font:700 .7rem/20px var(--f-body);text-align:center;font-style:normal}
+
+/* voz */
+.voice{display:grid;gap:10px}
+.voice .do,.voice .dont{border-radius:10px;padding:14px 16px;font-size:.92rem}
+.voice .do{background:color-mix(in srgb,#15803D 10%,var(--surface));border:1px solid color-mix(in srgb,#15803D 30%,var(--line))}
+.voice .dont{background:color-mix(in srgb,#DC2626 8%,var(--surface));border:1px solid color-mix(in srgb,#DC2626 25%,var(--line))}
+.voice small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;color:var(--muted)}
+
+/* ficha */
+.spec-list{margin:0}
+.spec-list div{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.spec-list div:last-child{border-bottom:none}
+.spec-list dt{font-weight:600}
+.spec-list dd{margin:0;color:var(--muted)}
+@media (max-width:560px){.spec-list div{grid-template-columns:1fr;gap:2px}}
+footer{padding-block:48px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer img{width:170px}
+.only-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .only-light{display:none}:root:not([data-theme="light"]) .only-dark{display:block}}
+:root[data-theme="dark"] .only-light{display:none}:root[data-theme="dark"] .only-dark{display:block}
+</style>
+</head>
+<body>
+
+<!-- Arco: arcada de 16 pontos. Um ponto champagne marca o paciente que veio. Reusado na capa, no grafismo e no post. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="arco">
+      <circle cx="60" cy="300" r="9"/><circle cx="72" cy="240" r="9"/><circle cx="94" cy="184" r="9"/><circle cx="126" cy="134" r="9"/>
+      <circle cx="166" cy="92" r="9"/><circle cx="212" cy="60" r="9"/><circle cx="262" cy="38" r="9"/><circle cx="314" cy="27" r="9"/>
+      <circle cx="366" cy="27" r="9"/><circle cx="418" cy="38" r="9"/><circle cx="468" cy="60" r="9"/><circle cx="514" cy="92" r="9"/>
+      <circle cx="554" cy="134" r="9"/><circle cx="586" cy="184" r="9"/><circle cx="608" cy="240" r="9"/><circle cx="620" cy="300" r="9"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="hero">
+  <svg class="arco" viewBox="0 0 680 340" aria-hidden="true"><use href="#arco" fill="#1A3A5C"/><circle cx="468" cy="60" r="13" fill="#C9A961"/></svg>
+  <div class="wrap">
+    <img class="logo" src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto">
+    <h1>Manual de Marca <span>GestOdonto</span></h1>
+    <p>Como a GestOdonto aparece no mundo: símbolo, cores, tipografia, grafismo, aplicações e jeito de falar. Um guia para o time, para fornecedores e para qualquer peça que leve o nome da marca.</p>
+    <div class="hero-meta"><span>Versão 1.0</span><span>Dezembro 2026</span><span>Gestão para clínicas odontológicas</span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Capítulos"><div class="wrap">
+  <a href="#essencia">Essência</a><a href="#logo">Logo</a><a href="#versoes">Versões</a><a href="#protecao">Proteção</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#grafismo">Grafismo</a><a href="#aplicacoes">Aplicações</a><a href="#incorreto">O que não fazer</a><a href="#voz">Voz</a><a href="#ficha">Ficha</a>
+</div></nav>
+
+<main>
+<section class="ch" id="essencia"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">01 · Essência</span><h2>O que a GestOdonto resolve</h2></div>
+  <div class="grid g2" style="align-items:center">
+    <div class="prose">
+      <p class="quote">Agenda cheia. Prontuário em dia. <em>Financeiro no controle.</em></p>
+      <p>A GestOdonto tira a gestão do caminho entre o dentista e o paciente. Agenda, pacientes, prontuário com odontograma, financeiro e WhatsApp num sistema só, para que tempo de consultório vire tempo de cadeira, não tempo de planilha.</p>
+      <p><strong>Propósito:</strong> clínica organizada, dentista tranquilo, paciente bem cuidado.</p>
+      <div class="attrs"><span>Calma</span><span>Precisa</span><span>Confiável</span><span>Próxima</span><span>Sem planilha paralela</span></div>
+    </div>
+    <div class="ponto"><img src="/brand/gestodonto-dente-light.svg" alt="Símbolo GestOdonto: dente marfim com ponto champagne"></div>
+  </div>
+</div></section>
+
+<section class="ch" id="logo"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">02 · Logo</span><h2>Símbolo, nome e o ponto</h2>
+    <p class="prose">O logo junta três partes que nunca se separam na versão principal.</p></div>
+  <div class="panel p-ivory" style="min-height:260px"><img src="/brand/gestodonto-horizontal-dark.svg" alt="Logo GestOdonto horizontal"></div>
+  <div class="anat" style="margin-top:20px">
+    <div class="card"><span class="num">01</span><b>O dente no círculo</b><p>Forma limpa, com as raízes abertas, dentro de um círculo de traço fino. Representa o cuidado clínico, o centro de tudo que a clínica faz.</p></div>
+    <div class="card"><span class="num">02</span><b>O ponto champagne</b><p>É o lembrete que chegou, a consulta confirmada, o paciente que veio. O único elemento dourado do logo e a assinatura da marca.</p></div>
+    <div class="card"><span class="num">03</span><b>GestOdonto</b><p>Em Fraunces: “Gest” em Medium e “Odonto” em Regular, que vira champagne na versão sobre fundo escuro. A gestão vem primeiro e com peso, a odontologia completa o nome com leveza.</p></div>
+  </div>
+</div></section>
+
+<section class="ch" id="versoes"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">03 · Versões</span><h2>Horizontal, símbolo e cores de aplicação</h2>
+    <p class="prose">Use a versão horizontal sempre que houver espaço. O símbolo isolado entra em ícone de app, avatar de rede social, favicon e carimbos pequenos.</p></div>
+  <div class="grid g2">
+    <div><div class="panel p-white"><img src="/brand/gestodonto-horizontal-dark.svg" alt="Logo em Midnight sobre branco"></div><div class="cap"><b>Principal</b><span>Midnight sobre branco ou marfim</span></div></div>
+    <div><div class="panel p-mid"><img src="/brand/gestodonto-horizontal-light.svg" alt="Logo em marfim sobre Midnight"></div><div class="cap"><b>Negativa</b><span>Marfim sobre Midnight</span></div></div>
+    <div><div class="panel p-slate"><img src="/brand/gestodonto-horizontal-light.svg" alt="Logo em marfim sobre Slate"></div><div class="cap"><b>Sobre Slate</b><span>Marfim, para variar o fundo escuro</span></div></div>
+    <div><div class="panel p-ceu"><img src="/brand/gestodonto-horizontal-dark.svg" alt="Logo em Midnight sobre Céu"></div><div class="cap"><b>Sobre Céu</b><span>Midnight, em peças leves e de produto</span></div></div>
+  </div>
+  <h3 style="margin:40px 0 16px">Símbolo isolado</h3>
+  <div class="grid g4">
+    <div><div class="panel p-white" style="min-height:180px"><img class="s" src="/brand/gestodonto-symbol-dark.svg" alt="Ícone Midnight"></div><div class="cap"><b>Ícone de app</b><span>Fundo Midnight</span></div></div>
+    <div><div class="panel p-mid" style="min-height:180px"><img class="s" src="/brand/gestodonto-symbol-light.svg" alt="Ícone marfim"></div><div class="cap"><b>Ícone invertido</b><span>Fundo marfim</span></div></div>
+    <div><div class="panel p-ivory" style="min-height:180px"><img class="s" src="/brand/gestodonto-dente-dark.svg" alt="Dente Midnight"></div><div class="cap"><b>Símbolo</b><span>Sobre claro</span></div></div>
+    <div><div class="panel p-slate" style="min-height:180px"><img class="s" src="/brand/gestodonto-dente-light.svg" alt="Dente marfim"></div><div class="cap"><b>Símbolo</b><span>Sobre escuro</span></div></div>
+  </div>
+</div></section>
+
+<section class="ch" id="protecao"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">04 · Proteção</span><h2>Espaço livre e tamanho mínimo</h2>
+    <p class="prose">A área de proteção é a altura do <strong>ponto champagne multiplicada por quatro</strong> (chamada de “x”) em todos os lados. Nada entra nesse espaço: texto, borda de página ou outra marca.</p></div>
+  <div class="clear"><img src="/brand/gestodonto-horizontal-dark.svg" alt="Logo com área de proteção">
+    <span class="x" style="left:7px;top:7px">x</span><span class="x" style="right:7px;top:7px">x</span><span class="x" style="left:7px;bottom:7px">x</span><span class="x" style="right:7px;bottom:7px">x</span></div>
+  <h3 style="margin:40px 0 16px">Tamanho mínimo</h3>
+  <div class="minis">
+    <figure><div class="box"><img src="/brand/gestodonto-horizontal-dark.svg" alt="" style="width:120px"></div><figcaption>Horizontal: 120 px ou 25 mm</figcaption></figure>
+    <figure><div class="box"><img src="/brand/gestodonto-symbol-dark.svg" alt="" style="width:24px"></div><figcaption>Ícone: 24 px ou 6 mm</figcaption></figure>
+    <figure><div class="box"><img src="/brand/gestodonto-symbol-dark.svg" alt="" style="width:16px"></div><figcaption>Favicon: 16 px</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="ch" id="cores"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">05 · Cores</span><h2>Midnight, marfim e um toque de champagne</h2>
+    <p class="prose">A paleta vem do próprio site da GestOdonto. O azul profundo transmite confiança clínica, o marfim deixa tudo leve e o champagne aparece pouco, só onde há algo para celebrar.</p></div>
+  <div class="grid g3" id="swatches"></div>
+  <h3 style="margin:44px 0 12px">Proporção de uso</h3>
+  <div class="ratio" aria-label="Proporção de uso das cores">
+    <div style="flex:45;background:#FAF8F3;color:#0A2540">Marfim 45%</div>
+    <div style="flex:30;background:#0A2540;color:#FAF8F3">Midnight 30%</div>
+    <div style="flex:12;background:#1A3A5C;color:#FAF8F3">Slate 12%</div>
+    <div style="flex:8;background:#8FB6DC;color:#0A2540">Céu 8%</div>
+    <div style="flex:5;background:#C9A961;color:#0A2540">5%</div>
+  </div>
+  <p class="prose" style="margin-top:12px">Champagne é tempero: o ponto do logo, um número de destaque, o botão de ação mais importante da tela. Se aparece em tudo, deixa de significar alguma coisa.</p>
+  <h3 style="margin:44px 0 12px">Contraste para leitura</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Combinação</th><th>Amostra</th><th>Contraste</th><th>Uso</th></tr></thead>
+    <tbody>
+      <tr><td>Midnight sobre Marfim</td><td><span class="pair" style="background:#FAF8F3;color:#0A2540">Aa</span></td><td class="num">14,6 : 1</td><td class="ok">Qualquer texto</td></tr>
+      <tr><td>Marfim sobre Midnight</td><td><span class="pair" style="background:#0A2540;color:#FAF8F3">Aa</span></td><td class="num">14,6 : 1</td><td class="ok">Qualquer texto</td></tr>
+      <tr><td>Marfim sobre Slate</td><td><span class="pair" style="background:#1A3A5C;color:#FAF8F3">Aa</span></td><td class="num">11,0 : 1</td><td class="ok">Qualquer texto</td></tr>
+      <tr><td>Midnight sobre Céu</td><td><span class="pair" style="background:#8FB6DC;color:#0A2540">Aa</span></td><td class="num">7,3 : 1</td><td class="ok">Qualquer texto</td></tr>
+      <tr><td>Midnight sobre Champagne</td><td><span class="pair" style="background:#C9A961;color:#0A2540">Aa</span></td><td class="num">6,9 : 1</td><td class="ok">Botões e selos</td></tr>
+      <tr><td>Champagne sobre Midnight</td><td><span class="pair" style="background:#0A2540;color:#C9A961">Aa</span></td><td class="num">6,9 : 1</td><td class="ok">Títulos e números</td></tr>
+      <tr><td>Champagne sobre Marfim</td><td><span class="pair" style="background:#FAF8F3;color:#C9A961">Aa</span></td><td class="num">2,1 : 1</td><td class="no">Nunca para texto</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="ch" id="tipografia"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">06 · Tipografia</span><h2>Fraunces, Inter e JetBrains Mono</h2>
+    <p class="prose">As mesmas três famílias do site. Fraunces, uma serifa calorosa, assina o logo e os títulos. Inter cuida do texto e da interface do sistema, com leitura fácil em tela pequena. JetBrains Mono aparece em números, horários e rótulos técnicos. Todas gratuitas no Google Fonts.</p></div>
+  <div class="spec">Gest<span>Odonto</span></div>
+  <div class="weights">
+    <div class="wt"><span style="font-weight:400">Aa</span><small>Fraunces 400 · “Odonto”, citações</small></div>
+    <div class="wt"><span style="font-weight:500">Aa</span><small>Fraunces 500 · “Gest”, títulos</small></div>
+    <div class="wt"><span style="font:400 2rem/1.1 var(--f-body)">Aa</span><small>Inter 400 · textos</small></div>
+    <div class="wt"><span style="font:600 2rem/1.1 var(--f-body)">Aa</span><small>Inter 600 · botões, interface</small></div>
+    <div class="wt"><span style="font:500 2rem/1.1 var(--f-mono)">08:30</span><small>JetBrains Mono · números, horários</small></div>
+  </div>
+  <p class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ÁÉÍÓÚÂÊÔÃÕÇ R$ % · 08:30 · 14/03</p>
+  <h3 style="margin:44px 0 8px">Escala</h3>
+  <div class="scale">
+    <div class="row"><span class="meta">Display · Fraunces 56/60 · 500</span><span style="font:500 clamp(2rem,5vw,3.5rem)/1.07 var(--f-title)">Agenda cheia.</span></div>
+    <div class="row"><span class="meta">Título · Fraunces 36/42 · 500</span><span style="font:500 clamp(1.6rem,3.4vw,2.25rem)/1.17 var(--f-title)">Prontuário em dia</span></div>
+    <div class="row"><span class="meta">Subtítulo · Inter 22/30 · 600</span><span style="font:600 1.375rem/1.36 var(--f-body)">Financeiro no controle, sem planilha paralela</span></div>
+    <div class="row"><span class="meta">Texto · Inter 16/26 · 400</span><span>A equipe sabe o que foi agendado, atendido, cobrado e registrado sem procurar em vários lugares.</span></div>
+    <div class="row"><span class="meta">Legenda · JetBrains Mono 13/18</span><span style="font-family:var(--f-mono);font-size:.8125rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Teste grátis por 7 dias · sem cartão</span></div>
+  </div>
+</div></section>
+
+<section class="ch" id="grafismo"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">07 · Grafismo</span><h2>O Arco: uma arcada que vira agenda</h2>
+    <p class="prose">Dezesseis pontos desenham uma arcada dentária. Cada ponto também é um horário da agenda. Um deles, em champagne, é o paciente que confirmou e veio. O Arco entra pela borda da peça, nunca inteiro no centro, e nunca compete com o logo.</p></div>
+  <div class="grid g2">
+    <div><div class="gfx" style="background:#0A2540"><svg viewBox="0 0 680 383" aria-label="Arco sobre Midnight"><g transform="translate(140,120)"><use href="#arco" fill="#1A3A5C"/><circle cx="468" cy="60" r="13" fill="#C9A961"/></g></svg></div><div class="cap"><b>Sobre Midnight</b><span>Pontos em Slate, destaque champagne</span></div></div>
+    <div><div class="gfx" style="background:#FAF8F3;border:1px solid var(--line)"><svg viewBox="0 0 680 383" aria-label="Arco sobre marfim"><g transform="translate(-160,150)"><use href="#arco" fill="#D9E4EF"/><circle cx="514" cy="92" r="13" fill="#C9A961"/></g></svg></div><div class="cap"><b>Sobre marfim</b><span>Pontos em Céu claro</span></div></div>
+  </div>
+  <h3 style="margin:40px 0 12px">Regras do Arco</h3>
+  <ul class="rules">
+    <li><b>1</b><span><strong>Sempre 16 pontos, sempre um champagne.</strong> Mais de um ponto dourado tira o sentido do destaque.</span></li>
+    <li><b>2</b><span><strong>Entra pela borda.</strong> Corte o Arco em um canto ou lateral, ocupando no máximo 60% da peça.</span></li>
+    <li><b>3</b><span><strong>Tom sobre tom.</strong> Os pontos ficam um degrau acima do fundo (Slate sobre Midnight, Céu claro sobre marfim) para não brigar com o texto.</span></li>
+    <li><b>4</b><span><strong>Pode animar.</strong> Em vídeo e no site, os pontos acendem em sequência, como horários sendo confirmados, e o último vira champagne.</span></li>
+  </ul>
+</div></section>
+
+<section class="ch" id="aplicacoes"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">08 · Aplicações</span><h2>A marca no dia a dia</h2></div>
+  <h3 style="margin-bottom:14px">Tela do sistema</h3>
+  <div class="app">
+    <div class="app-bar"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><nav><span>Agenda</span><span>Pacientes</span><span>Prontuário</span><span>Financeiro</span><span>WhatsApp</span></nav></div>
+    <div class="kpis">
+      <div class="kpi"><small>Consultas hoje</small><b>18</b></div>
+      <div class="kpi"><small>Confirmadas</small><b>15</b> <span class="up">83%</span></div>
+      <div class="kpi"><small>Faltas no mês</small><b>6%</b> <span class="up">▼ 9 pts</span></div>
+      <div class="kpi"><small>A receber</small><b>R$ 12,4 mil</b></div>
+    </div>
+    <div class="agenda">
+      <div class="slot"><time>08:30</time><span>Ana Souza · limpeza</span><span class="st ok2">Confirmada</span></div>
+      <div class="slot"><time>09:15</time><span>Carlos Lima · canal, sessão 2</span><span class="st gold">Chegou</span></div>
+      <div class="slot"><time>10:00</time><span>Juliana Rocha · avaliação</span><span class="st ok2">Lembrete enviado</span></div>
+    </div>
+    <div class="btns"><span class="btn pri">Nova consulta</span><span class="btn cta">Confirmar todos pelo WhatsApp</span><span class="btn sec">Abrir prontuário</span></div>
+  </div>
+  <p class="prose" style="margin-top:12px">Números e nomes ilustrativos. O botão principal é Midnight com texto marfim. O botão champagne é a ação de destaque e aparece no máximo uma vez por tela.</p>
+
+  <div class="grid g2" style="margin-top:36px">
+    <div>
+      <h3 style="margin-bottom:14px">Post para Instagram</h3>
+      <div class="post">
+        <svg class="arc" viewBox="0 0 680 340" aria-hidden="true"><use href="#arco" fill="#1A3A5C"/><circle cx="166" cy="92" r="13" fill="#C9A961"/></svg>
+        <img src="/brand/gestodonto-dente-light.svg" alt="" style="width:40px">
+        <h4>Cada falta custa uma cadeira vazia. <span>Lembrete no WhatsApp resolve.</span></h4>
+        <img src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto">
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">Cartão de visita</h3>
+      <div style="display:grid;gap:14px">
+        <div class="bcard front"><img src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto"></div>
+        <div class="bcard back"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div><b>[Nome Sobrenome]</b>[Cargo]<br>gestodonto.com.br · (62) 99641-0568<br>suporte@gestodonto.com.br</div></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">Lembrete no WhatsApp</h3>
+      <div class="zap">
+        <div class="head"><img src="/brand/gestodonto-symbol-dark.svg" alt="">Clínica Sorriso · via GestOdonto</div>
+        <div class="bub">Olá, Ana! Sua consulta é amanhã, quinta, às 08:30 com a Dra. Paula. Responda <b>1</b> para confirmar ou <b>2</b> para remarcar.<small>18:02</small></div>
+        <div class="bub me">1<small>18:05</small></div>
+        <div class="bub">Confirmado! Até amanhã. 🦷<small>18:05</small></div>
+      </div>
+      <p class="prose" style="margin-top:10px;font-size:.88rem">A mensagem leva o nome da clínica, não da GestOdonto. A marca aparece só na assinatura do perfil.</p>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px">Avatar e capa de redes</h3>
+      <div style="display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center">
+        <img src="/brand/gestodonto-symbol-dark.svg" alt="Avatar" style="width:110px;border-radius:50%">
+        <div class="panel p-mid" style="min-height:110px;padding:20px"><img src="/brand/gestodonto-horizontal-light.svg" alt="" style="width:min(100%,260px)"></div>
+      </div>
+      <p class="prose" style="margin-top:10px;font-size:.88rem">No avatar redondo, o ícone fica com folga: o dente ocupa no máximo 55% do círculo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="ch" id="incorreto"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">09 · Uso incorreto</span><h2>O que não fazer</h2></div>
+  <div class="grid g3 wrong">
+    <div><div class="panel p-white"><img src="/brand/gestodonto-horizontal-dark.svg" alt="" style="transform:scaleX(1.4)"></div><div class="tag"><i>✕</i>Não distorça nem achate o logo.</div></div>
+    <div><div class="panel p-white"><img src="/brand/gestodonto-horizontal-dark.svg" alt="" style="transform:rotate(-12deg)"></div><div class="tag"><i>✕</i>Não gire o logo.</div></div>
+    <div><div class="panel p-white"><img src="/brand/gestodonto-horizontal-dark.svg" alt="" style="filter:hue-rotate(150deg) saturate(4)"></div><div class="tag"><i>✕</i>Não troque as cores fora da paleta.</div></div>
+    <div><div class="panel p-champ"><img src="/brand/gestodonto-horizontal-light.svg" alt=""></div><div class="tag"><i>✕</i>Não use marfim sobre champagne: some.</div></div>
+    <div><div class="panel" style="background:linear-gradient(135deg,#ff6b6b,#4ecdc4,#ffe66d)"><img src="/brand/gestodonto-horizontal-dark.svg" alt=""></div><div class="tag"><i>✕</i>Não aplique sobre fundos coloridos ou fotos sem contraste.</div></div>
+    <div><div class="panel p-white"><img src="/brand/gestodonto-horizontal-dark.svg" alt="" style="filter:drop-shadow(6px 6px 3px rgba(0,0,0,.5))"></div><div class="tag"><i>✕</i>Não adicione sombra, contorno ou efeitos.</div></div>
+  </div>
+</div></section>
+
+<section class="ch" id="voz"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">10 · Tom de voz</span><h2>Direta, tranquila e prática</h2>
+    <p class="prose">A GestOdonto fala como uma gestora experiente que já viu a rotina de muitas clínicas: sem jargão de tecnologia, sem promessa milagrosa, com o vocabulário do consultório.</p></div>
+  <div class="grid g3">
+    <div class="card"><h3>Direta</h3><p class="prose" style="margin-bottom:14px">Frases curtas, um assunto por vez. Primeiro o que muda na rotina, depois o recurso.</p>
+      <div class="voice"><div class="do"><small>Assim</small>Confirme a agenda de amanhã em um clique.</div><div class="dont"><small>Não assim</small>Potencialize sua gestão com nossa solução inovadora de agendamento inteligente.</div></div></div>
+    <div class="card"><h3>Tranquila</h3><p class="prose" style="margin-bottom:14px">Reduz a ansiedade de quem vai trocar de sistema. Fala de risco zero, dados seguros e ajuda na migração.</p>
+      <div class="voice"><div class="do"><small>Assim</small>A gente importa sua planilha e confere com você antes de virar a chave.</div><div class="dont"><small>Não assim</small>Migre agora! Últimas vagas com desconto!</div></div></div>
+    <div class="card"><h3>Prática</h3><p class="prose" style="margin-bottom:14px">Números da clínica, não adjetivos. E transparente com o que o sistema não faz, como a IA que não diagnostica.</p>
+      <div class="voice"><div class="do"><small>Assim</small>Com 15% de faltas, sua clínica deixa cerca de R$ 8 mil na mesa por mês.</div><div class="dont"><small>Não assim</small>A IA mais avançada do mercado cuida dos seus pacientes por você.</div></div></div>
+  </div>
+  <h3 style="margin:40px 0 12px">Palavras da casa</h3>
+  <div class="attrs"><span>agenda cheia</span><span>prontuário em dia</span><span>sem planilha paralela</span><span>tempo de cadeira</span><span>confirmação</span><span>retorno</span><span>clínica organizada</span><span>teste grátis por 7 dias</span></div>
+</div></section>
+
+<section class="ch" id="ficha" style="border-bottom:none"><div class="wrap">
+  <div class="ch-head"><span class="eyebrow">11 · Ficha técnica</span><h2>Resumo e próximos passos</h2></div>
+  <dl class="spec-list">
+    <div><dt>Logo</dt><dd>Dente no círculo + ponto champagne + “GestOdonto” em Fraunces (Gest 500, Odonto 400). Arquivos em <a href="/brand/gestodonto-horizontal-dark.svg">/brand</a>, iguais aos oficiais do site, com o texto convertido em curvas: horizontal clara e escura, ícone de app e símbolo, em SVG e PNG.</dd></div>
+    <div><dt>Cores</dt><dd>Midnight #0A2540 · Slate #1A3A5C · Champagne #C9A961 · Marfim #FAF8F3 · Areia #F5F2EA · Céu #8FB6DC · Noite #061A30</dd></div>
+    <div><dt>Tipografia</dt><dd>Fraunces (logo e títulos), Inter (texto e interface) e JetBrains Mono (números), todas no Google Fonts.</dd></div>
+    <div><dt>Grafismo</dt><dd>O Arco: 16 pontos em arcada, um em champagne.</dd></div>
+    <div><dt>Pendências</dt><dd>Registrar a marca no INPI (classes 9 e 42).</dd></div>
+    <div><dt>Veja também</dt><dd><a href="/enxoval">Enxoval da marca</a> · <a href="/estrutura">Mapa estratégico</a></dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img class="only-light" src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto">
+  <img class="only-dark" src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto">
+  <span>Manual de Marca · v1.0 · Dezembro 2026</span>
+</div></footer>
+
+<script>
+var C=[
+ ['Midnight','#0A2540','10, 37, 64','Cor principal. Logo, títulos, botões e fundos de destaque.','#FAF8F3'],
+ ['Slate','#1A3A5C','26, 58, 92','Segundo azul. Cards escuros, gráficos e o Arco sobre Midnight.','#FAF8F3'],
+ ['Champagne','#C9A961','201, 169, 97','O ponto do logo e a ação de destaque. Até 5% da peça.','#0A2540'],
+ ['Marfim','#FAF8F3','250, 248, 243','Fundo principal. Mais quente e acolhedor que o branco puro.','#0A2540'],
+ ['Areia','#F5F2EA','245, 242, 234','Segundo fundo claro, para separar blocos.','#0A2540'],
+ ['Céu','#8FB6DC','143, 182, 220','Apoio leve: gráficos, estados e destaques no modo escuro.','#0A2540']
+];
+var el=document.getElementById('swatches');
+C.forEach(function(c){var d=document.createElement('div');d.className='swatch';
+ d.innerHTML='<div class="chipc" style="background:'+c[1]+';color:'+c[4]+'">'+c[0]+'</div><div class="data"><b>'+c[0]+'</b><span>HEX '+c[1]+'</span><span>RGB '+c[2]+'</span><span class="role">'+c[3]+'</span><button class="copy" type="button" data-hex="'+c[1]+'">Copiar HEX</button></div>';
+ el.appendChild(d)});
+el.addEventListener('click',function(e){var b=e.target.closest('.copy');if(!b)return;var h=b.dataset.hex;
+ (navigator.clipboard?navigator.clipboard.writeText(h):Promise.reject()).then(function(){b.textContent='Copiado!';setTimeout(function(){b.textContent='Copiar HEX'},1400)}).catch(function(){b.textContent=h})});
+</script>
+</body>
+</html>
