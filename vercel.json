@@ -67,6 +67,10 @@
       "dest": "/enxoval/index.html"
     },
     {
+      "src": "/eventos/?",
+      "dest": "/eventos/index.html"
+    },
+    {
       "src": "/estrutura/?",
       "dest": "/index.html"
     },
