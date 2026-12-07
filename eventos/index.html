@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de eventos 2027</title>
+<meta name="theme-color" content="#061a30">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE mapa comercial interno, mesmo formato do mapa de eventos da Trax
+   IDEA painel de rotas: Goiânia como base, linhas até cada cidade com congresso
+   PICTURE mapa do Brasil em SVG com cidades clicáveis e as regiões ao lado
+   COLOUR midnight #061a30/#0a2540, champagne #c9a961, azul #8fb6dc, ivory #faf8f3
+   TYPE Fraunces nos títulos, Inter no texto, JetBrains Mono nas marcas
+   LAYOUT topo fixo, hero com números, mapa + regiões, 6 apostas, agenda filtrável mês a mês, como ler */
+:root{
+  --champ:#c9a961;--champ-claro:#e2c98d;--azul:#8fb6dc;--slate:#1a3a5c;
+  --bg:#061a30;--bg2:#0a2540;--surface:rgba(255,255,255,.045);--surface2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.11);--fg:#faf8f3;--muted:#c9d4e3;--soft:#8ea3bd;
+  --ok:#7fd8a8;--warn:#f2c96b;
+  --grad:linear-gradient(100deg,#e2c98d 0%,#c9a961 45%,#8fb6dc 100%);
+  --r:20px;--max:1240px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;font-family:Fraunces,Georgia,serif;font-weight:600;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(16px,3vw)}
+.eyebrow{font:700 12px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--champ-claro);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--grad);border-radius:2px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.tnum{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:50;background:rgba(6,26,48,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.brand .logo{font:600 22px Fraunces,Georgia,serif;letter-spacing:-.01em}
+.brand .logo i{font-style:normal;color:var(--champ)}
+.brand .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700;padding-left:14px;border-left:1px solid var(--line);line-height:1.2}
+.nav{display:flex;gap:22px;font-size:14px;white-space:nowrap}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600}
+.nav a:hover{color:var(--fg)}
+@media (max-width:900px){.nav{display:none}}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:96px 0 72px}
+.hero .onda1{position:absolute;z-index:-3;inset:0;background:radial-gradient(900px 600px at 82% 18%,rgba(143,182,220,.28),transparent 65%),radial-gradient(700px 500px at 12% 100%,rgba(201,169,97,.18),transparent 70%),#0a2540}
+.hero .onda2{position:absolute;z-index:-2;inset:0;opacity:.6}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 0%,transparent 26%)}
+.hero h1{font-size:clamp(40px,6.2vw,76px);margin:20px 0 20px;max-width:900px}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);color:var(--muted);max-width:720px}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.stat{min-width:150px;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stat b{display:block;font:600 36px Fraunces,Georgia,serif;line-height:1}
+.stat span{font-size:13px;color:var(--soft);font-weight:600}
+.rota{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:700}
+.rota i{font-style:normal;color:var(--champ)}
+section.sec{padding:84px 0;border-top:1px solid var(--line);position:relative}
+.alt{background:radial-gradient(1000px 500px at 85% 0%,rgba(143,182,220,.14),transparent 60%),var(--bg2)}
+.sec-head{max-width:820px;margin-bottom:36px;display:flex;flex-direction:column;gap:12px}
+.sec-head h2{font-size:clamp(30px,4vw,46px)}
+.sec-head p{color:var(--muted);font-size:18px}
+.mapa-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:stretch}
+@media (max-width:980px){.mapa-grid{grid-template-columns:1fr}}
+.mapa-box{position:relative;border-radius:28px;border:1px solid var(--line);background:radial-gradient(600px 400px at 55% 45%,rgba(201,169,97,.10),transparent 70%),radial-gradient(500px 500px at 30% 80%,rgba(143,182,220,.14),transparent 70%),#04142a;overflow:hidden;min-height:520px}
+.mapa-box::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 85%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 85%)}
+.mapa-box svg{position:relative;display:block;width:100%;height:100%}
+.mapa-legenda{position:absolute;left:18px;bottom:16px;display:flex;gap:14px;font-size:12px;color:var(--soft);font-weight:700}
+.mapa-legenda span{display:inline-flex;align-items:center;gap:6px}
+.mapa-legenda i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.node{cursor:pointer;outline:none}
+.node .halo{transition:opacity .25s}
+.node:hover .halo,.node.on .halo,.node:focus-visible .halo{opacity:.55}
+.node text{font:700 12px Inter,sans-serif;fill:#dfe7f1;paint-order:stroke;stroke:#04142a;stroke-width:4px;pointer-events:none}
+.node.on text{fill:#fff}
+@keyframes pulso{0%{r:6;opacity:.8}100%{r:26;opacity:0}}
+.pulso{animation:pulso 2.4s ease-out infinite}
+.linha{stroke-dasharray:3 6;animation:flui 30s linear infinite}
+@keyframes flui{to{stroke-dashoffset:-400}}
+.regioes{display:flex;flex-direction:column;gap:10px}
+.reg{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,transform .2s}
+.reg:hover{border-color:rgba(201,169,97,.55);transform:translateX(3px)}
+.reg.on{border-color:var(--champ);background:linear-gradient(100deg,rgba(201,169,97,.16),rgba(143,182,220,.12))}
+.reg .n{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.reg.on .n{background:var(--grad);border-color:transparent;color:#061a30}
+.reg b{display:block;font-size:17px}
+.reg small{color:var(--soft);font-size:13px;font-weight:600}
+.reg .ct{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap;text-align:right}
+.reg .ct em{font-style:normal;color:var(--ok)}
+.top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:980px){.top-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.top-grid{grid-template-columns:1fr}}
+.pcard{position:relative;padding:24px;border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.pcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.pcard .rk{font:700 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--champ-claro);text-transform:uppercase}
+.pcard h3{font-size:22px}
+.pcard .meta{font-size:14px;color:var(--muted);font-weight:600}
+.pcard p{font-size:15px;color:var(--muted)}
+.pcard .acao{margin-top:auto;padding-top:8px;font-size:13px;font-weight:800;color:var(--fg)}
+.pcard .acao span{color:var(--champ-claro)}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px;padding:14px;border-radius:18px;border:1px solid var(--line);background:rgba(6,26,48,.7);position:sticky;top:74px;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.filtros label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-right:2px}
+.filtros select,.filtros input{font:inherit;font-size:16px;font-weight:600;color:var(--fg);background:#0a2540;border:1px solid var(--line);border-radius:999px;padding:8px 14px;outline:none;min-height:42px}
+.filtros select:focus,.filtros input:focus{border-color:var(--champ)}
+.filtros input{min-width:200px;flex:1}
+.filtros .cont{margin-left:auto;font-size:14px;color:var(--muted);font-weight:700}
+.btn{cursor:pointer;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);min-height:42px}
+.btn:hover{border-color:var(--champ)}
+.mes{margin-bottom:34px}
+.mes h3{font:700 14px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mes h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.mes h3 b{color:var(--fg)}
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.stats{display:grid;grid-template-columns:1fr 1fr}.stat{min-width:0}}
+@media (max-width:860px){.lista{grid-template-columns:1fr}.filtros{position:static}.filtros input{min-width:0;width:100%}.ev{grid-template-columns:64px 1fr;gap:12px;padding:14px}}
+.ev{display:grid;align-items:start;grid-template-columns:78px 1fr;gap:16px;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,transform .2s}
+.ev:hover{border-color:rgba(201,169,97,.45);transform:translateY(-2px)}
+.dt{border-radius:14px;background:linear-gradient(160deg,rgba(201,169,97,.24),rgba(143,182,220,.18));border:1px solid rgba(226,201,141,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 4px;line-height:1.05;min-height:78px}
+.dt b{font:600 21px Fraunces,Georgia,serif}
+.dt span{font:700 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--champ-claro);margin-top:4px}
+.dt.tbd{background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.22)}
+.dt.tbd b{font-size:15px}
+.ev h4{margin:0;font:600 19px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.ev .loc{font-size:14px;color:var(--muted);font-weight:600;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.st-confirmado{color:#0b2a1c;background:var(--ok);border-color:transparent}
+.chip.st-previsto{color:#2a1f00;background:var(--warn);border-color:transparent}
+.chip.st-a-confirmar{color:var(--fg);border-style:dashed}
+.chip.fit{color:#fff;background:rgba(201,169,97,.18);border-color:rgba(201,169,97,.5)}
+.ev p{font-size:14.5px;color:var(--muted)}
+.ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:10px 0 0;font-size:13.5px}
+.ev dt{color:var(--soft);font-weight:600}.ev dd{margin:0;color:var(--muted)}
+.ev .rod{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;font-weight:700}
+.ev .rod .ac{color:var(--fg)}
+.ev .rod .ac span{color:var(--champ-claro)}
+.ev .rod a{color:var(--soft);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
+.ev .rod a:hover{color:var(--fg);border-color:var(--champ)}
+.vazio{padding:40px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:18px}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.met{grid-template-columns:1fr}}
+.met div{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.met h3{font-size:19px;margin:10px 0 8px}
+.met p{font-size:15px;color:var(--muted)}
+.aviso{margin-top:24px;padding:16px 20px;border-radius:14px;background:rgba(201,169,97,.1);border:1px solid rgba(201,169,97,.4);font-size:15px;color:var(--muted)}
+.aviso b{color:var(--champ-claro)}
+footer{padding:40px 0 60px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer .logo{font:600 20px Fraunces,Georgia,serif}
+footer .logo i{font-style:normal;color:var(--champ)}
+footer p{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body id="topo">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo"><span class="logo">Gest<i>O</i>donto</span><span class="tag">Mapa de eventos<br>uso interno</span></a>
+    <nav class="nav">
+      <a href="#mapa">Mapa</a><a href="#prioridades">Prioridades</a><a href="#agenda">Agenda 2027</a><a href="#metodo">Como ler</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="onda1" aria-hidden="true"></div>
+  <svg class="onda2" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hw" x1="0" x2="1"><stop offset="0" stop-color="#c9a961" stop-opacity="0"/><stop offset=".5" stop-color="#c9a961" stop-opacity=".5"/><stop offset="1" stop-color="#8fb6dc" stop-opacity=".35"/></linearGradient></defs><path d="M-50 430 C 250 330, 520 520, 820 380 S 1150 260, 1260 300" fill="none" stroke="url(#hw)" stroke-width="2"/><path d="M-50 470 C 280 380, 540 560, 860 420 S 1160 310, 1260 340" fill="none" stroke="url(#hw)" stroke-width="1.2"/><path d="M-50 510 C 300 430, 560 600, 900 460 S 1170 360, 1260 380" fill="none" stroke="url(#hw)" stroke-width=".8"/></svg>
+  <div class="wrap">
+    <span class="eyebrow">Mapa de eventos 2027</span>
+    <h1>Onde a GestOdonto precisa <span class="grad-text">estar em 2027</span></h1>
+    <p class="lead">Congressos, feiras e jornadas de odontologia onde estão os donos de clínica. Começando por casa e abrindo o raio pelo Brasil, para expor, patrocinar, palestrar e prospectar.</p>
+    <div class="stats" id="stats"></div>
+    <div class="rota">Rota de pesquisa: Goiânia <i>→</i> Goiás <i>→</i> Centro-Oeste <i>→</i> Brasília <i>→</i> Sul <i>→</i> Norte <i>→</i> Nordeste</div>
+  </div>
+</section>
+<section class="sec" id="mapa">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Mapa</span>
+      <h2>Goiânia no centro, o Brasil em volta</h2>
+      <p>Toque numa cidade ou numa região para filtrar a agenda. As linhas saem da nossa base em Goiânia.</p>
+    </div>
+    <div class="mapa-grid">
+      <div class="mapa-box">
+        <svg id="mapaSvg" viewBox="0 0 600 600" role="img" aria-label="Mapa do Brasil com as cidades dos eventos"></svg>
+        <div class="mapa-legenda"><span><i style="background:#c9a961"></i>Base GestOdonto</span><span><i style="background:#8fb6dc"></i>Cidade com evento</span></div>
+      </div>
+      <div class="regioes" id="regioes"></div>
+    </div>
+  </div>
+</section>
+<section class="sec alt" id="prioridades">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Prioridades</span>
+      <h2>As 6 apostas da GestOdonto para 2027</h2>
+      <p>Eventos com mais dentistas donos de clínica, melhor custo de presença e mais encaixe com o discurso de gestão, agenda, financeiro e prontuário.</p>
+    </div>
+    <div class="top-grid" id="topGrid"></div>
+  </div>
+</section>
+<section class="sec" id="agenda">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Agenda 2027</span>
+      <h2>Todos os eventos, mês a mês</h2>
+      <p>Cada evento tem o status da data, o encaixe com a GestOdonto (de 1 a 3), quem organiza, se tem estande ou patrocínio e o que fazer lá.</p>
+    </div>
+    <div class="filtros">
+      <label for="fReg">Região</label><select id="fReg"></select>
+      <label for="fTipo">Área</label><select id="fTipo"></select>
+      <label for="fSt">Data</label>
+      <select id="fSt"><option value="">Todas</option><option value="confirmado">Confirmada</option><option value="previsto">Prevista</option><option value="a-confirmar">A confirmar</option></select>
+      <input id="fBusca" type="search" placeholder="Buscar evento ou cidade" aria-label="Buscar evento ou cidade">
+      <button class="btn" id="limpar" type="button">Limpar</button>
+      <span class="cont tnum" id="cont"></span>
+    </div>
+    <div id="agendaLista"></div>
+  </div>
+</section>
+<section class="sec alt" id="metodo">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Como ler</span><h2>Status, encaixe e próximos passos</h2></div>
+    <div class="met">
+      <div><span class="chip st-confirmado">Confirmada</span><h3>Data oficial</h3><p>Data publicada no site, na venda de inscrições ou no anúncio do próprio organizador.</p></div>
+      <div><span class="chip st-previsto">Prevista</span><h3>Data em agenda de terceiros</h3><p>Data vista em calendários do setor, ainda sem página oficial de 2027 confirmando. Checar antes de comprar passagem ou estande.</p></div>
+      <div><span class="chip st-a-confirmar">A confirmar</span><h3>Evento recorrente sem data</h3><p>Evento que acontece todo ano (ou teve edição recente), mas 2027 ainda não foi anunciado. Mostramos o mês da última edição como referência.</p></div>
+    </div>
+    <div class="met" style="margin-top:18px">
+      <div><span class="chip fit">Encaixe ●●●</span><h3>Encaixe com a GestOdonto</h3><p>●●● muitos donos de clínica e decisores, ótimo para vender. ●● bom público, mas de nicho ou longe. ● estudantes e pesquisa: marca e aprendizado.</p></div>
+      <div><span class="chip">Ação</span><h3>O que fazer lá</h3><p>Expor (estande com demo ao vivo), Patrocinar (cota), Palestrar (gestão, LGPD, IA no prontuário), Prospectar (ir com proposta e CRM) e Acompanhar.</p></div>
+      <div><span class="chip">Próximo passo</span><h3>Fechar o calendário</h3><p>Pedir proposta de cotas a ABOR, SBEndo e ADGO até fevereiro. Os demais entram como prospecção e conteúdo para as redes.</p></div>
+    </div>
+    <p class="aviso"><b>Levantamento de 7 de dezembro de 2026.</b> Datas mudam: confira no link da fonte de cada evento antes de qualquer compra. Nenhum organizador divulga valores de cota publicamente; eles saem só com pedido de proposta.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="logo">Gest<i>O</i>donto</span>
+    <p>Mapa de eventos interno · Uso do comercial e do marketing · Atualizado em 7 de dezembro de 2026</p>
+  </div>
+</footer>
+<script>
+(function(){
+var REG=[
+  {id:'goiania',nm:'Goiânia',sub:'Nossa base'},
+  {id:'goias',nm:'Goiás',sub:'Interior do estado'},
+  {id:'centro-oeste',nm:'Centro-Oeste',sub:'Mato Grosso e Mato Grosso do Sul'},
+  {id:'brasilia',nm:'Brasília',sub:'Distrito Federal'},
+  {id:'sul',nm:'Sul',sub:'PR e SC'},
+  {id:'norte',nm:'Norte',sub:'Pará'},
+  {id:'nordeste',nm:'Nordeste',sub:'CE, PE e BA'},
+  {id:'nacional',nm:'Nacionais de referência',sub:'São Paulo e Rio'}
+];
+var CID={
+  'Goiânia':[-49.25,-16.68],'Anápolis':[-48.95,-16.33],'Rio Verde':[-50.93,-17.79],'Brasília':[-47.88,-15.79],'Cuiabá':[-56.10,-15.60],
+  'Curitiba':[-49.27,-25.43],'Foz do Iguaçu':[-54.58,-25.52],'Florianópolis':[-48.55,-27.60],
+  'Santarém':[-54.71,-2.44],'Belém':[-48.50,-1.46],'Fortaleza':[-38.54,-3.73],'Recife':[-34.88,-8.05],'Salvador':[-38.50,-12.97],
+  'São Paulo':[-46.63,-23.55],'Rio de Janeiro':[-43.20,-22.90]
+};
+// [lado do rótulo: 1 esquerda, 0 direita, 2 centro embaixo, deslocamento vertical]
+var LAB={'Goiânia':[2,30],'Anápolis':[1,-8],'Rio Verde':[1,-4],'Brasília':[0,-8],'Cuiabá':[1,4],'Curitiba':[0,4],'Foz do Iguaçu':[1,4],'Florianópolis':[0,8],'Santarém':[1,4],'Belém':[0,4],'Fortaleza':[1,-6],'Recife':[1,-12],'Salvador':[0,4],'São Paulo':[2,22],'Rio de Janeiro':[0,4]};
+var EV=[
+ // GOIÂNIA
+ {nm:'15º Congresso Internacional de Ortodontia da ABOR',cid:'Goiânia',reg:'goiania',local:'Centro de Convenções de Goiânia (CCGO)',ini:'2027-10-13',fim:'2027-10-16',st:'confirmado',tipo:'Ortodontia',fit:3,ac:'Patrocinar + Expor',org:'ABOR (Associação Brasileira de Ortodontia)',pub:'Mais de 150 palestrantes nacionais e internacionais',est:'Cotas Diamante, Prata e Bronze (Morelli, ClearCorrect e Angel Aligner já são Diamante)',porque:'Ortodontista é dono de clínica, com tratamento longo, parcelado e muito retorno: o caso clássico de quem precisa de agenda e financeiro organizados.',src:'https://congresso.abor.org.br/'},
+ {nm:'COBE 2027 · Congresso Brasileiro de Endodontia',cid:'Goiânia',reg:'goiania',local:'Centro de Convenções da PUC Goiás',ini:'2027-10-21',fim:'2027-10-23',st:'confirmado',tipo:'Endodontia',fit:3,ac:'Patrocinar + Prospectar',org:'SBEndo (Sociedade Brasileira de Endodontia)',pub:'Nacional e híbrido; número não divulgado',est:'Formulário “seja parceiro” no site, a SBEndo retorna com proposta',porque:'Uma semana depois da ABOR, na mesma cidade. O mesmo time e o mesmo material cobrem os dois congressos sem passagem nem hotel.',src:'https://doity.com.br/cobe27'},
+ {nm:'JOUCAMP · Jornada Odontológica da UniCamps',cid:'Goiânia',reg:'goiania',local:'Faculdade UniCamps, Setor Coimbra',ini:'2027-10-25',fim:'2027-10-27',st:'confirmado',tipo:'Acadêmico',fit:1,ac:'Palestrar',org:'UniCamps',pub:'Estudantes e profissionais',est:'A confirmar com a organização',porque:'Cai na semana do COBE. Palestra sobre como abrir e organizar o primeiro consultório planta a marca em quem vai ser cliente amanhã.',src:'https://doity.com.br/joucamp-jornada-odontolgica-da-unicamps'},
+ {nm:'CONIGO · Congresso Internacional Goiano de Odontologia',cid:'Goiânia',reg:'goiania',local:'Espaço Cerrado, Centro de Convenções',ini:'',fim:'',ref:'2027-11',st:'a-confirmar',tipo:'Clínico geral',fit:3,ac:'Expor',org:'ADGO, com apoio de CFO e CRO-GO',pub:'1ª edição em 12 a 14 de novembro de 2026',est:'Expo CONIGO com indústria, laboratórios e tecnologia; feira gratuita para dentistas do CRO-GO',porque:'Feira aberta e grátis para o clínico goiano: o maior fluxo de donos de clínica do estado num lugar só. Garantir estande assim que a 2ª edição abrir.',src:'https://www.crogo.org.br/site/index.php/destaques/2683-conigo-2026-reune-diferentes-areas-da-odontologia-em-tres-dias-de-ciencia-inovacao-e-experiencias-em-goiania'},
+ {nm:'CUGO · Congresso Universitário Goiano de Odontologia',cid:'Goiânia',reg:'goiania',local:'Faculdade de Odontologia da UFG',ini:'',fim:'',ref:'2027-11',st:'a-confirmar',tipo:'Acadêmico',fit:1,ac:'Palestrar',org:'Centro Acadêmico Horace Wells (UFG)',pub:'Mais de 8.500 participantes somando as edições',est:'A confirmar com o centro acadêmico',porque:'Acontece em novembro. Marca com os futuros donos de clínica formados na maior faculdade do estado.',src:'https://doity.com.br/xiiicugo'},
+ // GOIÁS
+ {nm:'Jornada Odontológica de Anápolis (JOA)',cid:'Anápolis',reg:'goias',local:'UniEVANGÉLICA',ini:'',fim:'',ref:'2027-04',st:'a-confirmar',tipo:'Acadêmico',fit:1,ac:'Palestrar',org:'UniEVANGÉLICA e Diretório Acadêmico',pub:'Jornada com mais de 30 edições; a 34ª foi de 14 a 16 de abril',est:'A confirmar',porque:'A 55 km de Goiânia, com clínica-escola e muitos egressos clinicando na região. Bom para palestra e captação de indicação.',src:'https://www4.unievangelica.edu.br/storage/17317/JOA2026.pdf'},
+ {nm:'JORV · Jornada Acadêmica de Odontologia da UniRV',cid:'Rio Verde',reg:'goias',local:'Universidade de Rio Verde',ini:'',fim:'',ref:'2027-05',st:'a-confirmar',tipo:'Acadêmico',fit:1,ac:'Palestrar',org:'UniRV',pub:'A 9ª edição foi em 14 e 15 de maio de 2025',est:'A confirmar',porque:'Porta de entrada no sudoeste goiano, região rica do agro com clínicas em crescimento.',src:'https://www.unirv.edu.br/conteudos/fckfiles/files/Anais%20IX%20JORV%20(Volume%207)%20(1)(1).pdf'},
+ // CENTRO-OESTE
+ {nm:'CIOB-MT · Congresso de Odontologia de Cuiabá',cid:'Cuiabá',reg:'centro-oeste',local:'Hotel Fazenda Mato Grosso',ini:'',fim:'',ref:'2027-05',st:'a-confirmar',tipo:'Clínico geral',fit:2,ac:'Prospectar',org:'UNIPEC, com apoio da FAIPE',pub:'Anual; a edição 2026 foi de 28 a 30 de maio',est:'A confirmar com a organização',porque:'Primeiro passo fora de Goiás, num mercado com pouca concorrência de software odontológico.',src:'https://faipe.edu.br/ciob-mt-2026-odontologia-cuiaba/'},
+ // BRASÍLIA
+ {nm:'Meetings da ABO-DF',cid:'Brasília',reg:'brasilia',local:'Brasília (DF)',ini:'',fim:'',ref:'2027-08',st:'a-confirmar',tipo:'Clínico geral',fit:2,ac:'Palestrar',org:'ABO-DF',pub:'Encontros de nicho; o 1º Meeting foi em 22 de agosto de 2025',est:'Formato pequeno favorece apoio ou palestra',porque:'Brasília não tem congresso grande confirmado em 2027. A porta de entrada é a ABO-DF: propor palestra sobre gestão e LGPD no consultório.',src:'https://www.abodf.org.br/post/i-meeting-latino-americano-de-odontologia-intensiva'},
+ {nm:'Congresso de Odontologia do Sesc-DF',cid:'Brasília',reg:'brasilia',local:'Brasília (DF)',ini:'',fim:'',ref:'',st:'a-confirmar',tipo:'Clínico geral',fit:1,ac:'Acompanhar',org:'Sesc-DF',pub:'Teve a 1ª edição recentemente',est:'A confirmar',porque:'Acompanhar se ganha 2ª edição em 2027.',src:'https://www.even3.com.br/e/i-congresso-de-odontologia-do-sesc-df-485979'},
+ // SUL
+ {nm:'7º Neodent Congress',cid:'Curitiba',reg:'sul',local:'Curitiba (PR)',ini:'2027-06-17',fim:'2027-06-19',st:'confirmado',tipo:'Implantodontia',fit:2,ac:'Prospectar',org:'Neodent (grupo Straumann)',pub:'Mais de 30 anos de história; número não divulgado',est:'Feira com lançamentos e área “seja expositor”',porque:'Implantodontistas com clínicas estruturadas. É evento de marca: confirmar se aceita expositor de software.',src:'https://neodentcongress.com.br/'},
+ {nm:'Endo Summit Sul 2027',cid:'Foz do Iguaçu',reg:'sul',local:'Foz do Iguaçu (PR)',ini:'2027-06-17',fim:'2027-06-19',st:'previsto',tipo:'Endodontia',fit:1,ac:'Acompanhar',org:'Endo Summit Sul',pub:'Não divulgado',est:'A confirmar',porque:'Nicho de endodontia; o COBE em Goiânia cobre melhor esse público.',src:'https://www.usebip.com/blogs/bip-insights/calendario-de-congressos-de-odontologia-2027'},
+ {nm:'CONGREHOF 2027',cid:'Florianópolis',reg:'sul',local:'Florianópolis (SC)',ini:'2027-07-29',fim:'2027-07-31',st:'previsto',tipo:'Harmonização orofacial',fit:2,ac:'Prospectar',org:'CONGREHOF',pub:'A edição 2026 esperava cerca de 5 mil profissionais',est:'Empresas apresentam lançamentos e equipamentos; cotas a confirmar',porque:'Clínicas de HOF vendem pacotes caros e precisam de orçamento, agenda e financeiro afiados.',src:'https://congrehof.com.br/lc-2027'},
+ {nm:'11º Meeting ABOD de Odontologia Digital',cid:'Florianópolis',reg:'sul',local:'Florianópolis (SC)',ini:'2027-08-12',fim:'2027-08-14',st:'previsto',tipo:'Odontologia digital',fit:2,ac:'Prospectar + Conteúdo',org:'ABOD',pub:'Não divulgado',est:'A confirmar',porque:'Dentista que já adotou tecnologia é o mais propenso a trocar de sistema.',src:'https://www.meetingabod.com.br/'},
+ // NORTE
+ {nm:'CIOTA 2027',cid:'Santarém',reg:'norte',local:'Santarém (PA)',ini:'2027-09-30',fim:'2027-10-02',st:'previsto',tipo:'Clínico geral',fit:2,ac:'Prospectar',org:'CIOTA',pub:'Não divulgado',est:'A confirmar',porque:'Principal congresso do oeste do Pará, região com pouca concorrência de software odontológico.',src:'https://www.usebip.com/blogs/bip-insights/calendario-de-congressos-de-odontologia-2027'},
+ {nm:'Harmonie Experience · Congresso Amazônico de Estética e Odontologia',cid:'Belém',reg:'norte',local:'Hangar Centro de Convenções',ini:'',fim:'',ref:'2027-11',st:'a-confirmar',tipo:'Estética e HOF',fit:1,ac:'Acompanhar',org:'Harmonie',pub:'A edição 2026 foi de 20 a 22 de novembro',est:'A confirmar',porque:'Acompanhar se repete em novembro.',src:'https://agendadefeiras.com.br/feiras/setor/odontologia'},
+ // NORDESTE
+ {nm:'IX CIOCE · Congresso Internacional de Odontologia do Ceará',cid:'Fortaleza',reg:'nordeste',local:'Centro de Eventos do Ceará',ini:'2027-04-17',fim:'2027-04-20',st:'confirmado',tipo:'Clínico geral',fit:3,ac:'Expor + Prospectar',org:'ABO-CE / ABO Nacional',pub:'Tratado como o maior evento odontológico do Norte e Nordeste',est:'A confirmar com a ABO-CE',porque:'Escala regional num lugar só. O primeiro grande teste da GestOdonto fora do Centro-Oeste.',src:'https://www.abo.org.br/congressos/ix-congresso-internacional-de-odontologia-do-ceara-cioce'},
+ {nm:'NE Odonto',cid:'Recife',reg:'nordeste',local:'Recife Expo Center',ini:'',fim:'',ref:'2027-11',st:'a-confirmar',tipo:'Gestão e inovação',fit:3,ac:'Expor + Palestrar',org:'HUB Odontus, com apoio do Sebrae',pub:'A edição 2026 (26 a 28 de novembro) teve feira com 40 estandes',est:'Feira de 40 estandes aberta a todos os ingressos',porque:'O único da lista com foco declarado em inovação, negócios e empreendedorismo. É o discurso da GestOdonto.',src:'https://www.congressoneodonto.com.br/'},
+ {nm:'CIOBA · Congresso Internacional de Odontologia da Bahia',cid:'Salvador',reg:'nordeste',local:'Centro de Convenções de Salvador',ini:'',fim:'',ref:'',st:'a-confirmar',tipo:'Clínico geral',fit:2,ac:'Acompanhar',org:'ABO-BA',pub:'A XXII edição foi de 16 a 18 de outubro de 2026',est:'A confirmar',porque:'Acabou de acontecer; acompanhar o anúncio da próxima edição.',src:'https://www.abo.org.br/congressos/xxii-congresso-internacional-de-odontologia-da-bahia'},
+ // NACIONAIS
+ {nm:'44º CIOSP',cid:'São Paulo',reg:'nacional',local:'Expo Center Norte',ini:'2027-01-27',fim:'2027-01-30',st:'confirmado',tipo:'Clínico geral',fit:3,ac:'Prospectar + Pesquisar concorrência',org:'APCD',pub:'Cerca de 30 mil profissionais por dia em 2026; 2027 terá 5 pavilhões e mais de 80 mil m²',est:'Feira com mais de 300 expositores nacionais e internacionais',porque:'Maior congresso odontológico da América Latina. Em sete semanas não dá para estande: ir para prospectar e mapear os softwares concorrentes, e planejar estande para 2028.',src:'https://www.apcd.org.br/jornal-da-apcd/aconteceu-no-ciosp/44o-ciosp-ganha-quinto-pavilhao-supera-80-mil-m2-e-amplia-estrutura-para-congressistas'},
+ {nm:'CONESPO-RJ 2027',cid:'Rio de Janeiro',reg:'nacional',local:'ExpoRio Cidade Nova',ini:'2027-05-12',fim:'2027-05-14',st:'previsto',tipo:'Especialidades',fit:1,ac:'Acompanhar',org:'CONESPO RJ',pub:'Não divulgado',est:'A confirmar',porque:'Fontes divergem: Doity e Agenda de Feiras dizem 12 a 14 de maio; o calendário BIP diz 28 a 30 de maio.',src:'https://doity.com.br/conespo-rj-2027'},
+ {nm:'44ª Reunião Anual da SBPqO',cid:'São Paulo',reg:'nacional',local:'São Paulo (SP)',ini:'2027-09-08',fim:'2027-09-11',st:'previsto',tipo:'Pesquisa',fit:1,ac:'Acompanhar',org:'SBPqO',pub:'Pesquisadores e pós-graduação',est:'A confirmar',porque:'Público acadêmico, pouco aderente à venda. Útil para parcerias com universidades.',src:'https://agendadefeiras.com.br/feira/44-reuniao-anual-da-sbpqo-2027'},
+ {nm:'INDEX 2027 · Innovation Dental Exhibition',cid:'São Paulo',reg:'nacional',local:'Anhembi',ini:'',fim:'',ref:'',st:'a-confirmar',tipo:'Gestão e inovação',fit:2,ac:'Expor',org:'VMCom',pub:'Não divulgado',est:'Feira de inovação; cotas com a VMCom',porque:'Feira focada em inovação, vitrine natural para software. Acompanhar o anúncio da data.',src:'https://pt.vmcom.com.br/'}
+];
+var TOP=[
+ {nm:'15º Congresso Internacional de Ortodontia da ABOR',rk:'1 · Patrocinar',acao:'Pedir cotas à ABOR e montar estande com demo ao vivo'},
+ {nm:'COBE 2027 · Congresso Brasileiro de Endodontia',rk:'2 · Patrocinar',acao:'Enviar o formulário de parceiro e reaproveitar o estande da ABOR'},
+ {nm:'CONIGO · Congresso Internacional Goiano de Odontologia',rk:'3 · Expor',acao:'Reservar estande na Expo CONIGO assim que a 2ª edição abrir'},
+ {nm:'44º CIOSP',rk:'4 · Prospectar',acao:'Visitar com proposta e CRM, mapear concorrentes, planejar 2028'},
+ {nm:'IX CIOCE · Congresso Internacional de Odontologia do Ceará',rk:'5 · Expor',acao:'Contato com a ABO-CE para estande no primeiro teste no Nordeste'},
+ {nm:'NE Odonto',rk:'6 · Palestrar',acao:'Propor palestra sobre gestão e IA no prontuário'}
+];
+var MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+var MES3=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var state={reg:'',tipo:'',st:'',q:'',cid:''};
+function dateLabel(e){
+  if(!e.ini){return e.ref?'<b>'+MES3[+e.ref.slice(5,7)-1]+'</b><span>ref.</span>':'<b>2027</b><span>a definir</span>'}
+  var d1=+e.ini.slice(8,10),m1=+e.ini.slice(5,7),d2=+e.fim.slice(8,10),m2=+e.fim.slice(5,7);
+  var d=d1===d2&&m1===m2?(''+d1):(m1===m2?d1+'–'+d2:d1+'/'+MES3[m1-1]+'–'+d2);
+  return '<b class="tnum">'+d+'</b><span>'+MES3[m2-1]+'</span>';
+}
+function stLabel(s){return {confirmado:'Data confirmada',previsto:'Data prevista','a-confirmar':'Data a confirmar'}[s]}
+function dots(n){return '●●●'.slice(0,n)+'<span style="opacity:.35">'+'●●●'.slice(n)+'</span>'}
+function monthKey(e){if(e.ini)return +e.ini.slice(5,7)-1;if(e.ref)return +e.ref.slice(5,7)-1;return 12}
+var nConf=EV.filter(function(e){return e.st==='confirmado'}).length;
+var cidades={};EV.forEach(function(e){cidades[e.cid]=1});
+$('#stats').innerHTML=[[EV.length,'eventos mapeados'],[nConf,'com data confirmada'],[Object.keys(cidades).length,'cidades'],[EV.filter(function(e){return e.fit===3}).length,'com encaixe máximo']].map(function(s){return '<div class="stat"><b class="tnum grad-text">'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');
+function renderReg(){
+  $('#regioes').innerHTML=REG.map(function(r,i){
+    var evs=EV.filter(function(e){return e.reg===r.id});
+    var c=evs.filter(function(e){return e.st==='confirmado'}).length;
+    return '<button type="button" class="reg'+(state.reg===r.id?' on':'')+'" data-reg="'+r.id+'"><span class="n">'+(i+1)+'</span><span><b>'+r.nm+'</b><small>'+r.sub+'</small></span><span class="ct tnum">'+evs.length+(evs.length===1?' evento':' eventos')+'<br><em>'+c+(c===1?' confirmado':' confirmados')+'</em></span></button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.reg'),function(b){
+    b.onclick=function(){var r=b.getAttribute('data-reg');state.reg=state.reg===r?'':r;state.cid='';state.q='';$('#fBusca').value='';$('#fReg').value=state.reg;renderAll();document.getElementById('agenda').scrollIntoView({behavior:'smooth'})};
+  });
+}
+var BR=[[-51.6,4.2],[-50,1.8],[-49.2,-0.2],[-48.5,-1.2],[-46,-1.1],[-44.3,-2.5],[-41.8,-2.9],[-38.5,-3.7],[-36.5,-4.9],[-35.2,-5.4],[-34.8,-7.1],[-35.1,-9],[-37,-11],[-38.5,-13],[-39,-15.5],[-39.7,-19.5],[-41,-22],[-43.2,-23],[-46.3,-24],[-48.5,-26],[-48.6,-28.5],[-50.2,-31],[-52.5,-33.7],[-53.5,-33.4],[-55.5,-31],[-57.6,-30.2],[-55.8,-27.5],[-54.6,-25.6],[-54.3,-24],[-55.6,-22.6],[-57.8,-22.1],[-58.1,-20],[-57.5,-18],[-58.4,-16.3],[-60.2,-15.1],[-60.5,-13.7],[-62.5,-13],[-65.3,-11],[-66.6,-9.9],[-70.5,-11],[-72.4,-10],[-73.9,-7.4],[-72.9,-5.2],[-70,-4.3],[-69.9,-1.1],[-69.4,1],[-67.3,2],[-66,0.8],[-63.4,2.2],[-64.8,4],[-62.8,4],[-60.6,5.2],[-59.9,4.3],[-59.6,1.9],[-56.5,1.9],[-54.6,2.3],[-52.9,2.2]];
+function prj(p){return [30+(p[0]+74.5)/41*540,25+(5.8-p[1])/40*550]}
+function renderMapa(){
+  var svg=$('#mapaSvg'),h='';
+  h+='<defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e2c98d"/><stop offset=".5" stop-color="#c9a961"/><stop offset="1" stop-color="#8fb6dc"/></linearGradient>'+
+     '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+     '<radialGradient id="fill" cx=".55" cy=".45" r=".7"><stop offset="0" stop-color="rgba(143,182,220,.22)"/><stop offset="1" stop-color="rgba(26,58,92,.18)"/></radialGradient></defs>';
+  h+='<path d="M'+BR.map(function(p){return prj(p).map(function(v){return v.toFixed(1)}).join(',')}).join('L')+'Z" fill="url(#fill)" stroke="url(#g1)" stroke-width="1.6" stroke-linejoin="round" filter="url(#glow)" opacity=".9"/>';
+  var base=prj(CID['Goiânia']);
+  var byCid={};EV.forEach(function(e){(byCid[e.cid]=byCid[e.cid]||[]).push(e)});
+  var isOn=function(c){return state.cid===c||(state.reg&&byCid[c].some(function(e){return e.reg===state.reg}))};
+  Object.keys(byCid).forEach(function(c){
+    if(c==='Goiânia')return;var p=prj(CID[c]);
+    var mx=(base[0]+p[0])/2,my=(base[1]+p[1])/2-30,on=isOn(c);
+    h+='<path class="linha" d="M'+base[0]+','+base[1]+' Q'+mx+','+my+' '+p[0]+','+p[1]+'" fill="none" stroke="'+(on?'#e2c98d':'rgba(201,169,97,.35)')+'" stroke-width="'+(on?1.8:1)+'"/>';
+  });
+  Object.keys(byCid).forEach(function(c){
+    var p=prj(CID[c]),n=byCid[c].length,isBase=c==='Goiânia',on=isOn(c);
+    var r=isBase?9:4+Math.min(n,4)*1.2;
+    var L=LAB[c]||[0,4],lx,anc;
+    if(L[0]===2){lx=0;anc='middle'}else if(L[0]===1){lx=-(r+6);anc='end'}else{lx=r+6;anc='start'}
+    h+='<g class="node'+(on?' on':'')+'" data-cid="'+esc(c)+'" tabindex="0" role="button" aria-label="'+esc(c)+', '+n+' eventos">'+
+       (isBase?'<circle class="pulso" cx="'+p[0]+'" cy="'+p[1]+'" r="6" fill="none" stroke="#c9a961" stroke-width="2"/>':'')+
+       '<circle class="halo" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(r+8)+'" fill="'+(isBase?'#c9a961':'#8fb6dc')+'" opacity="'+(on?.55:.18)+'"/>'+
+       '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+(isBase?'#c9a961':(on?'#fff':'#8fb6dc'))+'" filter="url(#glow)"/>'+
+       '<text x="'+(p[0]+lx)+'" y="'+(p[1]+L[1])+'" text-anchor="'+anc+'">'+esc(c)+' · '+n+'</text></g>';
+  });
+  svg.innerHTML=h;
+  Array.prototype.forEach.call(svg.querySelectorAll('.node'),function(g){
+    var go=function(){var c=g.getAttribute('data-cid');state.cid=state.cid===c?'':c;state.reg='';$('#fReg').value='';$('#fBusca').value=state.cid;state.q=state.cid;renderAll()};
+    g.onclick=go;g.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}};
+  });
+}
+function renderTop(){
+  $('#topGrid').innerHTML=TOP.map(function(t){
+    var e=EV.filter(function(x){return x.nm===t.nm})[0];if(!e)return'';
+    var quando=e.ini?dateLabel(e).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim():(e.ref?'Ref. '+MES[+e.ref.slice(5,7)-1].toLowerCase():'Data a definir');
+    return '<article class="pcard"><span class="rk">'+t.rk+'</span><h3>'+esc(e.nm)+'</h3><div class="meta">'+esc(e.cid)+' · '+quando+' · '+stLabel(e.st)+'</div><p>'+esc(e.porque)+'</p><div class="acao"><span>Plano:</span> '+esc(t.acao)+'</div></article>';
+  }).join('');
+}
+$('#fReg').innerHTML='<option value="">Todas</option>'+REG.map(function(r){return '<option value="'+r.id+'">'+r.nm+'</option>'}).join('');
+var tipos={};EV.forEach(function(e){tipos[e.tipo]=1});
+$('#fTipo').innerHTML='<option value="">Todas</option>'+Object.keys(tipos).sort().map(function(t){return '<option>'+esc(t)+'</option>'}).join('');
+$('#fReg').onchange=function(){state.reg=this.value;state.cid='';renderAll()};
+$('#fTipo').onchange=function(){state.tipo=this.value;renderAgenda()};
+$('#fSt').onchange=function(){state.st=this.value;renderAgenda()};
+$('#fBusca').oninput=function(){state.q=this.value;state.cid='';renderAgenda();renderMapa()};
+$('#limpar').onclick=function(){state={reg:'',tipo:'',st:'',q:'',cid:''};$('#fReg').value='';$('#fTipo').value='';$('#fSt').value='';$('#fBusca').value='';renderAll()};
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function renderAgenda(){
+  var q=norm(state.q);
+  var list=EV.filter(function(e){
+    if(state.reg&&e.reg!==state.reg)return false;
+    if(state.tipo&&e.tipo!==state.tipo)return false;
+    if(state.st&&e.st!==state.st)return false;
+    if(q&&norm(e.nm+' '+e.cid+' '+e.local+' '+e.tipo+' '+e.org).indexOf(q)<0)return false;
+    return true;
+  });
+  $('#cont').textContent=list.length+(list.length===1?' evento':' eventos');
+  if(!list.length){$('#agendaLista').innerHTML='<div class="vazio">Nenhum evento com esses filtros. Toque em Limpar para ver todos.</div>';return}
+  var regIdx={};REG.forEach(function(r,i){regIdx[r.id]=i});
+  list.sort(function(a,b){return monthKey(a)-monthKey(b)||((a.ini||'9')<(b.ini||'9')?-1:(a.ini||'9')>(b.ini||'9')?1:0)||regIdx[a.reg]-regIdx[b.reg]});
+  var groups={};list.forEach(function(e){var k=monthKey(e);(groups[k]=groups[k]||[]).push(e)});
+  var h='';
+  Object.keys(groups).sort(function(a,b){return a-b}).forEach(function(k){
+    var t=k==12?'<b>Sem data definida</b>':'<b>'+MES[k]+'</b> 2027';
+    h+='<div class="mes"><h3>'+t+'</h3><div class="lista">'+groups[k].map(card).join('')+'</div></div>';
+  });
+  $('#agendaLista').innerHTML=h;
+}
+function card(e){
+  var rn=REG.filter(function(r){return r.id===e.reg})[0].nm;
+  return '<article class="ev"><div class="dt'+(e.ini?'':' tbd')+'">'+dateLabel(e)+'</div><div>'+
+    '<h4>'+esc(e.nm)+'</h4><div class="loc">'+esc(e.cid)+' · '+esc(e.local)+'</div>'+
+    '<div class="chips"><span class="chip st-'+e.st+'">'+stLabel(e.st)+'</span><span class="chip fit">Encaixe '+dots(e.fit)+'</span><span class="chip">'+esc(e.tipo)+'</span><span class="chip">'+esc(rn)+'</span></div>'+
+    '<p>'+esc(e.porque)+'</p>'+
+    '<dl><dt>Organiza</dt><dd>'+esc(e.org)+'</dd><dt>Público</dt><dd>'+esc(e.pub)+'</dd><dt>Estande</dt><dd>'+esc(e.est)+'</dd></dl>'+
+    '<div class="rod"><span class="ac"><span>Ação:</span> '+esc(e.ac)+'</span><a href="'+esc(e.src)+'" target="_blank" rel="noopener">Fonte ↗</a></div>'+
+  '</div></article>';
+}
+function renderAll(){renderReg();renderMapa();renderAgenda()}
+renderTop();renderAll();
+})();
+</script>
+</body>
+</html>
