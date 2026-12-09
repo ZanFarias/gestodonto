@@ -7,7 +7,7 @@
       "maxDuration": 60
     },
     "api/cron-publish.js": {
-      "maxDuration": 60,
+      "maxDuration": 300,
       "includeFiles": "content/agenda-ig.json"
     },
     "api/strategic-content.js": {
@@ -63,7 +63,7 @@
       "dest": "/admin/index.html"
     },
     {
-      "src": "/(.*\\.(png|jpg|jpeg|gif|svg|ico|webp|css|js|woff2?|ttf))",
+      "src": "/(.*\\.(png|jpg|jpeg|gif|svg|ico|webp|css|js|woff2?|ttf|mp4))",
       "dest": "/$1"
     },
     {
