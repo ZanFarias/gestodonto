@@ -15,6 +15,13 @@ async function containerStatus(id) {
 }
 
 async function createContainer(post) {
+  if (post.video) {
+    const d = await metaFetch(`/${IG_USER_ID}/media`, {
+      method: 'POST',
+      body: { media_type: 'REELS', video_url: abs(post.video), cover_url: post.cover ? abs(post.cover) : undefined, caption: post.caption, share_to_feed: true, access_token: META_TOKEN },
+    });
+    return d.id;
+  }
   const imgs = post.images.map(abs);
   if (imgs.length === 1) {
     const d = await metaFetch(`/${IG_USER_ID}/media`, {
@@ -58,8 +65,10 @@ async function runAgenda(manifest, now = Date.now()) {
   try {
     if (!s.containerId || s.status === 'expired') s.containerId = await createContainer(post);
     let code = await containerStatus(s.containerId);
-    for (let i = 0; i < 5 && code === 'IN_PROGRESS'; i++) {
-      await new Promise((r) => setTimeout(r, 3000));
+    // Vídeo (Reels) leva mais tempo para o Instagram processar.
+    const tries = post.video ? 30 : 5;
+    for (let i = 0; i < tries && code === 'IN_PROGRESS'; i++) {
+      await new Promise((r) => setTimeout(r, post.video ? 5000 : 3000));
       code = await containerStatus(s.containerId);
     }
     if (code === 'ERROR' || code === 'EXPIRED') { s.status = 'expired'; throw new Error(`Container ${code}`); }

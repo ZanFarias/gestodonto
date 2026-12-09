@@ -19,6 +19,6 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.status(200).json({
     conexao,
-    posts: AGENDA.map((p) => ({ id: p.id, quando: p.at, telas: p.images.length, status: noIg.has(key(p.caption)) ? 'publicado' : ((st[p.id] && st[p.id].status) || 'agendado'), erro: (st[p.id] && st[p.id].error) || null, publicado: (st[p.id] && st[p.id].publishedId) || null })),
+    posts: AGENDA.map((p) => ({ id: p.id, quando: p.at, formato: p.video ? 'reels' : ((p.images || []).length > 1 ? 'carrossel' : 'imagem'), telas: p.video ? 1 : (p.images || []).length, status: noIg.has(key(p.caption)) ? 'publicado' : ((st[p.id] && st[p.id].status) || 'agendado'), erro: (st[p.id] && st[p.id].error) || null, publicado: (st[p.id] && st[p.id].publishedId) || null })),
   });
 };
