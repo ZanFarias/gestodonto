@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programa de indicação</title>
+<meta name="claude:search" content="Desenho do programa de indicação da GestOdonto, software de gestão para clínicas odontológicas. Mostra um simulador em forma de arco dental com 16 pontos que acendem a cada clínica indicada, os perfis de indicador (recepcionista, dentista cliente, parceiros), recompensas, regras, rastreio por link e Asaas, cuidados legais, mensagens prontas e métricas. Página azul-noite com detalhes champagne, no mesmo estilo do mapa de eventos.">
+<meta name="theme-color" content="#061a30">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE documento de trabalho interno, mesmo formato do mapa de eventos
+   IDEA o Arco da marca (16 pontos em arco dental) como cartela de indicação: cada clínica indicada acende um ponto
+   PICTURE simulador: arco de 16 pontos com o total que o indicador recebe no centro, por perfil
+   COLOUR midnight #061a30/#0a2540, champagne #c9a961, azul #8fb6dc, marfim #faf8f3
+   TYPE Fraunces nos títulos e números grandes, Inter no texto, JetBrains Mono em códigos e links
+   LAYOUT topo fixo; hero com título à esquerda e arco à direita; seções em faixas alternadas; empilha abaixo de 900px */
+:root{--champ:#c9a961;--champ2:#e2c98d;--azul:#8fb6dc;--bg:#061a30;--bg2:#0a2540;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--fg:#faf8f3;--muted:#c9d4e3;--soft:#8ea3bd;--ok:#7fd8a8;--warn:#f2c96b;--grad:linear-gradient(100deg,#e2c98d 0%,#c9a961 45%,#8fb6dc 100%);--max:1240px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;font-family:Fraunces,Georgia,serif;font-weight:600;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(16px,3vw)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+.champ{color:var(--champ2)}
+.top{position:sticky;top:0;z-index:50;background:rgba(6,26,48,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:66px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.brand .logo{font:600 22px Fraunces,Georgia,serif}
+.logo i{font-style:normal;color:var(--champ)}
+.brand .tag{font-size:12px;color:var(--soft);font-weight:600;padding-left:14px;border-left:1px solid var(--line);line-height:1.25}
+.nav{display:flex;gap:20px;font-size:14px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;padding:10px 0}
+.nav a:hover{color:var(--fg)}
+@media (max-width:900px){.brand .tag{display:none}.nav{gap:16px}}
+.hero{position:relative;isolation:isolate;padding:64px 0 56px;background:radial-gradient(900px 600px at 85% 10%,rgba(143,182,220,.22),transparent 65%),radial-gradient(700px 500px at 5% 100%,rgba(201,169,97,.16),transparent 70%),var(--bg2)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+@media (max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,5vw,58px)}
+.hero .lead{margin-top:18px;font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:620px}
+.pts{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:620px}
+.pts li{display:flex;gap:12px;color:var(--muted)}
+.pts li::before{content:"";flex:none;width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--champ)}
+.pts b{color:var(--fg)}
+.sim{border:1px solid var(--line);border-radius:28px;background:radial-gradient(500px 360px at 50% 60%,rgba(201,169,97,.10),transparent 70%),#04142a;padding:18px}
+.tabs{display:flex;gap:6px;padding:4px;border-radius:14px;background:rgba(255,255,255,.06);flex-wrap:wrap}
+.tabs button{flex:1 1 0;min-height:44px;border:0;border-radius:11px;background:transparent;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;padding:0 10px}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.tabs button:focus-visible,.copy:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--champ);outline-offset:2px}
+.fig{position:relative;height:clamp(250px,30vw,320px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center}
+.ctrl label{font-size:14px;color:var(--soft);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--champ);height:44px;grid-column:1/-1;margin:-6px 0}
+.money{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:rgba(255,255,255,.04)}
+.money input{width:5.5em;border:0;background:transparent;font-size:16px;height:42px;text-align:right;font-variant-numeric:tabular-nums}
+.money input:focus{outline:none}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.out div{padding:12px;border-radius:14px;background:rgba(255,255,255,.05)}
+.out b{display:block;font:600 clamp(20px,2.2vw,26px) Fraunces,Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.out span{font-size:13px;color:var(--soft);line-height:1.3;display:block}
+@media (max-width:520px){.out{grid-template-columns:1fr 1fr}.out div:last-child{grid-column:1/-1}}
+@media (max-width:520px){.ctrl{grid-template-columns:1fr}.tabs button{font-size:14px;padding:0 6px}}
+details.aj{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.aj summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--champ2);min-height:32px}
+.ajg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.ajg label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.nota{font-size:13px;color:var(--soft);margin-top:10px}
+section.sec{padding:clamp(48px,6vw,84px) 0;border-top:1px solid var(--line)}
+.alt{background:radial-gradient(1000px 500px at 85% 0%,rgba(143,182,220,.12),transparent 60%),var(--bg2)}
+.head{max-width:820px;margin-bottom:32px;display:grid;gap:12px}
+.head h2{font-size:clamp(28px,3.6vw,42px)}
+.head p{color:var(--muted);font-size:18px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.g2,.g3{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:24px;display:grid;gap:12px;align-content:start}
+.card h3{font-size:24px}
+.card p,.card li{color:var(--muted)}
+.card ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;font-size:15px;border-top:1px solid var(--line);padding-top:14px}
+.kv dt{color:var(--soft);font-weight:600}
+.kv dd{margin:0;color:var(--fg)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(201,169,97,.16);color:var(--champ2);justify-self:start}
+.rota{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:s;position:relative}
+.rota::before{content:"";position:absolute;left:4%;right:4%;top:21px;height:2px;background:var(--grad);opacity:.6}
+.st{position:relative;padding:0 10px;display:grid;gap:8px;align-content:start}
+.st .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#04142a;border:2px solid var(--azul);font:700 15px "JetBrains Mono",monospace;color:var(--azul)}
+.st.pay .dot{border-color:var(--champ);color:var(--bg);background:var(--champ)}
+.st h3{font:600 17px Inter,sans-serif;letter-spacing:0}
+.st p{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:900px){.rota{grid-template-columns:1fr;gap:18px}.rota::before{left:21px;right:auto;top:8px;bottom:8px;width:2px;height:auto}.st{grid-template-columns:44px minmax(0,1fr);column-gap:14px}.st .dot{grid-row:span 2}}
+.niv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.niv{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.niv{grid-template-columns:1fr}}
+.niv .card b{font:600 40px Fraunces,Georgia,serif;line-height:1;color:var(--champ2)}
+.arcmini{display:flex;gap:4px;flex-wrap:wrap}
+.arcmini i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.14)}
+.arcmini i.on{background:var(--champ)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:700;background:rgba(255,255,255,.04)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:var(--fg)}
+td{color:var(--muted)}
+td.num{white-space:nowrap;color:var(--champ2);font-weight:600}
+@media (max-width:640px){.tw{border:0;overflow:visible}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0;display:grid;gap:2px}.stack td::before{content:attr(data-l);font-size:12px;color:var(--soft);font-weight:700}}
+ol.regras{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;counter-reset:r}
+@media (max-width:900px){ol.regras{grid-template-columns:1fr}}
+ol.regras li{counter-increment:r;display:grid;grid-template-columns:2.2em minmax(0,1fr);color:var(--muted);padding:12px 0;border-bottom:1px solid var(--line)}
+ol.regras li::before{content:counter(r);font:600 20px Fraunces,Georgia,serif;color:var(--champ)}
+ol.regras b{color:var(--fg)}
+.msg{display:grid;gap:12px}
+.msg pre{margin:0;white-space:pre-wrap;font:15px/1.55 Inter,sans-serif;color:var(--fg);background:#04142a;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-wrap:anywhere}
+.copy{justify-self:start;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--champ);background:transparent;color:var(--champ2);font-weight:600;cursor:pointer}
+.copy:hover{background:rgba(201,169,97,.12)}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.fases{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fases{grid-template-columns:1fr}}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.dec{grid-template-columns:1fr}}
+.dec div{padding:16px 18px;border-radius:16px;border:1px dashed rgba(201,169,97,.5);color:var(--muted)}
+.dec b{color:var(--fg);display:block;margin-bottom:4px}
+.callout{margin-top:22px;padding:18px 22px;border-radius:18px;background:rgba(201,169,97,.10);border:1px solid rgba(201,169,97,.35);color:var(--fg)}
+footer{padding:40px 0 60px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer .logo{font:600 20px Fraunces,Georgia,serif}
+footer p{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo"><span class="logo">Gest<i>O</i>donto</span><span class="tag">Programa de indicação<br>uso interno</span></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#porque">Por que a recepção</a><a href="#perfis">Perfis</a><a href="#jornada">Jornada</a><a href="#niveis">Níveis</a><a href="#regras">Regras</a><a href="#rastreio">Rastreio</a><a href="#legal">Cuidados legais</a><a href="#materiais">Materiais</a><a href="#metricas">Métricas</a><a href="#lancamento">Lançamento</a>
+    </nav>
+  </div>
+</header>
+<main id="topo">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Indica GestOdonto: quem abre a porta da clínica é a recepção</h1>
+      <p class="lead">A recepcionista sente a dor da agenda todo dia, mas não assina o contrato. O programa transforma essa dor em indicação declarada ao dono, com recompensa clara para quem indica e vantagem para a clínica que entra.</p>
+      <ul class="pts">
+        <li><span><b>Três trilhas:</b> Clube da Recepção (Pix por clínica), dentista cliente (crédito na mensalidade) e parceiros (comissão recorrente).</span></li>
+        <li><span><b>Paga quando a clínica paga:</b> nada sai antes da primeira mensalidade confirmada no Asaas.</span></li>
+        <li><span><b>Sempre às claras:</b> o dono da clínica indicada sabe quem indicou e que essa pessoa é recompensada.</span></li>
+      </ul>
+    </div>
+    <div class="sim" id="simulador" aria-label="Simulador do programa">
+      <div class="tabs" role="group" aria-label="Perfil do indicador">
+        <button type="button" data-p="rec" aria-pressed="true">Recepção</button>
+        <button type="button" data-p="den" aria-pressed="false">Dentista cliente</button>
+        <button type="button" data-p="par" aria-pressed="false">Parceiro</button>
+      </div>
+      <div class="fig"><svg id="arco" role="img" aria-label="Arco com 16 pontos, um por clínica indicada"></svg></div>
+      <div class="ctrl">
+        <label for="n">Clínicas indicadas que viraram clientes: <b class="champ tnum" id="nv">6</b></label>
+        <span class="money"><label for="mens" style="color:var(--soft)">Mensalidade média R$</label><input id="mens" type="number" inputmode="numeric" min="50" step="1" value="297"></span>
+        <input id="n" type="range" min="0" max="16" step="1" value="6">
+      </div>
+      <div class="out">
+        <div><b id="oInd">R$ 0</b><span id="oIndL">recebe quem indica</span></div>
+        <div><b id="oCac">R$ 0</b><span>custo do programa por clínica nova</span></div>
+        <div><b id="oPct">0%</b><span>do 1º ano de receita das indicadas</span></div>
+      </div>
+      <details class="aj">
+        <summary>Ajustar recompensas</summary>
+        <div class="ajg">
+          <label for="rA">Pix na 1ª mensalidade <span class="money">R$<input id="rA" type="number" min="0" value="150"></span></label>
+          <label for="rB">Pix no 3º mês pago <span class="money">R$<input id="rB" type="number" min="0" value="100"></span></label>
+          <label for="b4">Bônus com 4 ativas <span class="money">R$<input id="b4" type="number" min="0" value="200"></span></label>
+          <label for="b8">Bônus com 8 ativas <span class="money">R$<input id="b8" type="number" min="0" value="400"></span></label>
+          <label for="b16">Bônus com 16 ativas <span class="money">R$<input id="b16" type="number" min="0" value="1000"></span></label>
+          <label for="dI">Desconto do indicado no 1º mês <span class="money"><input id="dI" type="number" min="0" max="100" value="50">%</span></label>
+          <label for="cD">Crédito do dentista por clínica <span class="money"><input id="cD" type="number" min="0" max="300" value="100">%</span></label>
+          <label for="pP">Comissão do parceiro, 12 meses <span class="money"><input id="pP" type="number" min="0" max="50" value="15">%</span></label>
+        </div>
+      </details>
+      <p class="nota">Valores de exemplo para decidir (os preços dos planos ainda não estão definidos). A conta supõe que cada clínica indicada fica 12 meses.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="porque">
+  <div class="wrap">
+    <div class="head"><h2>A recepcionista é a melhor vendedora que a GestOdonto pode ter</h2><p>Ela é quem liga para confirmar, remarca falta, procura ficha em planilha e ouve o paciente reclamar. Não decide a compra, mas é quem o dono escuta quando o assunto é rotina. Ela atua de dois jeitos.</p></div>
+    <div class="g2">
+      <div class="card"><span class="pill">Leva pra dentro</span><h3>Indica para a própria clínica</h3><p>Ela apresenta a GestOdonto ao dono com um argumento que ele entende: quanto as faltas custaram no mês. Recebe um kit pronto (calculadora de faltas com os números da agenda dela, mensagem para o chefe, vídeo de 60 segundos) e, se a clínica assinar, ganha a recompensa.</p><p><b class="champ">Regra de ouro:</b> a mensagem ao dono já diz que ela participa do programa. O dono recebe e-mail no checkout confirmando quem indicou.</p></div>
+      <div class="card"><span class="pill">Leva pra fora</span><h3>Indica para colegas de outras clínicas</h3><p>Recepcionistas conversam entre si em grupos de WhatsApp, cursos e no prédio comercial. A que já usa a GestOdonto vira prova viva: mostra a agenda confirmando sozinha. Cada clínica que assina pelo link dela acende um ponto no Arco.</p><p>É aqui que o programa escala: uma recepcionista satisfeita conhece dezenas de outras.</p></div>
+    </div>
+    <div class="callout">Além do Pix, o que segura a recepcionista no programa é reconhecimento: certificado "Recepção que confirma", conteúdo de carreira e o título de Embaixadora GestOdonto ao completar o Arco.</div>
+  </div>
+</section>
+
+<section class="sec alt" id="perfis">
+  <div class="wrap">
+    <div class="head"><h2>Três trilhas, cada uma com a recompensa que faz sentido para quem indica</h2><p>Dinheiro para quem não paga a conta, desconto para quem paga, comissão para quem vive de indicar.</p></div>
+    <div class="g3">
+      <div class="card"><span class="pill">Trilha 1</span><h3>Clube da Recepção</h3><p>Recepcionistas, secretárias, ASB e TSB, de clínicas clientes ou não.</p><dl class="kv"><dt>Entra por</dt><dd>Cadastro com CPF e chave Pix no próprio nome</dd><dt>Ganha</dt><dd>Pix de R$ 150 na 1ª mensalidade paga + R$ 100 no 3º mês, mais bônus por nível</dd><dt>Indicado ganha</dt><dd>50% no 1º mês + implantação assistida</dd><dt>Código</dt><dd class="mono">ANA-7K2</dd></dl></div>
+      <div class="card"><span class="pill">Trilha 2</span><h3>Dentista cliente</h3><p>Dono ou gestor de clínica que já paga a GestOdonto.</p><dl class="kv"><dt>Entra por</dt><dd>Automático, no painel da clínica após 30 dias de uso</dd><dt>Ganha</dt><dd>1 mensalidade de crédito por clínica que assinar (dupla recompensa)</dd><dt>Indicado ganha</dt><dd>50% no 1º mês</dd><dt>Código</dt><dd class="mono">DRAPAULA</dd></dl></div>
+      <div class="card"><span class="pill">Trilha 3</span><h3>Parceiros</h3><p>Contadores de clínicas, consultores de gestão, representantes de dentais, laboratórios de prótese, cursos.</p><dl class="kv"><dt>Entra por</dt><dd>Contrato de parceria com CNPJ</dd><dt>Ganha</dt><dd>15% de cada mensalidade por 12 meses, via split do Asaas, com nota fiscal</dd><dt>Indicado ganha</dt><dd>Implantação assistida e condição do parceiro</dd><dt>Código</dt><dd class="mono">CONTAB-GYN</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="jornada">
+  <div class="wrap">
+    <div class="head"><h2>A recompensa sai em duas parcelas, e só depois que a clínica paga</h2><p>Pagar no 1º e no 3º mês protege o caixa contra quem assina e cancela, e mantém a indicadora interessada em que a clínica use bem o sistema.</p></div>
+    <div class="rota">
+      <div class="st"><span class="dot">1</span><h3>Compartilha o link</h3><p class="mono">gestodonto.com.br/i/ANA-7K2</p></div>
+      <div class="st"><span class="dot">2</span><h3>Clínica testa 7 dias</h3><p>Código fica gravado na conta, cookie de 60 dias. Decisor recebe e-mail com o nome de quem indicou.</p></div>
+      <div class="st"><span class="dot">3</span><h3>1ª mensalidade paga</h3><p>Webhook do Asaas confirma. Recompensa vira "pendente".</p></div>
+      <div class="st pay"><span class="dot">R$</span><h3>Carência de 7 dias</h3><p>Sem estorno, libera o 1º Pix (ou o crédito do dentista).</p></div>
+      <div class="st"><span class="dot">4</span><h3>3º mês pago</h3><p>Clínica ativa e usando a agenda.</p></div>
+      <div class="st pay"><span class="dot">R$</span><h3>2º Pix e ponto no Arco</h3><p>Pagamentos no dia 10 do mês seguinte.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="niveis">
+  <div class="wrap">
+    <div class="head"><h2>O Arco da marca vira a cartela: 16 pontos para completar</h2><p>Cada clínica ativa (3º mês pago) acende um ponto. Os níveis valem para a trilha da recepção; dentistas veem o mesmo Arco no painel, sem bônus em dinheiro.</p></div>
+    <div class="niv" id="niv"></div>
+  </div>
+</section>
+
+<section class="sec" id="regras">
+  <div class="wrap">
+    <div class="head"><h2>Regulamento em 12 regras</h2><p>Base para o texto oficial, que vai para revisão do advogado junto com as minutas jurídicas.</p></div>
+    <ol class="regras">
+      <li><span><b>Vale clínica nova:</b> que não é cliente, não está em teste e não falou com o comercial nos últimos 90 dias.</span></li>
+      <li><span><b>Um indicador por clínica:</b> vale o primeiro código registrado (link ou digitado no cadastro).</span></li>
+      <li><span><b>Recompensa depois do pagamento:</b> 1ª parte após a 1ª mensalidade + 7 dias sem estorno; 2ª parte no 3º mês pago.</span></li>
+      <li><span><b>Pix só para o CPF cadastrado:</b> chave no nome da própria indicadora, pago até o dia 10 do mês seguinte.</span></li>
+      <li><span><b>Indicar a própria clínica é permitido</b> desde que a indicação seja declarada: o dono é avisado por e-mail e pode contestar em 7 dias.</span></li>
+      <li><span><b>Dono não indica a si mesmo:</b> CPF ou CNPJ do indicador não pode ser do decisor da clínica indicada.</span></li>
+      <li><span><b>Crédito não vira dinheiro:</b> o crédito do dentista abate mensalidades, acumula até 12 meses e some se a conta for cancelada.</span></li>
+      <li><span><b>Teto anual por CPF:</b> R$ [definir] por ano na trilha da recepção; acima disso, vira parceria com CNPJ.</span></li>
+      <li><span><b>Sem promessa por conta própria:</b> o indicador não pode prometer preço, prazo ou função fora do site, nem se apresentar como funcionário.</span></li>
+      <li><span><b>Sem spam e sem dados de pacientes:</b> nada de listas compradas, disparo em massa ou uso de dados de pacientes.</span></li>
+      <li><span><b>Fraude cancela:</b> conta falsa, autoindicação disfarçada ou estorno combinado anulam recompensas pendentes e futuras.</span></li>
+      <li><span><b>Mudanças com aviso:</b> alterações valem 30 dias após publicadas; indicações já feitas seguem a regra da data em que foram feitas.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt" id="rastreio">
+  <div class="wrap">
+    <div class="head"><h2>Rastreio: um código por pessoa, gravado na conta, confirmado pelo Asaas</h2><p>No piloto dá para rodar com planilha e Pix manual. A automação entra quando o volume pedir.</p></div>
+    <div class="g2">
+      <div class="card"><h3>Como a indicação é registrada</h3><ul><li>Link <span class="mono">/i/CODIGO</span> grava cookie de 60 dias e UTMs <span class="mono">utm_source=indicacao&amp;utm_medium=recepcao</span>.</li><li>Campo "Código de indicação" no cadastro do teste, preenchido sozinho pelo link e editável.</li><li>O código fica salvo na conta da clínica (<span class="mono">indicado_por</span>) e no <span class="mono">externalReference</span> do cliente no Asaas.</li><li>Lead entra no CRM (Trax) com origem "Indicação" e o nome do indicador, para o comercial dar atenção prioritária.</li></ul></div>
+      <div class="card"><h3>Como a recompensa é paga</h3><ul><li><b>Webhook do Asaas:</b> pagamento confirmado da assinatura cria a recompensa; estorno ou cancelamento na carência anula.</li><li><b>Recepção:</b> transferência Pix pela API de transferências do Asaas para a chave cadastrada, com recibo.</li><li><b>Dentista:</b> crédito abatido no valor da próxima cobrança da assinatura dele.</li><li><b>Parceiro:</b> split do Asaas com a carteira do parceiro, percentual sobre cada mensalidade por 12 meses.</li><li><b>Painel do indicador:</b> link, Arco, indicações em teste, pendentes e pagas.</li></ul></div>
+    </div>
+    <div class="tw" style="margin-top:18px"><table class="stack"><thead><tr><th>Tabela</th><th>Campos principais</th></tr></thead><tbody>
+      <tr><td data-l="Tabela">indicadores</td><td data-l="Campos">id, trilha, nome, CPF ou CNPJ, chave Pix ou carteira Asaas, código, aceite do regulamento (data e versão)</td></tr>
+      <tr><td data-l="Tabela">indicacoes</td><td data-l="Campos">clínica, código, origem (link ou digitado), data do teste, status (teste, paga, ativa, perdida), e-mail ao decisor enviado em</td></tr>
+      <tr><td data-l="Tabela">recompensas</td><td data-l="Campos">indicação, parcela (1ª, 3º mês, bônus), valor, status (pendente, liberada, paga, anulada), id do pagamento no Asaas, recibo</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="sec" id="legal">
+  <div class="wrap">
+    <div class="head"><h2>Cuidados legais: transparência resolve quase tudo</h2><p>Pontos para levar ao advogado e ao contador antes do lançamento. Não substituem a revisão deles.</p></div>
+    <div class="tw"><table class="stack"><thead><tr><th>Tema</th><th>Risco</th><th>Como o programa trata</th></tr></thead><tbody>
+      <tr><td data-l="Tema">Recepcionista indicando a própria clínica</td><td data-l="Risco">Parecer recompensa escondida e gerar conflito com o empregador</td><td data-l="Como trata">Declaração obrigatória na mensagem modelo, e-mail automático ao decisor no checkout com nome do indicador e valor, prazo de 7 dias para contestar</td></tr>
+      <tr><td data-l="Tema">Vínculo com a GestOdonto</td><td data-l="Risco">Caracterizar relação de trabalho ou representação comercial</td><td data-l="Como trata">Indicação avulsa, sem meta, exclusividade ou subordinação; volume alto migra para parceria com CNPJ e contrato</td></tr>
+      <tr><td data-l="Tema">Pagamento a pessoa física</td><td data-l="Risco">Rendimento tributável e obrigações da empresa que paga</td><td data-l="Como trata">Recibo (RPA) por pagamento, retenções conforme a tabela, teto anual por CPF; validar com o contador</td></tr>
+      <tr><td data-l="Tema">Sorteios e concursos</td><td data-l="Risco">Prêmio por sorteio ou disputa exige autorização do Ministério da Fazenda (Lei 5.768/71)</td><td data-l="Como trata">Só recompensas fixas por resultado; nada de "a melhor do mês ganha um celular" sem autorização</td></tr>
+      <tr><td data-l="Tema">LGPD</td><td data-l="Risco">Receber contato de terceiros sem base legal; guardar CPF e Pix</td><td data-l="Como trata">Indicado entra pelo próprio link; se vier contato, primeira abordagem diz a origem e oferece saída; CPF e Pix só para pagar e cumprir obrigação fiscal; nunca dados de pacientes</td></tr>
+      <tr><td data-l="Tema">Ética odontológica (CFO)</td><td data-l="Risco">Misturar o programa com captação de pacientes ou publicidade de serviços</td><td data-l="Como trata">Programa só entre empresas e profissionais, sem pacientes; materiais sem promessa clínica; depoimento de dentista sem preço ou promoção</td></tr>
+      <tr><td data-l="Tema">Oferta e publicidade</td><td data-l="Risco">Condição mal explicada vira reclamação</td><td data-l="Como trata">Regulamento público em gestodonto.com.br/indicacao, versão datada, aceite registrado</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="materiais">
+  <div class="wrap">
+    <div class="head"><h2>Materiais: mensagens prontas que já dizem a verdade</h2><p>Textos para copiar. Os campos entre colchetes o painel preenche sozinho.</p></div>
+    <div class="g2" id="msgs"></div>
+    <div class="g3" style="margin-top:18px">
+      <div class="card"><h3>Kit da recepção</h3><ul><li>Calculadora de faltas com os números da agenda dela</li><li>Uma página "Por que a recepção gosta da GestOdonto"</li><li>Vídeo de 60 s: a agenda confirmando sozinha</li><li>Certificado "Recepção que confirma"</li></ul></div>
+      <div class="card"><h3>Dentro do produto</h3><ul><li>Convite no painel após 30 dias de uso ou nota 9 ou 10 na pesquisa</li><li>Arco de indicações no perfil de cada usuário</li><li>QR do Clube no cartão do kit de boas-vindas</li><li>Linha no rodapé dos e-mails de suporte</li></ul></div>
+      <div class="card"><h3>Datas para ativar</h3><ul><li>30 de setembro, Dia da Secretária: campanha do Clube</li><li>25 de outubro, Dia do Dentista: dupla recompensa</li><li>ABOR e COBE em Goiânia (outubro): cadastro no estande</li><li>Reels e posts do pilar "Bastidores e prova"</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="metricas">
+  <div class="wrap">
+    <div class="head"><h2>Métricas: o programa precisa trazer clínica mais barata e que fica</h2><p>Metas sugeridas para os primeiros 90 dias, para ajustar depois do piloto.</p></div>
+    <div class="tw"><table class="stack"><thead><tr><th>Métrica</th><th>Como calcular</th><th>Meta sugerida</th></tr></thead><tbody>
+      <tr><td data-l="Métrica">Clientes novos via indicação</td><td data-l="Como calcular">Clínicas pagas com código ÷ total de clínicas pagas no mês</td><td data-l="Meta" class="num">20 a 30%</td></tr>
+      <tr><td data-l="Métrica">Conversão teste → pago</td><td data-l="Como calcular">Indicadas pagas ÷ indicadas em teste, comparado com a média geral</td><td data-l="Meta" class="num">1,5× a média</td></tr>
+      <tr><td data-l="Métrica">CAC de indicação</td><td data-l="Como calcular">(Pix + créditos + descontos + comissões) ÷ clínicas pagas por indicação</td><td data-l="Meta" class="num">⅓ do CAC de mídia</td></tr>
+      <tr><td data-l="Métrica">Retenção de 90 dias</td><td data-l="Como calcular">Indicadas ativas no 3º mês ÷ indicadas pagas</td><td data-l="Meta" class="num">90% ou mais</td></tr>
+      <tr><td data-l="Métrica">Clínicas que indicam</td><td data-l="Como calcular">Clientes com pelo menos 1 indicação ÷ clientes ativos</td><td data-l="Meta" class="num">25%</td></tr>
+      <tr><td data-l="Métrica">Recepcionistas ativas</td><td data-l="Como calcular">Cadastradas com pelo menos 1 link compartilhado no mês</td><td data-l="Meta" class="num">40 no piloto</td></tr>
+      <tr><td data-l="Métrica">Tempo até a 1ª indicação</td><td data-l="Como calcular">Dias entre o 1º pagamento do cliente e a 1ª indicação dele</td><td data-l="Meta" class="num">45 dias</td></tr>
+      <tr><td data-l="Métrica">Coeficiente viral</td><td data-l="Como calcular">Clínicas pagas por indicação ÷ clínicas ativas</td><td data-l="Meta" class="num">0,2</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="sec alt" id="lancamento">
+  <div class="wrap">
+    <div class="head"><h2>Lançamento em quatro fases, começando manual</h2><p>Provar que a recepção indica antes de investir em automação.</p></div>
+    <div class="fases">
+      <div class="card"><span class="pill">Semanas 1 e 2</span><h3>Preparar</h3><ul><li>Regulamento e ajustes nos Termos e Privacidade</li><li>Página pública e links /i/CODIGO</li><li>Planilha de controle e recibo</li></ul></div>
+      <div class="card"><span class="pill">30 dias</span><h3>Piloto</h3><ul><li>10 clínicas clientes e as recepcionistas delas</li><li>Pix manual quinzenal</li><li>Entrevista com 5 recepcionistas no fim</li></ul></div>
+      <div class="card"><span class="pill">Meses 2 e 3</span><h3>Automatizar</h3><ul><li>Webhook do Asaas e Pix pela API</li><li>Painel do indicador com o Arco</li><li>E-mail automático ao decisor</li></ul></div>
+      <div class="card"><span class="pill">A partir do mês 4</span><h3>Escalar</h3><ul><li>Trilha de parceiros com split</li><li>Campanha do Dia da Secretária</li><li>Cadastro nos eventos de Goiânia</li></ul></div>
+    </div>
+    <div class="head" style="margin:40px 0 18px"><h2>Decisões que são do Zan</h2></div>
+    <div class="dec">
+      <div><b>Forma de pagar a recepção</b>Pix em dinheiro (proposto), vale-presente ou só reconhecimento e brindes.</div>
+      <div><b>Valores</b>R$ 150 + R$ 100 por clínica e bônus de R$ 200, R$ 400 e R$ 1.000 são sugestões; dependem do preço dos planos.</div>
+      <div><b>Vantagem do indicado</b>50% no 1º mês (proposto) ou teste estendido de 30 dias.</div>
+      <div><b>Crédito do dentista</b>1 mensalidade inteira por clínica (proposto) ou percentual menor.</div>
+      <div><b>Comissão de parceiros</b>15% por 12 meses (proposto) ou percentual vitalício menor.</div>
+      <div><b>Teto anual por CPF e nome do programa</b>"Indica GestOdonto" e "Clube da Recepção" são nomes de trabalho.</div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="logo">Gest<i>O</i>donto</span>
+    <p>Programa de indicação · Documento interno de comercial e marketing · Versão de 9 de dezembro de 2026</p>
+  </div>
+</footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const LV=[{n:1,nm:'Primeiro ponto',k:'rA',txt:'Pix da 1ª clínica e acesso ao kit da recepção.'},{n:4,nm:'Meio sorriso',k:'b4',txt:'Bônus em Pix e certificado "Recepção que confirma".'},{n:8,nm:'Arco aberto',k:'b8',txt:'Bônus em Pix e conteúdo de carreira para a recepção.'},{n:16,nm:'Arco completo',k:'b16',txt:'Bônus em Pix e título de Embaixadora GestOdonto.'}];
+const MSG=[
+{t:'Recepcionista para o dono da própria clínica',x:'Dr(a). [nome], posso te mostrar uma conta rápida? No último mês tivemos [X] faltas na agenda, perto de R$ [Y] que não entraram. Achei a GestOdonto: ela manda lembrete e confirmação pelo WhatsApp sozinha e junta agenda, prontuário e financeiro num lugar só. Tem 7 dias grátis, sem cartão, e pelo meu link a clínica ganha 50% no primeiro mês.\n\nTransparência: eu participo do programa de indicação deles e recebo um bônus se a gente assinar.\n\nPosso te mostrar em 10 minutos amanhã? gestodonto.com.br/i/[código]'},
+{t:'Recepcionista para colegas de outras clínicas',x:'Gente, quem aí perde a manhã ligando pra confirmar paciente? Aqui na clínica a GestOdonto confirma pelo WhatsApp sozinha e a agenda parou de ter buraco. Dá pra testar 7 dias grátis e pelo meu link a clínica de vocês ganha 50% no primeiro mês: gestodonto.com.br/i/[código]\n\n(Sou do Clube da Recepção deles e ganho um bônus se a clínica de vocês assinar, tá?)'},
+{t:'Dentista cliente para um colega',x:'[Nome], uso a GestOdonto na clínica há [tempo] e as faltas caíram bastante com a confirmação automática. Se quiser testar, pelo meu link você ganha 50% no primeiro mês e eu ganho um crédito na minha mensalidade: gestodonto.com.br/i/[código]'},
+{t:'GestOdonto convidando a recepcionista',x:'Oi, [nome]! Você é quem faz a agenda da [clínica] girar, então queremos te ouvir e te recompensar. No Clube da Recepção, cada clínica que assinar a GestOdonto pelo seu link te rende R$ 150 no Pix e mais R$ 100 no 3º mês. A gente só pede uma coisa: conte que você participa do programa quando indicar. Seu link: gestodonto.com.br/i/[código]'}];
+$('msgs').innerHTML=MSG.map((m,i)=>'<div class="card msg"><h3>'+m.t+'</h3><pre id="m'+i+'"></pre><button class="copy" type="button" data-i="'+i+'">Copiar mensagem</button></div>').join('');
+MSG.forEach((m,i)=>{$('m'+i).textContent=m.x});
+$('msgs').addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const t=MSG[+b.dataset.i].x;const ok=()=>{b.textContent='Copiada';setTimeout(()=>b.textContent='Copiar mensagem',1600)};try{navigator.clipboard.writeText(t).then(ok,()=>{b.textContent='Selecione e copie o texto'})}catch(_){b.textContent='Selecione e copie o texto'}});
+let P='rec';
+const v=id=>Math.max(0,parseFloat($(id).value)||0);
+function niveis(){$('niv').innerHTML=LV.map(l=>'<div class="card"><b>'+l.n+'</b><div class="arcmini" aria-hidden="true">'+Array.from({length:16},(_,i)=>'<i class="'+(i<l.n?'on':'')+'"></i>').join('')+'</div><h3>'+l.nm+'</h3><p>'+l.txt+'</p><span class="pill">'+(l.k==='rA'?brl(v('rA')+v('rB'))+' por clínica':'+ '+brl(v(l.k)))+'</span></div>').join('')}
+function calc(){const n=+$('n').value,m=v('mens'),d=v('dI')/100;let ind=0,cost=0,lab='recebe quem indica';
+ if(P==='rec'){ind=n*(v('rA')+v('rB'))+(n>=4?v('b4'):0)+(n>=8?v('b8'):0)+(n>=16?v('b16'):0);cost=ind+n*m*d;lab='recebe a recepcionista, em Pix'}
+ else if(P==='den'){ind=n*m*v('cD')/100;cost=ind+n*m*d;lab='de crédito para o dentista'}
+ else{ind=n*m*12*v('pP')/100;cost=ind;lab='de comissão ao parceiro em 12 meses'}
+ const rec=n*m*12;return{n,ind,cost,lab,cac:n?cost/n:0,pct:rec?cost/rec*100:0}}
+const svg=$('arco');
+function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const r=calc();const cx=W/2,rx=Math.min(W*.42,H*.95),ry=H*.6,cy=H*.70;
+ const lv=[1,4,8,16];let s='';
+ for(let i=0;i<16;i++){const a=(195-i*(210/15))*Math.PI/180;const x=cx+rx*Math.cos(a),y=cy-ry*Math.sin(a);const on=i<r.n,big=lv.includes(i+1);const rad=big?Math.max(8,W*.017):Math.max(6,W*.012);
+  if(big)s+='<circle cx="'+x+'" cy="'+y+'" r="'+(rad+5)+'" fill="none" stroke="'+(on?'#c9a961':'rgba(255,255,255,.22)')+'" stroke-width="1.5"/>';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+(on?(i===r.n-1?'#e2c98d':'#c9a961'):'rgba(255,255,255,.14)')+'"/>'}
+ const fs=Math.max(30,Math.min(W*.085,58));
+ s+='<text x="'+cx+'" y="'+(cy-ry*.42)+'" text-anchor="middle" fill="#faf8f3" style="font:600 '+fs+'px Fraunces,Georgia,serif">'+brl(r.ind)+'</text>';
+ s+='<text x="'+cx+'" y="'+(cy-ry*.42+26)+'" text-anchor="middle" fill="#8ea3bd" style="font:600 14px Inter,sans-serif">'+r.lab+'</text>';
+ s+='<text x="'+cx+'" y="'+(cy-ry*.42+50)+'" text-anchor="middle" fill="#e2c98d" style="font:600 14px Inter,sans-serif">'+r.n+' de 16 pontos acesos</text>';
+ svg.innerHTML=s;
+ $('nv').textContent=r.n;$('oInd').textContent=brl(r.ind);$('oIndL').textContent=r.lab;$('oCac').textContent=brl(r.cac);$('oPct').textContent=Math.round(r.pct)+'%'}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{P=b.dataset.p;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw()}));
+document.querySelectorAll('#simulador input').forEach(i=>i.addEventListener('input',()=>{draw();niveis()}));
+niveis();draw();
+}
+</script>
+</body>
+</html>

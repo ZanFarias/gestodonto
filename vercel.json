@@ -71,6 +71,10 @@
       "dest": "/eventos/index.html"
     },
     {
+      "src": "/indicacao/?",
+      "dest": "/indicacao/index.html"
+    },
+    {
       "src": "/estrutura/?",
       "dest": "/index.html"
     },
