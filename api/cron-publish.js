@@ -69,7 +69,7 @@ module.exports = async (req, res) => {
 
   // Agenda fixa do Instagram (content/agenda-ig.json)
   const ag = await runAgenda(manifest, now);
-  await writeManifest(manifest);
+  try { await writeManifest(manifest); } catch (e) { console.error('manifest não salvo:', e.message); }
 
   res.status(200).json({ ok: true, checked: manifest.pending.length + published + errors, published, errors, agenda: ag });
 };

@@ -36,10 +36,22 @@ async function createContainer(post) {
 }
 
 // Publica no máximo 1 post da agenda por execução. Guarda o estado no manifest (Blob).
+// O próprio Instagram é a fonte da verdade: um post conta como publicado se a legenda
+// dele já está entre as mídias recentes da conta. Assim nada sai duplicado, mesmo sem o Blob.
+const key = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+async function publishedKeys() {
+  const d = await metaFetch(`/${IG_USER_ID}/media?fields=caption&limit=50&access_token=${encodeURIComponent(META_TOKEN)}`);
+  return new Set((d.data || []).map((m) => key(m.caption)));
+}
+
 async function runAgenda(manifest, now = Date.now()) {
   const st = manifest.agenda || (manifest.agenda = {});
-  const due = AGENDA.filter((p) => Date.parse(p.at) <= now && !(st[p.id] && st[p.id].status === 'published'))
-    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const candidates = AGENDA.filter((p) => Date.parse(p.at) <= now).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  if (!candidates.length) return { published: 0, errors: 0 };
+  let onIg;
+  try { onIg = await publishedKeys(); } catch (e) { return { published: 0, errors: 1, error: e.message }; }
+  for (const p of candidates) if (onIg.has(key(p.caption))) st[p.id] = Object.assign(st[p.id] || {}, { status: 'published' });
+  const due = candidates.filter((p) => !onIg.has(key(p.caption)));
   if (!due.length) return { published: 0, errors: 0 };
   const post = due[0];
   const s = st[post.id] || (st[post.id] = { attempts: 0 });
