@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prospecção em Goiânia: clínicas, rotas e speech</title>
+<meta name="theme-color" content="#061a30">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/prospeccao/leaflet/leaflet.css">
+<style>
+/* VOICE mapa comercial interno, mesmo formato do /eventos
+   IDEA Goiânia inteira num mapa: onde ir, em que ordem, e o que falar na porta
+   COLOUR midnight #061a30/#0a2540, champagne #c9a961, azul #8fb6dc, ivory #faf8f3
+   TYPE Fraunces nos títulos, Inter no texto, JetBrains Mono nas marcas */
+:root{
+  --champ:#c9a961;--champ-claro:#e2c98d;--azul:#8fb6dc;--slate:#1a3a5c;
+  --bg:#061a30;--bg2:#0a2540;--surface:rgba(255,255,255,.045);--surface2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.11);--fg:#faf8f3;--muted:#c9d4e3;--soft:#8ea3bd;
+  --ok:#7fd8a8;--warn:#f2c96b;
+  --grad:linear-gradient(100deg,#e2c98d 0%,#c9a961 45%,#8fb6dc 100%);
+  --r:20px;--max:1240px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;font-family:Fraunces,Georgia,serif;font-weight:600;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(16px,3vw)}
+.eyebrow{font:700 12px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--champ-claro);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--grad);border-radius:2px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.tnum{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:50;background:rgba(6,26,48,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.brand .logo{font:600 22px Fraunces,Georgia,serif;letter-spacing:-.01em}
+.brand .logo i{font-style:normal;color:var(--champ)}
+.brand .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700;padding-left:14px;border-left:1px solid var(--line);line-height:1.2}
+.nav{display:flex;gap:22px;font-size:14px;white-space:nowrap}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600}
+.nav a:hover{color:var(--fg)}
+@media (max-width:900px){.nav{display:none}}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:96px 0 72px}
+.hero .onda1{position:absolute;z-index:-3;inset:0;background:radial-gradient(900px 600px at 82% 18%,rgba(143,182,220,.28),transparent 65%),radial-gradient(700px 500px at 12% 100%,rgba(201,169,97,.18),transparent 70%),#0a2540}
+.hero .onda2{position:absolute;z-index:-2;inset:0;opacity:.6}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 0%,transparent 26%)}
+.hero h1{font-size:clamp(40px,6.2vw,76px);margin:20px 0 20px;max-width:900px}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);color:var(--muted);max-width:720px}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.stat{min-width:150px;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stat b{display:block;font:600 36px Fraunces,Georgia,serif;line-height:1}
+.stat span{font-size:13px;color:var(--soft);font-weight:600}
+.rota{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--muted);font-weight:700}
+.rota i{font-style:normal;color:var(--champ)}
+section.sec{padding:84px 0;border-top:1px solid var(--line);position:relative}
+.alt{background:radial-gradient(1000px 500px at 85% 0%,rgba(143,182,220,.14),transparent 60%),var(--bg2)}
+.sec-head{max-width:820px;margin-bottom:36px;display:flex;flex-direction:column;gap:12px}
+.sec-head h2{font-size:clamp(30px,4vw,46px)}
+.sec-head p{color:var(--muted);font-size:18px}
+.mapa-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:stretch}
+@media (max-width:980px){.mapa-grid{grid-template-columns:1fr}}
+.mapa-box{position:relative;border-radius:28px;border:1px solid var(--line);background:radial-gradient(600px 400px at 55% 45%,rgba(201,169,97,.10),transparent 70%),radial-gradient(500px 500px at 30% 80%,rgba(143,182,220,.14),transparent 70%),#04142a;overflow:hidden;min-height:520px}
+.mapa-box::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 85%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 40%,transparent 85%)}
+.mapa-box svg{position:relative;display:block;width:100%;height:100%}
+.mapa-legenda{position:absolute;left:18px;bottom:16px;display:flex;gap:14px;font-size:12px;color:var(--soft);font-weight:700}
+.mapa-legenda span{display:inline-flex;align-items:center;gap:6px}
+.mapa-legenda i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.node{cursor:pointer;outline:none}
+.node .halo{transition:opacity .25s}
+.node:hover .halo,.node.on .halo,.node:focus-visible .halo{opacity:.55}
+.node text{font:700 12px Inter,sans-serif;fill:#dfe7f1;paint-order:stroke;stroke:#04142a;stroke-width:4px;pointer-events:none}
+.node.on text{fill:#fff}
+@keyframes pulso{0%{r:6;opacity:.8}100%{r:26;opacity:0}}
+.pulso{animation:pulso 2.4s ease-out infinite}
+.linha{stroke-dasharray:3 6;animation:flui 30s linear infinite}
+@keyframes flui{to{stroke-dashoffset:-400}}
+.regioes{display:flex;flex-direction:column;gap:10px}
+.reg{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;transition:border-color .2s,background .2s,transform .2s}
+.reg:hover{border-color:rgba(201,169,97,.55);transform:translateX(3px)}
+.reg.on{border-color:var(--champ);background:linear-gradient(100deg,rgba(201,169,97,.16),rgba(143,182,220,.12))}
+.reg .n{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.reg.on .n{background:var(--grad);border-color:transparent;color:#061a30}
+.reg b{display:block;font-size:17px}
+.reg small{color:var(--soft);font-size:13px;font-weight:600}
+.reg .ct{font-size:13px;font-weight:800;color:var(--muted);white-space:nowrap;text-align:right}
+.reg .ct em{font-style:normal;color:var(--ok)}
+.top-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:980px){.top-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.top-grid{grid-template-columns:1fr}}
+.pcard{position:relative;padding:24px;border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.pcard::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.pcard .rk{font:700 12px "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--champ-claro);text-transform:uppercase}
+.pcard h3{font-size:22px}
+.pcard .meta{font-size:14px;color:var(--muted);font-weight:600}
+.pcard p{font-size:15px;color:var(--muted)}
+.pcard .acao{margin-top:auto;padding-top:8px;font-size:13px;font-weight:800;color:var(--fg)}
+.pcard .acao span{color:var(--champ-claro)}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:28px;padding:14px;border-radius:18px;border:1px solid var(--line);background:rgba(6,26,48,.7);position:sticky;top:74px;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.filtros label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-right:2px}
+.filtros select,.filtros input{font:inherit;font-size:16px;font-weight:600;color:var(--fg);background:#0a2540;border:1px solid var(--line);border-radius:999px;padding:8px 14px;outline:none;min-height:42px}
+.filtros select:focus,.filtros input:focus{border-color:var(--champ)}
+.filtros input{min-width:200px;flex:1}
+.filtros .cont{margin-left:auto;font-size:14px;color:var(--muted);font-weight:700}
+.btn{cursor:pointer;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);min-height:42px}
+.btn:hover{border-color:var(--champ)}
+.mes{margin-bottom:34px}
+.mes h3{font:700 14px "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mes h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.mes h3 b{color:var(--fg)}
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:640px){.stats{display:grid;grid-template-columns:1fr 1fr}.stat{min-width:0}}
+@media (max-width:860px){.lista{grid-template-columns:1fr}.filtros{position:static}.filtros input{min-width:0;width:100%}.ev{grid-template-columns:64px 1fr;gap:12px;padding:14px}}
+.ev{display:grid;align-items:start;grid-template-columns:78px 1fr;gap:16px;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,transform .2s}
+.ev:hover{border-color:rgba(201,169,97,.45);transform:translateY(-2px)}
+.dt{border-radius:14px;background:linear-gradient(160deg,rgba(201,169,97,.24),rgba(143,182,220,.18));border:1px solid rgba(226,201,141,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 4px;line-height:1.05;min-height:78px}
+.dt b{font:600 21px Fraunces,Georgia,serif}
+.dt span{font:700 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--champ-claro);margin-top:4px}
+.dt.tbd{background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.22)}
+.dt.tbd b{font-size:15px}
+.ev h4{margin:0;font:600 19px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.ev .loc{font-size:14px;color:var(--muted);font-weight:600;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip.st-confirmado{color:#0b2a1c;background:var(--ok);border-color:transparent}
+.chip.st-previsto{color:#2a1f00;background:var(--warn);border-color:transparent}
+.chip.st-a-confirmar{color:var(--fg);border-style:dashed}
+.chip.fit{color:#fff;background:rgba(201,169,97,.18);border-color:rgba(201,169,97,.5)}
+.ev p{font-size:14.5px;color:var(--muted)}
+.ev dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:10px 0 0;font-size:13.5px}
+.ev dt{color:var(--soft);font-weight:600}.ev dd{margin:0;color:var(--muted)}
+.ev .rod{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;font-weight:700}
+.ev .rod .ac{color:var(--fg)}
+.ev .rod .ac span{color:var(--champ-claro)}
+.ev .rod a{color:var(--soft);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.2)}
+.ev .rod a:hover{color:var(--fg);border-color:var(--champ)}
+.vazio{padding:40px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:18px}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.met{grid-template-columns:1fr}}
+.met div{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.met h3{font-size:19px;margin:10px 0 8px}
+.met p{font-size:15px;color:var(--muted)}
+.aviso{margin-top:24px;padding:16px 20px;border-radius:14px;background:rgba(201,169,97,.1);border:1px solid rgba(201,169,97,.4);font-size:15px;color:var(--muted)}
+.aviso b{color:var(--champ-claro)}
+footer{padding:40px 0 60px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center}
+footer .logo{font:600 20px Fraunces,Georgia,serif}
+footer .logo i{font-style:normal;color:var(--champ)}
+footer p{color:var(--soft);font-size:14px}
+
+.map-wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+@media (max-width:980px){.map-wrap{grid-template-columns:1fr}}
+#map{height:640px;border-radius:28px;border:1px solid var(--line);background:#04142a;overflow:hidden}
+@media (max-width:640px){#map{height:480px}}
+.leaflet-container{font-family:Inter,system-ui,sans-serif;background:#04142a}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#0a2540;color:var(--fg);border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.leaflet-popup-content{margin:14px 16px;font-size:14px;line-height:1.45;min-width:240px}
+.leaflet-container a{color:var(--champ-claro)}
+.leaflet-control-attribution{background:rgba(6,26,48,.75)!important;color:var(--soft)!important}
+.leaflet-control-attribution a{color:var(--muted)!important}
+.leaflet-bar a{background:#0a2540;color:var(--fg);border-color:var(--line)}
+.pp h4{margin:0 0 4px;font:600 17px/1.2 Fraunces,Georgia,serif}
+.pp .l{color:var(--muted);font-size:13px}
+.pp .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pp .acts a,.cc .rod a,.mini{font-size:12px;font-weight:800;text-decoration:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--fg)!important;background:var(--surface2)}
+.pp .warn,.cc .warn{color:var(--warn);font-size:12.5px;font-weight:700;margin-top:6px}
+.tier{display:inline-block;font:800 11px "JetBrains Mono",monospace;letter-spacing:.08em;padding:3px 8px;border-radius:999px;margin-right:6px;vertical-align:middle}
+.tier.A{background:#e2c98d;color:#2a1f00}.tier.B{background:#8fb6dc;color:#061a30}.tier.C{background:#3a5372;color:#e6edf5}
+.side{display:flex;flex-direction:column;gap:10px}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.tg{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:40px}
+.tg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.tg.off{opacity:.4}
+.reg .ct small{display:block}
+.polos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.polos{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.polos{grid-template-columns:1fr}}
+.polo{padding:20px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.polo::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.polo .big{font:600 40px/1 Fraunces,Georgia,serif}
+.polo .big small{font:700 13px Inter,sans-serif;color:var(--soft);margin-left:6px}
+.polo h3{font-size:19px}
+.polo p{font-size:14px;color:var(--muted)}
+.polo .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tab{cursor:pointer;font-size:14px;font-weight:800;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:42px}
+.tab.on{background:var(--grad);color:#061a30;border-color:transparent}
+.rotas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.rotas{grid-template-columns:1fr}}
+.rt{padding:20px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.rt header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.rt .id{font:700 13px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--champ-claro)}
+.rt h3{font-size:20px;margin-top:4px}
+.rt .meta{font-size:13px;color:var(--soft);font-weight:700}
+.rt ol{margin:8px 0 12px;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.rt li{font-size:14px;color:var(--muted)}
+.rt li b{color:var(--fg);font-weight:700}
+.rt li .cl{display:none;font-size:13px;color:var(--soft);margin-top:2px}
+.rt .acts{display:flex;gap:8px;flex-wrap:wrap}
+.rt.open li .cl{display:block}
+button.mini{cursor:pointer;font-family:inherit}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+.cc{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.cc h4{margin:0;font:600 17px/1.25 Fraunces,Georgia,serif}
+.cc .l{font-size:13.5px;color:var(--muted)}
+.cc .sg{font-size:12.5px;color:var(--soft);font-weight:600}
+.cc .rod{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+select.st{font:inherit;font-size:13px;font-weight:700;color:var(--fg);background:#0a2540;border:1px solid var(--line);border-radius:999px;padding:5px 10px;min-height:34px}
+.mais{display:flex;justify-content:center;margin-top:22px;gap:10px;flex-wrap:wrap}
+.speech{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+@media (max-width:980px){.speech{grid-template-columns:1fr}}
+.script{padding:26px;border-radius:22px;border:1px solid var(--line);background:var(--surface)}
+.script h3{font-size:24px;margin-bottom:6px}
+.script .sub{color:var(--soft);font-size:14px;font-weight:600;margin-bottom:16px}
+.passo{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.passo .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:rgba(201,169,97,.16);border:1px solid rgba(201,169,97,.4);color:var(--champ-claro);font-size:14px}
+.passo b{display:block;margin-bottom:4px}
+.passo p{font-size:15.5px;color:var(--muted)}
+.passo q{display:block;margin-top:6px;padding:10px 14px;border-left:3px solid var(--champ);background:rgba(201,169,97,.08);border-radius:0 12px 12px 0;color:var(--fg);font-size:15.5px;quotes:none}
+.calc{padding:26px;border-radius:22px;border:1px solid rgba(201,169,97,.45);background:linear-gradient(160deg,rgba(201,169,97,.14),rgba(143,182,220,.10));position:sticky;top:84px}
+.calc h3{font-size:22px;margin-bottom:14px}
+.calc label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:700;color:var(--muted);margin:10px 0}
+.calc input{width:120px;font:inherit;font-size:16px;font-weight:700;color:var(--fg);background:#0a2540;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:right}
+.calc .res{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:10px}
+.calc .res div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.calc .res b{font:600 28px Fraunces,Georgia,serif}
+.calc .res .ok b{color:var(--ok)}
+.calc .fala{margin-top:14px;font-size:14.5px;color:var(--fg);background:rgba(6,26,48,.55);border-radius:14px;padding:12px 14px}
+.obj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.obj{grid-template-columns:1fr}}
+.obj details{padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.obj summary{cursor:pointer;font:600 18px/1.3 Fraunces,Georgia,serif;list-style:none}
+.obj summary::-webkit-details-marker{display:none}
+.obj summary::before{content:"+ ";color:var(--champ)}
+.obj details[open] summary::before{content:"– "}
+.obj p{margin-top:10px;font-size:15px;color:var(--muted)}
+.obj p b{color:var(--fg)}
+.cad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.cad{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cad{grid-template-columns:1fr}}
+.cad div{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.cad .d{font:700 13px "JetBrains Mono",monospace;color:var(--champ-claro);letter-spacing:.1em}
+.cad h4{margin:6px 0;font:600 18px Fraunces,Georgia,serif}
+.cad p{font-size:14.5px;color:var(--muted)}
+.msg{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:860px){.msg{grid-template-columns:1fr}}
+.msg div{padding:18px;border-radius:16px;border:1px dashed rgba(255,255,255,.22);background:rgba(255,255,255,.03)}
+.msg h4{margin:0 0 8px;font:700 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.msg p{font-size:15px;color:var(--fg);white-space:pre-line}
+.dicas{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.dicas{grid-template-columns:1fr}}
+.dicas div{padding:16px 18px;border-radius:16px;background:rgba(143,182,220,.08);border:1px solid rgba(143,182,220,.3);font-size:14.5px;color:var(--muted)}
+.dicas b{color:var(--fg);display:block;margin-bottom:4px}
+</style>
+</head>
+<body id="topo">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo"><span class="logo">Gest<i>O</i>donto</span><span class="tag">Prospecção Goiânia<br>uso interno</span></a>
+    <nav class="nav">
+      <a href="#mapa">Mapa</a><a href="#predios">Prédios</a><a href="#rotas">Rotas</a><a href="#lista">Lista</a><a href="#speech">Speech</a><a href="#objecoes">Objeções</a><a href="#cadencia">Follow-up</a><a href="#metodo">Como ler</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="onda1" aria-hidden="true"></div>
+  <svg class="onda2" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="hw" x1="0" x2="1"><stop offset="0" stop-color="#c9a961" stop-opacity="0"/><stop offset=".5" stop-color="#c9a961" stop-opacity=".5"/><stop offset="1" stop-color="#8fb6dc" stop-opacity=".35"/></linearGradient></defs><path d="M-50 430 C 250 330, 520 520, 820 380 S 1150 260, 1260 300" fill="none" stroke="url(#hw)" stroke-width="2"/><path d="M-50 470 C 280 380, 540 560, 860 420 S 1160 310, 1260 340" fill="none" stroke="url(#hw)" stroke-width="1.2"/><path d="M-50 510 C 300 430, 560 600, 900 460 S 1170 360, 1260 380" fill="none" stroke="url(#hw)" stroke-width=".8"/></svg>
+  <div class="wrap">
+    <span class="eyebrow">Prospecção porta a porta</span>
+    <h1>Todas as clínicas de Goiânia, <span class="grad-text">por onde começar</span> e o que falar</h1>
+    <p class="lead">Cada clínica e consultório odontológico com perfil público no Google Maps, pontuado por porte e sinais de agenda manual, agrupado em rotas de meio período e com o speech da recepção ao dono.</p>
+    <div class="stats" id="stats"></div>
+    <div class="rota">Ordem sugerida: Centro e Oeste <i>→</i> Bueno <i>→</i> Jardim Goiás <i>→</i> Campinas <i>→</i> Parque Amazônia <i>→</i> Sudoeste <i>→</i> Norte e Leste <i>→</i> Noroeste</div>
+  </div>
+</section>
+
+<section class="sec" id="mapa">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Mapa</span>
+      <h2>Goiânia inteira, ponto a ponto</h2>
+      <p>Dourado é prioridade A, azul é B e cinza é C. Clique numa região para aproximar e num ponto para ver telefone, sinais, rota e marcar a visita.</p>
+    </div>
+    <div class="map-wrap">
+      <div id="map" role="region" aria-label="Mapa das clínicas odontológicas de Goiânia"></div>
+      <div class="side">
+        <div class="toggles" id="toggles"></div>
+        <div class="regioes" id="regioes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="predios">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Comece pelos prédios</span>
+      <h2>Os 12 endereços com mais consultórios juntos</h2>
+      <p>Num prédio comercial você visita dez, quinze consultórios sem tirar o carro da garagem. É o melhor custo por visita da cidade: suba até o último andar e desça de sala em sala.</p>
+    </div>
+    <div class="polos" id="polos"></div>
+  </div>
+</section>
+
+<section class="sec" id="rotas">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Rotas</span>
+      <h2>Rotas de meio período, região por região</h2>
+      <p>Cada rota tem até 8 paradas, com as clínicas A e as B que dividem prédio com outras. A ordem das paradas já é a do trajeto. Abra no Google Maps e siga.</p>
+    </div>
+    <div class="tabs" id="tabsRotas"></div>
+    <div class="rotas" id="listaRotas"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="lista">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Lista completa</span>
+      <h2>Busque, filtre e marque o que já foi feito</h2>
+      <p>O status que você marca fica salvo neste navegador e vai junto na planilha que você baixa.</p>
+    </div>
+    <div class="filtros">
+      <input type="search" id="q" placeholder="Buscar nome, rua, prédio ou telefone" aria-label="Buscar">
+      <select id="fz" aria-label="Região"><option value="">Todas as regiões</option></select>
+      <select id="ft" aria-label="Prioridade"><option value="">Todas as prioridades</option><option value="A">Prioridade A</option><option value="B">Prioridade B</option><option value="C">Prioridade C</option></select>
+      <select id="fp" aria-label="Plano sugerido"><option value="">Todos os planos</option><option value="2">Clínica (até 8)</option><option value="1">Profissional (até 3)</option><option value="0">Essencial (1)</option></select>
+      <select id="fs" aria-label="Status"><option value="">Todos os status</option></select>
+      <button class="btn" id="csv" type="button">Baixar planilha (CSV)</button>
+      <span class="cont" id="cont"></span>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="mais"><button class="btn" id="maisBtn" type="button">Mostrar mais 60</button></div>
+  </div>
+</section>
+
+<section class="sec" id="speech">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Speech</span>
+      <h2>O que falar na porta, na recepção e com o dono</h2>
+      <p>A recepcionista sente a dor das faltas todo dia, mas quem assina é o dono. O roteiro trata as duas conversas de forma diferente, e a conta das faltas é o centro das duas.</p>
+    </div>
+    <div class="tabs" id="tabsSpeech">
+      <button class="tab on" type="button" data-s="rec">Recepção (2 min)</button>
+      <button class="tab" type="button" data-s="dono">Dono ou dentista (10 min)</button>
+      <button class="tab" type="button" data-s="solo">Consultório individual</button>
+    </div>
+    <div class="speech">
+      <div>
+        <div class="script" data-s="rec">
+          <h3>Na recepção</h3>
+          <p class="sub">Objetivo: sair com o nome do decisor, o melhor horário para falar com ele e a recepcionista do seu lado.</p>
+          <div class="passo"><span class="n">1</span><div><b>Abertura curta, sem pasta na mão</b><q>Bom dia! Tudo bem? Sou [nome], da GestOdonto, um sistema de gestão para clínica odontológica aqui de Goiânia. Prometo ser rápido: posso te fazer uma pergunta sobre a agenda de vocês?</q></div></div>
+          <div class="passo"><span class="n">2</span><div><b>Pergunte pela dor dela, não pelo sistema</b><q>Como vocês confirmam as consultas do dia seguinte hoje? É você que liga ou manda mensagem um por um?</q><q>E numa semana normal, quantos pacientes faltam sem avisar?</q><p>Escute e repita o número que ela falar. É esse número que você vai levar para o dono.</p></div></div>
+          <div class="passo"><span class="n">3</span><div><b>Uma frase de solução</b><q>A GestOdonto manda o lembrete e a confirmação pelo WhatsApp sozinha, e a resposta do paciente já aparece na agenda. Você para de ligar no fim da tarde e o horário vago aparece antes, dá tempo de encaixar alguém.</q></div></div>
+          <div class="passo"><span class="n">4</span><div><b>Peça o caminho até o decisor</b><q>Quem decide sobre sistema aqui, é o doutor ou a doutora [nome]? Qual o melhor dia e horário para eu falar dez minutos com ele? Posso deixar esse cartão com a conta de quanto as faltas custam por mês?</q></div></div>
+          <div class="passo"><span class="n">5</span><div><b>Apresente o programa de indicação da recepção</b><q>E tem uma coisa que é só para a recepção: se a clínica assinar pela sua indicação, você recebe um Pix nosso. Tudo combinado às claras com o doutor, a gente manda a mensagem para ele dizendo que foi você que indicou.</q><p>Detalhes e regras na página <a href="/indicacao">/indicacao</a>. A indicação é sempre declarada ao dono.</p></div></div>
+          <div class="passo"><span class="n">6</span><div><b>Registre antes de sair do prédio</b><p>Marque o status aqui na lista (Visitada ou Interessada) e anote nome do decisor, horário combinado e quantas faltas por semana ela citou.</p></div></div>
+        </div>
+        <div class="script" data-s="dono" hidden>
+          <h3>Com o dono ou dentista responsável</h3>
+          <p class="sub">Objetivo: sair com o teste de 7 dias ativado na hora, ou com dia e horário da volta.</p>
+          <div class="passo"><span class="n">1</span><div><b>Vá direto ao número</b><q>Doutor, vou ser objetivo. Quantas consultas a agenda tem numa semana? E quantas faltam sem avisar?</q></div></div>
+          <div class="passo"><span class="n">2</span><div><b>Diagnóstico em três perguntas</b><q>Como a confirmação é feita hoje? Onde fica o prontuário, no papel, em planilha ou em outro sistema? E o financeiro, convênio e comissão de dentista, quem fecha no fim do mês?</q></div></div>
+          <div class="passo"><span class="n">3</span><div><b>Faça a conta na frente dele</b><p>Use a calculadora ao lado com os números dele. Com o exemplo padrão:</p><q>Com 40 consultas por semana, ticket de R$ 250 e 20% de faltas, são R$ 8.660 por mês de cadeira vazia. Se o lembrete automático recuperar só um quarto disso, são R$ 2.165 de volta todo mês.</q></div></div>
+          <div class="passo"><span class="n">4</span><div><b>Mostre em dois minutos, no celular</b><p>Agenda, lembrete e confirmação pelo WhatsApp, prontuário com odontograma e a IA que ajuda a escrever a evolução, financeiro com convênios e comissões. Mostre só o que responde ao que ele falou no passo 2.</p></div></div>
+          <div class="passo"><span class="n">5</span><div><b>Feche no teste, não na venda</b><q>Testa sete dias, sem cartão e sem fidelidade. Eu ativo agora com o senhor em cinco minutos e volto na [dia] para ver como foi a primeira semana. Qual o WhatsApp e o e-mail da clínica para o acesso?</q></div></div>
+          <div class="passo"><span class="n">6</span><div><b>Indique o plano pelo tamanho</b><p>Até 1 dentista: Essencial. Até 3: Profissional. Até 8: Clínica. Dentista a mais tem valor extra por plano. O plano sugerido em cada ficha é só um ponto de partida: confirme na conversa quantos dentistas atendem.</p></div></div>
+        </div>
+        <div class="script" data-s="solo" hidden>
+          <h3>Consultório individual (Dr. ou Dra. sozinho)</h3>
+          <p class="sub">Geralmente não tem recepcionista: o dentista é a recepção. A conversa é mais curta e o argumento é tempo.</p>
+          <div class="passo"><span class="n">1</span><div><b>Respeite o atendimento</b><q>Doutora, sei que está entre pacientes. Posso deixar um cartão e voltar no horário que for melhor? Leva dez minutos.</q></div></div>
+          <div class="passo"><span class="n">2</span><div><b>Fale do tempo, não do faturamento</b><q>Quanto tempo a senhora gasta por dia respondendo WhatsApp para confirmar horário? A GestOdonto confirma sozinha e a senhora só olha a agenda.</q></div></div>
+          <div class="passo"><span class="n">3</span><div><b>Conta pequena, mas real</b><q>Com 20 consultas por semana e duas faltas, a R$ 250 cada, são cerca de R$ 2.165 por mês que somem. Recuperar uma falta por semana já devolve mais de R$ 1.000 por mês.</q></div></div>
+          <div class="passo"><span class="n">4</span><div><b>Teste e plano Essencial</b><q>O Essencial é para um dentista. Testa sete dias, sem cartão. Se gostar, continua. Se não, não paga nada.</q></div></div>
+        </div>
+      </div>
+      <aside class="calc" aria-label="Calculadora de faltas">
+        <h3>Calculadora de faltas</h3>
+        <label>Consultas por semana <input type="number" id="c1" value="40" min="1" inputmode="numeric"></label>
+        <label>Ticket médio (R$) <input type="number" id="c2" value="250" min="1" inputmode="numeric"></label>
+        <label>Faltas (%) <input type="number" id="c3" value="20" min="0" max="100" inputmode="numeric"></label>
+        <label>Recuperação com lembrete (%) <input type="number" id="c4" value="25" min="0" max="100" inputmode="numeric"></label>
+        <div class="res">
+          <div><span>Faltas por mês</span><b id="r1"></b></div>
+          <div><span>Perdido por mês</span><b id="r2"></b></div>
+          <div class="ok"><span>Recuperado por mês</span><b id="r3"></b></div>
+          <div class="ok"><span>Recuperado em 12 meses</span><b id="r4"></b></div>
+        </div>
+        <p class="fala" id="fala"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="objecoes">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Objeções</span>
+      <h2>As respostas para o que você vai ouvir</h2>
+      <p>Responda com uma pergunta sempre que puder. Quem pergunta conduz a conversa.</p>
+    </div>
+    <div class="obj">
+      <details><summary>"Já temos sistema."</summary><p><b>Qual vocês usam? O que mais incomoda nele?</b> Se a confirmação ainda é manual, o teste de sete dias roda em paralelo, sem migrar nada. No fim da semana compare quantas faltas cada um evitou.</p></details>
+      <details><summary>"Está caro." / "Não tenho orçamento agora."</summary><p>Volte para a conta dele. <b>Compare a mensalidade com o valor de uma ou duas faltas por mês.</b> E o teste é sem cartão: ele vê o resultado antes de pagar qualquer coisa.</p></details>
+      <details><summary>"Não tenho tempo agora."</summary><p><b>Ativar leva cinco minutos.</b> Se não der hoje, marque o dia na hora: "Posso voltar quinta às 11h?" Nunca saia sem data.</p></details>
+      <details><summary>"Nossa agenda é no papel e funciona."</summary><p><b>Funciona até a recepcionista faltar ou o caderno sumir.</b> Pergunte quem confirma as consultas quando ela está de férias e onde ficam os prontuários antigos. O papel não avisa o paciente.</p></details>
+      <details><summary>"Preciso falar com meu sócio."</summary><p>Ótimo sinal. <b>Deixe o teste ativo para os dois verem com dados reais</b> e marque quinze minutos com os dois no fim da semana de teste.</p></details>
+      <details><summary>"A recepção não vai conseguir usar."</summary><p>Traga a recepcionista para a conversa. <b>Foi feito para a rotina dela</b>: ela marca, o lembrete sai sozinho. Ofereça acompanhar a primeira semana de perto.</p></details>
+      <details><summary>"E os dados dos pacientes? LGPD?"</summary><p>Os dados da clínica são da clínica. <b>A GestOdonto tem termos de uso e política de privacidade publicados no site</b>; envie o link e ofereça tirar dúvidas por escrito.</p></details>
+      <details><summary>"Me manda por WhatsApp."</summary><p>Mande, mas com hora marcada: "Mando agora a conta das faltas com os seus números. Posso te ligar amanhã às 10h para ver se ficou alguma dúvida?" Use o modelo do follow-up abaixo.</p></details>
+      <details><summary>"Tenho fidelidade com outro sistema."</summary><p>Pergunte quando vence e anote. <b>Marque o retorno para 30 dias antes do vencimento</b> e mude o status para "Sem interesse" com a data na observação.</p></details>
+      <details><summary>"Faço parte de uma rede ou franquia."</summary><p>A decisão costuma ser da matriz. Pegue o contato de quem decide na rede, agradeça e siga. Essas unidades estão marcadas como prioridade C.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cadencia">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Follow-up</span>
+      <h2>Cadência depois da visita</h2>
+      <p>A maioria das vendas não sai na primeira visita. Sai no retorno combinado.</p>
+    </div>
+    <div class="cad">
+      <div><span class="d">DIA 0</span><h4>Visita</h4><p>Saia com o nome do decisor e um horário marcado. Até duas horas depois, mande o WhatsApp com a conta das faltas.</p></div>
+      <div><span class="d">DIA 1 A 2</span><h4>Conversa com o dono</h4><p>Volte no horário combinado. Meta: ativar o teste de sete dias na hora.</p></div>
+      <div><span class="d">DIA 3</span><h4>Checagem do teste</h4><p>Os lembretes estão saindo? A recepção está marcando no sistema? Resolva qualquer travamento no mesmo dia.</p></div>
+      <div><span class="d">DIA 6</span><h4>Fechamento</h4><p>Véspera do fim do teste: mostre quantas confirmações e remarcações aconteceram e proponha o plano pelo número de dentistas.</p></div>
+      <div><span class="d">DIA 14</span><h4>Segunda chance</h4><p>Se não fechou, refaça a conta com os números reais do teste e ofereça mais uma conversa curta.</p></div>
+      <div><span class="d">DIA 30</span><h4>Nutrir</h4><p>Mande um conteúdo útil (faltas, agenda, prontuário) e pergunte como está a agenda. Sem insistência.</p></div>
+      <div><span class="d">A CADA 90 DIAS</span><h4>Retorno</h4><p>Clínicas com "Sem interesse" voltam para a rota. Anote o motivo e o vencimento do sistema atual.</p></div>
+      <div><span class="d">CLIENTE</span><h4>Indicação</h4><p>Cliente ativo há 30 dias: peça indicação ao dono e lembre a recepção do programa de indicação.</p></div>
+    </div>
+    <div class="msg">
+      <div><h4>WhatsApp depois da visita</h4><p>Oi, Dr. [nome], aqui é [seu nome], da GestOdonto. Passei hoje na clínica e conversei com a [recepcionista].
+Pela conta que fizemos: com [X] consultas por semana e [Y]% de faltas, são cerca de R$ [perda] por mês de cadeira vazia. Recuperando um quarto disso com lembrete automático, voltam R$ [recuperado] por mês.
+Posso ativar o teste de 7 dias com o senhor amanhã às [hora]? É sem cartão e sem fidelidade.</p></div>
+      <div><h4>WhatsApp no dia 6 do teste</h4><p>Dr. [nome], amanhã acaba o teste da GestOdonto. Nesta semana o sistema enviou [N] lembretes e [M] pacientes confirmaram ou remarcaram sem ninguém ligar.
+Para continuar sem perder nada do que já está cadastrado, o plano [plano] atende a clínica. Posso passar aí às [hora] para fechar com o senhor?</p></div>
+    </div>
+    <div class="dicas">
+      <div><b>Melhor horário</b>Das 9h30 às 11h30 e das 14h às 16h30. Evite segunda de manhã, sexta à tarde e o horário de almoço.</div>
+      <div><b>Nos prédios</b>Pegue o elevador até o último andar e desça pela escada, sala por sala. Anote as salas fechadas para a próxima rota.</div>
+      <div><b>O que levar</b>Cartão com QR para gestodonto.com.br, a calculadora aberta no celular e o teste pronto para ativar.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="metodo">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Como ler</span>
+      <h2>De onde vêm os dados e como a nota é feita</h2>
+    </div>
+    <div class="met">
+      <div><span class="eyebrow">Fonte</span><h3>Google Maps, perfil público de empresas</h3><p>Buscas por "dentista", "clínica odontológica" e especialidades em cada bairro de Goiânia, coletadas em 8 e 9 de dezembro de 2026. Só entram dados que a própria clínica publica no perfil comercial: nome, endereço, telefone, site, categoria e avaliações. Duplicadas e endereços de outras cidades foram removidos. Cada ficha tem o link para conferir no Maps.</p></div>
+      <div><span class="eyebrow">Nota de 0 a 100</span><h3>Porte e sinais de agenda manual</h3><p>Soma pontos por número de avaliações (sinal de movimento), ser clínica e não consultório individual, telefone fixo (recepção estruturada), não ter site ou ter só rede social (sinal de agenda manual), dividir prédio com outros consultórios (visita eficiente) e nota alta. Redes e franquias perdem pontos porque a decisão é da matriz. A partir de 65 é A, de 45 a 64 é B, abaixo disso é C.</p></div>
+      <div><span class="eyebrow">Limites</span><h3>O que confirmar na visita</h3><p>O número de dentistas não é público: o plano sugerido usa porte e tipo como estimativa. O bairro "perto de" é calculado pela localização e serve de referência, não de endereço oficial. Pontos perto da divisa com Aparecida estão marcados para confirmar a cidade. Clínicas sem perfil no Maps não aparecem aqui.</p></div>
+    </div>
+    <p class="aviso"><b>Dados de empresas, uso comercial.</b> A lista tem só informações públicas que as clínicas publicam para receber pacientes, sem nenhum dado de paciente. Se alguém pedir para não ser procurado, marque "Não contatar" e respeite.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="logo">Gest<i>O</i>donto</span>
+    <p>Prospecção em Goiânia · dados do Google Maps coletados em 8 e 9/12/2026</p>
+  </div>
+</footer>
+<script src="/prospeccao/leaflet/leaflet.js"></script>
+<script src="/prospeccao/dados.js"></script>
+<script src="/prospeccao/app.js"></script>
+</body>
+</html>
