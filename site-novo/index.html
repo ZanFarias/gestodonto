@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GestOdonto · Agenda cheia. Prontuário em dia. Financeiro no controle.</title>
+<meta name="description" content="Sistema de gestão para clínicas odontológicas: agenda, pacientes, prontuário com odontograma, financeiro e WhatsApp num só lugar. Teste grátis por 7 dias, sem cartão.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --midnight:#0A2540;--slate:#1A3A5C;--champagne:#C9A961;--ivory:#FAF8F3;--sand:#F5F2EA;--ceu:#8FB6DC;--noite:#061A30;
+  --ink:#0A2540;--muted:#4F6378;--line:#E6E1D6;--line-d:rgba(250,248,243,.12);--gold-text:#8A6D2C;--ok:#2F7D5B;
+  --f-title:"Fraunces",Georgia,serif;--f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:18px;--shadow:0 1px 2px rgba(10,37,64,.06),0 18px 50px -12px rgba(10,37,64,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--f-title);font-weight:400;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}img,svg{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--champagne)}
+.dark .eyebrow{color:var(--champagne)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:58ch}
+.dark .lead{color:#B9C6D4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font:600 15px var(--f-body);text-decoration:none;border:1px solid transparent;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--champagne);color:var(--midnight);box-shadow:0 8px 24px -8px rgba(201,169,97,.7)}
+.btn-gold:hover{background:#D6BA78}
+.btn-ink{background:var(--midnight);color:var(--ivory)}
+.btn-ink:hover{background:var(--slate)}
+.btn-ghost{border-color:rgba(250,248,243,.28);color:var(--ivory)}
+.btn-ghost:hover{background:rgba(250,248,243,.08)}
+.btn-line{border-color:var(--line);color:var(--ink);background:#fff}
+.btn svg{width:18px;height:18px}
+section{position:relative}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sec-head{display:grid;gap:18px;margin-bottom:56px;max-width:760px}
+.sec-head h2{font-size:clamp(36px,4.6vw,60px)}
+.sec-head h2 em{font-style:italic;color:var(--slate)}
+.dark .sec-head h2 em{color:var(--champagne)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.nav .wrap{display:flex;align-items:center;gap:32px;height:76px}
+.nav .logo{height:36px;width:auto}
+.nav .logo{color:var(--ivory)}
+.nav-links{display:flex;gap:28px;margin-left:auto}
+.nav-links a{font-size:14.5px;font-weight:500;color:rgba(250,248,243,.78);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.nav-cta .btn{height:42px;padding:0 20px;font-size:14px}
+.nav-cta .entrar{color:var(--ivory);text-decoration:none;font-weight:500;font-size:14.5px;padding:0 8px}
+.nav.solid{background:rgba(250,248,243,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-color:var(--line)}
+.nav.solid .logo{color:var(--midnight)}
+.nav.solid .nav-links a,.nav.solid .entrar{color:var(--muted)}
+.nav.solid .nav-links a:hover{color:var(--ink)}
+.nav.solid .btn-gold{box-shadow:none}
+.burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;color:var(--ivory);cursor:pointer}
+.nav.solid .burger{color:var(--ink)}
+@media (max-width:980px){.nav-links,.nav-cta .entrar{display:none}.nav-cta{margin-left:auto}}
+@media (max-width:560px){.nav-cta .btn{padding:0 16px}.nav .wrap{gap:12px}}
+
+/* HERO */
+.hero{background:var(--midnight);color:var(--ivory);overflow:hidden;padding:150px 0 0;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 78% 30%,rgba(143,182,220,.16),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(201,169,97,.08),transparent 70%);z-index:-1}
+.hero .arco-bg{position:absolute;right:-140px;top:70px;width:min(1040px,115vw);opacity:.9;z-index:-1;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,5.2vw,76px);font-weight:300;letter-spacing:-.035em;line-height:.98}
+.hero h1 span{display:block;white-space:nowrap}
+@media (max-width:420px){.hero h1 span{white-space:normal}}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--champagne)}
+.hero .lead{margin-top:28px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:13.5px;color:#A9B8C8}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust svg{width:16px;height:16px;color:var(--champagne)}
+
+/* app mockup */
+.mock-wrap{position:relative;padding:20px 0 0}
+.mock{background:#fff;color:var(--ink);border-radius:16px;font-size:13px;box-shadow:0 40px 120px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;transform:perspective(1800px) rotateY(-7deg) rotateX(3deg);transform-origin:left center;font-size:12px}
+.mock-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #EEEAE0;background:#FBFAF6}
+.mock-top i{width:9px;height:9px;border-radius:50%;background:#E3DED2}
+.mock-top b{margin-left:12px;font:600 12.5px var(--f-body)}
+.mock-top small{margin-left:auto;font:500 11px var(--f-mono);color:var(--muted)}
+.mock-body{display:grid;grid-template-columns:52px 1fr}
+.mock-side{background:var(--midnight);display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0}
+.mock-side span{width:22px;height:22px;border-radius:7px;background:rgba(250,248,243,.12)}
+.mock-side span.on{background:var(--champagne)}
+.mock-main{padding:14px 16px 18px}
+.mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.mock-kpis div{border:1px solid #EEEAE0;border-radius:10px;padding:8px 10px}
+.mock-kpis small{display:block;color:var(--muted);font-size:10px}
+.mock-kpis b{font:600 16px var(--f-mono)}
+.mock-kpis b.g{color:var(--ok)}
+.agenda{display:grid;grid-template-columns:38px repeat(3,1fr);gap:4px}
+.agenda .h{font:500 10px var(--f-mono);color:#93A1B0;padding-top:2px}
+.agenda .col-h{font:600 10.5px var(--f-body);color:var(--muted);padding-bottom:4px}
+.slot{border-radius:8px;padding:6px 8px;min-height:38px;font-size:10.5px;line-height:1.3;border-left:3px solid}
+.slot b{display:block;font-weight:600;font-size:11px}
+.s1{background:#EAF1F8;border-color:#5B8DBE}.s2{background:#F6F0E1;border-color:var(--champagne)}.s3{background:#E8F3EC;border-color:var(--ok)}.s0{border:1px dashed #E3DED2;border-left:1px dashed #E3DED2;background:transparent}
+.float{position:absolute;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 24px 60px -18px rgba(0,0,0,.45);padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:13px;line-height:1.35;animation:bob 6s ease-in-out infinite}
+.float .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.float small{color:var(--muted);font-size:11.5px;display:block}
+.f-wa{left:-40px;bottom:-26px}.f-wa .ic{background:#E6F4EA;color:#1F8A4C}
+.f-pix{right:-14px;top:-6px;animation-delay:-3s}.f-pix .ic{background:#F6F0E1;color:var(--gold-text)}
+.f-pix b{font-family:var(--f-mono)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.hero-foot{margin-top:90px;border-top:1px solid var(--line-d);padding:26px 0 30px;display:flex;flex-wrap:wrap;gap:18px 44px;justify-content:space-between;font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#7F93A8}
+.hero-foot b{color:var(--ivory);font-weight:500}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.mock{transform:none}.f-wa{left:-6px}.f-pix{right:-6px}.hero{padding-top:120px}}
+@media (max-width:560px){.res-sm .v{font-size:22px}.mock-kpis div:nth-child(3){display:none}.mock-kpis{grid-template-columns:1fr 1fr}.f-pix{top:-34px}.float{font-size:12px;padding:10px 12px}.f-wa{bottom:-18px}.mock-kpis b{font-size:13px}.agenda{grid-template-columns:32px repeat(2,1fr)}.agenda .c3{display:none}}
+
+/* PROBLEM strip */
+.chaos{background:var(--sand);border-bottom:1px solid var(--line)}
+.chaos .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:center;padding-top:90px;padding-bottom:90px}
+.chaos h2{font-size:clamp(30px,3.6vw,46px)}
+.chaos h2 s{text-decoration-color:var(--champagne);text-decoration-thickness:3px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14.5px;color:var(--muted);display:inline-flex;gap:8px;align-items:center}
+.chip.x::before{content:"×";color:#B4553F;font-weight:700}
+.chip.ok{background:var(--midnight);color:var(--ivory);border-color:var(--midnight)}
+.chip.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--champagne)}
+@media (max-width:860px){.chaos .wrap{grid-template-columns:1fr;gap:32px}}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative;transition:transform .3s,box-shadow .3s}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.tile h3{font-size:26px}
+.tile p{color:var(--muted);font-size:15px}
+.tile .num{font:500 11px var(--f-mono);letter-spacing:.12em;color:var(--gold-text)}
+.t-a{grid-column:span 4}.t-b{grid-column:span 2}.t-c{grid-column:span 2}.t-d{grid-column:span 2}.t-e{grid-column:span 2}.t-f{grid-column:span 6;background:var(--midnight);color:var(--ivory);border-color:var(--midnight)}
+.t-f p{color:#B9C6D4}
+.viz{margin-top:auto;padding-top:14px}
+/* mini agenda week */
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.week div{display:grid;gap:6px}
+.week i{display:block;height:18px;border-radius:5px;background:#EEF3F8}
+.week i.b{background:#CFE0EF}.week i.g{background:var(--champagne)}.week i.e{background:transparent;border:1px dashed var(--line)}
+.week small{font:500 10px var(--f-mono);color:#93A1B0;text-align:center}
+/* odontograma */
+.teeth{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.teeth i{aspect-ratio:1/1.25;border-radius:7px 7px 10px 10px;background:#F1ECE1;border:1px solid var(--line)}
+.teeth i.t{background:#EAF1F8;border-color:#5B8DBE}.teeth i.p{background:#F6F0E1;border-color:var(--champagne)}
+/* chat */
+.bubbles{display:grid;gap:8px;font-size:13px}
+.bub{padding:9px 12px;border-radius:14px;max-width:90%;line-height:1.35}
+.bub.in{background:#F1ECE1;border-bottom-left-radius:4px}
+.bub.out{background:#DCF3E3;justify-self:end;border-bottom-right-radius:4px}
+.bub small{display:block;font:500 10px var(--f-mono);color:#7A8A99;margin-top:3px;text-align:right}
+/* fin bars */
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px}
+.bars i{flex:1;border-radius:6px 6px 2px 2px;background:#DCE6F0}
+.bars i:last-child{background:var(--champagne)}
+.finrow{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:10px}
+.finrow b{font:600 15px var(--f-mono);color:var(--ink)}
+/* prontuario */
+.doc{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:12.5px;background:var(--ivory);display:grid;gap:7px}
+.doc i{display:block;height:7px;border-radius:4px;background:#E6E1D6}
+.doc .sig{display:flex;align-items:center;gap:8px;font:500 11px var(--f-mono);color:var(--ok);margin-top:4px}
+.mods{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:8px}
+.mods div{border-top:1px solid var(--line-d);padding-top:16px}
+.mods b{display:block;font-family:var(--f-title);font-weight:400;font-size:20px;margin-bottom:4px;color:var(--ivory)}
+.mods span{font-size:14px;color:#A9B8C8}
+@media (max-width:980px){.t-a,.t-b,.t-c,.t-d,.t-e{grid-column:span 3}.mods{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.bento{grid-template-columns:1fr}.t-a,.t-b,.t-c,.t-d,.t-e,.t-f{grid-column:auto}.mods{grid-template-columns:1fr}}
+
+/* JOURNEY */
+.journey{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
+.step{position:relative;padding-right:22px}
+.dot{width:56px;height:56px;border-radius:50%;background:var(--ivory);border:1px solid var(--line);display:grid;place-items:center;position:relative;z-index:1;margin-bottom:22px;font:500 13px var(--f-mono);color:var(--muted);transition:all .4s}
+.step.on .dot{background:var(--midnight);color:var(--champagne);border-color:var(--midnight)}
+.step:last-child .dot{background:var(--champagne);color:var(--midnight);border-color:var(--champagne)}
+.step small{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text)}
+.step h4{font-size:22px;margin:6px 0 8px}
+.step p{font-size:14.5px;color:var(--muted)}
+.patient{display:inline-flex;align-items:center;gap:12px;background:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 8px;margin-bottom:44px;font-size:14.5px}
+.patient i{width:34px;height:34px;border-radius:50%;background:var(--slate);color:var(--ivory);display:grid;place-items:center;font:600 13px var(--f-body);font-style:normal}
+@media (max-width:900px){.steps{grid-template-columns:1fr;gap:28px}.steps::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--line) 0 6px,transparent 6px 12px)}.step{display:grid;grid-template-columns:56px 1fr;gap:0 20px;padding:0}.step .dot{grid-row:span 3;margin:0}}
+
+/* CALC */
+.calc{background:var(--midnight);color:var(--ivory);overflow:hidden}
+.calc .arco-bg{position:absolute;right:-220px;top:-120px;width:820px;opacity:.6;pointer-events:none}
+.calc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start;position:relative}
+.panel{background:rgba(250,248,243,.04);border:1px solid var(--line-d);border-radius:24px;padding:34px;backdrop-filter:blur(4px)}
+.field{margin-bottom:28px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;color:#B9C6D4;margin-bottom:12px}
+.field output{font:600 20px var(--f-mono);color:var(--ivory)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--champagne) var(--p,50%),rgba(250,248,243,.14) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ivory);border:5px solid var(--champagne);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ivory);border:5px solid var(--champagne)}
+input[type=range]:focus-visible{box-shadow:0 0 0 4px rgba(201,169,97,.35)}
+.result{display:grid;gap:14px}
+.res-big{padding:34px;border-radius:24px;background:var(--ivory);color:var(--ink)}
+.res-big small{font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text)}
+.res-big .v{font:500 clamp(44px,6vw,76px)/1 var(--f-mono);letter-spacing:-.04em;margin:14px 0 8px}
+.res-big p{color:var(--muted);font-size:15px}
+.res-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.res-sm{padding:24px;border-radius:20px;border:1px solid var(--line-d)}
+.res-sm small{font-size:13px;color:#A9B8C8;display:block}
+.res-sm .v{font:500 30px var(--f-mono);margin-top:8px;color:var(--champagne)}
+.res-sm .v.w{color:var(--ivory)}
+.note{font-size:13px;color:#7F93A8;margin-top:6px}
+@media (max-width:900px){.calc-grid{grid-template-columns:1fr;gap:36px}}
+
+/* AI + SEC */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{border-radius:24px;padding:40px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:18px}
+.card h3{font-size:clamp(28px,3vw,38px)}
+.card p{color:var(--muted)}
+.card.sand{background:var(--sand)}
+.list{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px}
+.list li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:15px;color:var(--muted)}
+.list li b{color:var(--ink);font-weight:600}
+.list svg{width:20px;height:20px;color:var(--gold-text);margin-top:2px}
+.ai-demo{border-radius:16px;background:var(--ivory);border:1px solid var(--line);padding:18px;font-size:14px;display:grid;gap:10px}
+.ai-demo .tag{font:500 11px var(--f-mono);color:var(--gold-text);letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.ai-demo .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--champagne);animation:pulse 1.8s infinite}
+.ai-demo .txt{color:var(--ink)}
+.ai-demo .act{display:flex;gap:8px}
+.ai-demo .act span{font-size:12.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.ai-demo .act span:first-child{background:var(--midnight);color:var(--ivory);border-color:var(--midnight)}
+@keyframes pulse{50%{opacity:.3}}
+@media (max-width:900px){.duo{grid-template-columns:1fr}.card{padding:30px}}
+
+/* START */
+.start{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.s-card{padding:32px;border-radius:22px;border:1px solid var(--line);background:#fff;position:relative}
+.s-card .n{font:300 64px/1 var(--f-title);color:var(--champagne);font-style:italic}
+.s-card h4{font-size:24px;margin:18px 0 8px}
+.s-card p{color:var(--muted);font-size:15px}
+.migr{margin-top:20px;padding:22px 28px;border-radius:18px;background:var(--sand);display:flex;gap:16px;align-items:center;font-size:15px;color:var(--muted)}
+.migr b{color:var(--ink)}
+.migr svg{flex:none;width:26px;height:26px;color:var(--gold-text)}
+@media (max-width:900px){.start{grid-template-columns:1fr}}
+
+/* PRICING */
+.pricing{background:var(--sand);border-top:1px solid var(--line)}
+.toggle{display:inline-flex;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-bottom:40px}
+.toggle button{border:0;background:none;font:600 14px var(--f-body);padding:11px 22px;border-radius:999px;color:var(--muted);cursor:pointer;display:flex;gap:8px;align-items:center}
+.toggle button.on{background:var(--midnight);color:var(--ivory)}
+.toggle em{font-style:normal;font-size:11.5px;padding:3px 8px;border-radius:999px;background:var(--champagne);color:var(--midnight)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px 32px;display:flex;flex-direction:column;gap:20px;position:relative}
+.plan.hl{background:var(--midnight);color:var(--ivory);border-color:var(--midnight);box-shadow:0 40px 80px -30px rgba(10,37,64,.55);transform:translateY(-12px)}
+.plan .badge{position:absolute;top:-13px;left:32px;font:600 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--champagne);color:var(--midnight)}
+.plan h3{font-size:34px}
+.plan .for{color:var(--muted);font-size:15px;margin-top:-10px}
+.plan.hl .for,.plan.hl .li{color:#B9C6D4}
+.price{display:flex;align-items:baseline;gap:8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan.hl .price{border-color:var(--line-d)}
+.price b{font:400 64px/1 var(--f-title);letter-spacing:-.03em}
+.price span{font-size:14px;color:var(--muted)}
+.plan.hl .price span{color:#A9B8C8}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.specs div{font-size:12.5px;color:var(--muted)}
+.plan.hl .specs div{color:#A9B8C8}
+.specs b{display:block;font:500 20px var(--f-mono);color:var(--ink)}
+.plan.hl .specs b{color:var(--ivory)}
+.li{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px;color:var(--muted)}
+.li li{display:grid;grid-template-columns:18px 1fr;gap:10px}
+.li li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--champagne);margin-top:8px}
+.li li.no{opacity:.45}
+.li li.no::before{background:transparent;border:1px solid currentColor}
+.plan .btn{margin-top:auto;width:100%}
+.terms{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:center;margin-top:44px;color:var(--muted);font-size:14.5px}
+.terms span{display:inline-flex;gap:8px;align-items:center}
+.terms svg{width:17px;height:17px;color:var(--ok)}
+@media (max-width:980px){.plans{grid-template-columns:1fr;max-width:520px}.plan.hl{transform:none}}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:400 21px/1.3 var(--f-title)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 28px/1 var(--f-body);color:var(--gold-text);transition:transform .3s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 40px 24px 0;color:var(--muted)}
+.faq-side .card{margin-top:32px;padding:28px}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr;gap:20px}}
+
+/* FINAL */
+.final{background:var(--midnight);color:var(--ivory);overflow:hidden;text-align:center}
+.final .arco-bg{position:absolute;left:50%;top:60px;transform:translateX(-50%);width:min(1100px,140vw);opacity:.5;pointer-events:none}
+.final h2{font-size:clamp(44px,6.5vw,96px);font-weight:300;letter-spacing:-.035em;position:relative}
+.final h2 em{color:var(--champagne)}
+.final .lead{margin:24px auto 0;position:relative}
+.final .hero-ctas{justify-content:center;position:relative}
+
+footer{background:var(--noite);color:#A9B8C8;padding:72px 0 36px;font-size:14.5px}
+.f-grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:40px}
+footer h5{font:500 11px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--champagne);margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none;color:#A9B8C8}footer a:hover{color:var(--ivory)}
+footer .logo{color:var(--ivory)}
+.f-bottom{margin-top:56px;padding-top:24px;border-top:1px solid var(--line-d);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#7F93A8}
+@media (max-width:860px){.f-grid{grid-template-columns:1fr 1fr}.f-grid>div:first-child{grid-column:1/-1}}
+
+.wa-fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);transition:transform .2s}
+.wa-fab:hover{transform:scale(1.06)}
+.wa-fab svg{width:28px;height:28px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="arco">
+      <circle cx="60" cy="300" r="9"/><circle cx="72" cy="240" r="9"/><circle cx="94" cy="184" r="9"/><circle cx="126" cy="134" r="9"/>
+      <circle cx="166" cy="92" r="9"/><circle cx="212" cy="60" r="9"/><circle cx="262" cy="38" r="9"/><circle cx="314" cy="27" r="9"/>
+      <circle cx="366" cy="27" r="9"/><circle cx="418" cy="38" r="9"/><circle cx="468" cy="60" r="9"/><circle cx="514" cy="92" r="9"/>
+      <circle cx="554" cy="134" r="9"/><circle cx="586" cy="184" r="9"/><circle cx="608" cy="240" r="9"/><circle cx="620" cy="300" r="9"/>
+    </g>
+    <symbol id="logo" viewBox="7 7 66 66">
+      <circle cx="40" cy="40" r="32" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path fill="currentColor" d="M40 24 C32 24, 27 29, 27 37 C27 45, 31 53, 35 56 C36.5 56.7, 38 56, 38 54 L38 46 C38 43.5, 39 42, 40 42 C41 42, 42 43.5, 42 46 L42 54 C42 56, 43.5 56.7, 45 56 C49 53, 53 45, 53 37 C53 29, 48 24, 40 24 Z"/>
+      <circle cx="58" cy="26" r="3.2" fill="#C9A961"/>
+    </symbol>
+    <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#topo" aria-label="GestOdonto, início" style="display:flex;align-items:center;gap:10px;text-decoration:none">
+      <svg class="logo" viewBox="7 7 66 66" style="width:36px"><use href="#logo"/></svg>
+      <span class="wordmark" style="font:500 22px var(--f-title);letter-spacing:-.01em">Gest<span style="font-weight:400" class="od">Odonto</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Seções">
+      <a href="#recursos">Recursos</a><a href="#rotina">Rotina</a><a href="#calculadora">Calculadora</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="entrar" href="https://gestodonto.com.br/">Entrar</a>
+      <a class="btn btn-gold" href="#planos">Testar grátis</a>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+<!-- HERO -->
+<section class="hero">
+  <svg class="arco-bg" viewBox="0 0 680 340" aria-hidden="true"><use href="#arco" fill="#1A3A5C"/><circle cx="468" cy="60" r="13" fill="#C9A961"/></svg>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow rv">Sistema para clínicas odontológicas</span>
+        <h1 class="rv" style="margin-top:26px"><span>Agenda <em>cheia.</em></span><span>Prontuário em dia.</span><span>Financeiro no controle.</span></h1>
+        <p class="lead rv">Agenda, pacientes, prontuário com odontograma, financeiro e WhatsApp num sistema só. Sua equipe sabe o que foi agendado, atendido, cobrado e registrado, sem planilha paralela.</p>
+        <div class="hero-ctas rv">
+          <a class="btn btn-gold" href="#planos">Testar grátis por 7 dias <svg><use href="#arr"/></svg></a>
+          <a class="btn btn-ghost" href="https://wa.me/5562996410568?text=Ol%C3%A1!%20Quero%20conhecer%20a%20GestOdonto." target="_blank" rel="noopener"><svg><use href="#wa"/></svg> Falar no WhatsApp</a>
+        </div>
+        <div class="trust rv">
+          <span><svg><use href="#ck"/></svg>Sem cartão de crédito</span>
+          <span><svg><use href="#ck"/></svg>Sem fidelidade nem multa</span>
+          <span><svg><use href="#ck"/></svg>Pronto para a LGPD</span>
+        </div>
+      </div>
+
+      <div class="mock-wrap rv" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-top"><i></i><i></i><i></i><b>Agenda · Terça, 14</b><small>3 profissionais</small></div>
+          <div class="mock-body">
+            <div class="mock-side"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+            <div class="mock-main">
+              <div class="mock-kpis">
+                <div><small>Consultas hoje</small><b>24</b></div>
+                <div><small>Confirmadas</small><b class="g">21</b></div>
+                <div><small>A receber</small><b>R$ 6.480</b></div>
+              </div>
+              <div class="agenda">
+                <span></span><span class="col-h">Dra. Ana</span><span class="col-h">Dr. Paulo</span><span class="col-h c3">Dra. Lívia</span>
+                <span class="h">08:00</span><div class="slot s1"><b>Maria Souza</b>Limpeza</div><div class="slot s3"><b>Carlos Lima</b>Canal · 2ª sessão</div><div class="slot s2 c3"><b>Bia Rocha</b>Avaliação</div>
+                <span class="h">09:00</span><div class="slot s3"><b>Pedro Alves</b>Restauração</div><div class="slot s0"></div><div class="slot s1 c3"><b>Rita Melo</b>Clareamento</div>
+                <span class="h">10:00</span><div class="slot s2"><b>João Silva</b>Implante · retorno</div><div class="slot s1"><b>Lara Dias</b>Manutenção</div><div class="slot s3 c3"><b>Davi Nunes</b>Extração</div>
+                <span class="h">11:00</span><div class="slot s1"><b>Luiza Prado</b>Orçamento</div><div class="slot s2"><b>Igor Reis</b>Ortodontia</div><div class="slot s0 c3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float f-wa"><span class="ic"><svg width="20" height="20"><use href="#wa"/></svg></span><div><b>João Silva confirmou</b><small>Lembrete enviado no WhatsApp · 09:12</small></div></div>
+        <div class="float f-pix"><span class="ic"><svg width="18" height="18"><use href="#ck"/></svg></span><div><small>Pix recebido</small><b>R$ 380,00</b></div></div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      <span><b>6 módulos</b> conectados</span><span>Roda no <b>navegador</b>, sem instalar</span><span><b>Recepção e financeiro</b> ilimitados</span><span>Implantação em <b>3 passos</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- CHAOS -->
+<section class="chaos">
+  <div class="wrap">
+    <h2 class="rv">Troque o <s>caderno, a planilha e o grupo da recepção</s> por um lugar só.</h2>
+    <div class="chips rv">
+      <span class="chip x">Agenda no papel</span><span class="chip x">Planilha de contas</span><span class="chip x">Confirmação um a um no WhatsApp</span><span class="chip x">Ficha clínica na gaveta</span><span class="chip x">Orçamento perdido</span><span class="chip x">“Quem atendeu esse paciente?”</span>
+      <span class="chip ok">Tudo conectado na GestOdonto</span>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO -->
+<section class="sec" id="recursos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Recursos</span>
+      <h2>Um sistema. <em>A rotina inteira</em> da clínica.</h2>
+      <p class="lead">Cada módulo conversa com o outro. O que a recepção agenda, o dentista vê. O que o dentista registra, o financeiro cobra.</p>
+    </div>
+    <div class="bento">
+      <article class="tile t-a rv">
+        <span class="num">01 · AGENDA</span>
+        <h3>A semana inteira num olhar</h3>
+        <p>Visão por dia, semana ou lista. Filtro por profissional, resumo do dia e horários de atendimento de cada dentista.</p>
+        <div class="viz week" aria-hidden="true">
+          <div><small>SEG</small><i class="b"></i><i></i><i class="b"></i><i class="g"></i></div>
+          <div><small>TER</small><i></i><i class="b"></i><i class="b"></i><i></i></div>
+          <div><small>QUA</small><i class="b"></i><i class="e"></i><i></i><i class="b"></i></div>
+          <div><small>QUI</small><i></i><i class="b"></i><i class="b"></i><i class="b"></i></div>
+          <div><small>SEX</small><i class="b"></i><i></i><i class="e"></i><i></i></div>
+          <div><small>SÁB</small><i class="b"></i><i class="b"></i><i class="e"></i><i class="e"></i></div>
+        </div>
+      </article>
+      <article class="tile t-b rv">
+        <span class="num">02 · WHATSAPP</span>
+        <h3>Lembrete que confirma sozinho</h3>
+        <div class="viz bubbles" aria-hidden="true">
+          <div class="bub out">Olá, João! Sua consulta é amanhã às 10h. Confirma?<small>09:10</small></div>
+          <div class="bub in">Confirmado, obrigado!<small>09:12</small></div>
+        </div>
+      </article>
+      <article class="tile t-c rv">
+        <span class="num">03 · ODONTOGRAMA</span>
+        <h3>Integrado ao tratamento</h3>
+        <p>Ligado ao histórico clínico, aos alertas e aos orçamentos.</p>
+        <div class="viz teeth" aria-hidden="true"><i></i><i class="t"></i><i></i><i></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i class="t"></i><i></i><i></i><i></i><i class="p"></i><i></i></div>
+      </article>
+      <article class="tile t-d rv">
+        <span class="num">04 · PRONTUÁRIO</span>
+        <h3>Evolução assinada</h3>
+        <p>Anamnese estruturada, atestados, receitas e exportação em PDF.</p>
+        <div class="viz doc" aria-hidden="true"><b style="font-size:12.5px">Evolução · João Silva</b><i style="width:92%"></i><i style="width:76%"></i><i style="width:84%"></i><span class="sig"><svg width="14" height="14"><use href="#ck"/></svg>Assinado · Dra. Ana · 10:42</span></div>
+      </article>
+      <article class="tile t-e rv">
+        <span class="num">05 · FINANCEIRO</span>
+        <h3>Contas no controle</h3>
+        <p>A pagar e a receber, convênios, comissões e relatórios.</p>
+        <div class="viz" aria-hidden="true"><div class="bars"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:72%"></i><i style="height:88%"></i></div><div class="finrow">Recebido no mês <b>R$ 48.920</b></div></div>
+      </article>
+      <article class="tile t-f rv">
+        <span class="num" style="color:var(--champagne)">06 · PACIENTES</span>
+        <h3>A história completa de cada paciente, numa tela.</h3>
+        <div class="mods">
+          <div><b>Linha do tempo</b><span>Consultas, documentos e tarefas em ordem.</span></div>
+          <div><b>Orçamentos</b><span>Do envio ao aceite, sem perder nenhum.</span></div>
+          <div><b>Anamneses</b><span>Respostas estruturadas e sempre à mão.</span></div>
+          <div><b>Financeiro</b><span>O que pagou, o que falta e como pagou.</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="sec journey" id="rotina">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Rotina conectada</span>
+      <h2>Um paciente, <em>do agendamento ao relatório.</em></h2>
+      <p class="lead">Veja o caminho de uma consulta dentro da GestOdonto. Nenhuma informação é digitada duas vezes.</p>
+    </div>
+    <div class="patient rv"><i>JS</i>João Silva · Implante, consulta de retorno</div>
+    <div class="steps" id="steps">
+      <div class="step rv"><span class="dot">01</span><small>Recepção</small><h4>Agendou</h4><p>Horário marcado na agenda da Dra. Ana, com o procedimento já vinculado.</p></div>
+      <div class="step rv"><span class="dot">02</span><small>WhatsApp</small><h4>Confirmou</h4><p>Lembrete automático na véspera. João respondeu e a agenda atualizou sozinha.</p></div>
+      <div class="step rv"><span class="dot">03</span><small>Consultório</small><h4>Foi atendido</h4><p>Evolução assinada no prontuário e odontograma atualizado na hora.</p></div>
+      <div class="step rv"><span class="dot">04</span><small>Financeiro</small><h4>Pagou</h4><p>Cobrança gerada a partir do orçamento aprovado. Pix, boleto ou cartão.</p></div>
+      <div class="step rv"><span class="dot">05</span><small>Gestão</small><h4>Entrou no relatório</h4><p>Produção, recebimentos e comissão do dentista calculados sem planilha.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALC -->
+<section class="sec calc dark" id="calculadora">
+  <svg class="arco-bg" viewBox="0 0 680 340" aria-hidden="true"><use href="#arco" fill="#1A3A5C"/><circle cx="166" cy="92" r="13" fill="#C9A961"/></svg>
+  <div class="wrap">
+    <div class="calc-grid">
+      <div>
+        <div class="sec-head rv" style="margin-bottom:36px">
+          <span class="eyebrow">Calculadora de faltas</span>
+          <h2>Quanto as faltas <em>custam</em> para a sua clínica?</h2>
+          <p class="lead">A média do setor fica entre 15% e 30% de faltas. Ajuste os números da sua clínica e veja quanto dá para recuperar com lembretes e confirmação automática.</p>
+        </div>
+        <div class="panel rv">
+          <div class="field"><label for="c-q">Consultas por semana <output id="o-q">40</output></label><input type="range" id="c-q" min="5" max="300" step="1" value="40"></div>
+          <div class="field"><label for="c-t">Ticket médio <output id="o-t">R$ 250</output></label><input type="range" id="c-t" min="50" max="2000" step="10" value="250"></div>
+          <div class="field" style="margin:0"><label for="c-f">Taxa de faltas <output id="o-f">20%</output></label><input type="range" id="c-f" min="5" max="40" step="1" value="20"></div>
+        </div>
+      </div>
+      <div class="result rv" aria-live="polite">
+        <div class="res-big">
+          <small>Recuperável por mês</small>
+          <div class="v" id="r-rec">R$ 2.165</div>
+          <p>Estimativa conservadora, reduzindo a taxa de faltas em apenas 5 pontos.</p>
+        </div>
+        <div class="res-row">
+          <div class="res-sm"><small>Perdido hoje com faltas, por mês</small><div class="v w" id="r-lost">R$ 8.660</div></div>
+          <div class="res-sm"><small>Consultas recuperadas, por mês</small><div class="v" id="r-n">8,7</div></div>
+        </div>
+        <p class="note">Cálculo: consultas por semana × 4,33 semanas × taxa de faltas × ticket médio. É uma estimativa, não uma promessa de resultado.</p>
+        <div><a class="btn btn-gold" href="#planos" style="margin-top:10px">Começar a recuperar <svg><use href="#arr"/></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI + SECURITY -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">IA e segurança</span>
+      <h2>Tecnologia que ajuda, <em>com o dentista no comando.</em></h2>
+    </div>
+    <div class="duo">
+      <article class="card rv">
+        <h3>IA assistiva no prontuário</h3>
+        <p>Organiza e agiliza o registro clínico para você escrever menos e atender mais. Disponível conforme o plano.</p>
+        <div class="ai-demo" aria-hidden="true">
+          <span class="tag">Sugestão de evolução</span>
+          <span class="txt">Paciente retorna para controle pós-implante na região do 36. Sem queixas. Tecido periimplantar sem sinais de inflamação…</span>
+          <div class="act"><span>Revisar e assinar</span><span>Editar</span></div>
+        </div>
+        <ul class="list">
+          <li><svg><use href="#ck"/></svg><span><b>Não diagnostica nem prescreve.</b> Toda sugestão passa por revisão humana.</span></li>
+          <li><svg><use href="#ck"/></svg><span><b>Você assina.</b> Nada entra no prontuário sem o seu ok.</span></li>
+        </ul>
+      </article>
+      <article class="card sand rv">
+        <h3>Dados de saúde tratados com o cuidado que exigem</h3>
+        <p>Segurança e LGPD pensadas desde o primeiro dia, não como remendo.</p>
+        <ul class="list">
+          <li><svg><use href="#ck"/></svg><span><b>Permissões por função.</b> Recepção vê o que precisa. Dentista vê o que é dele.</span></li>
+          <li><svg><use href="#ck"/></svg><span><b>Auditoria.</b> Quem fez o quê, e quando.</span></li>
+          <li><svg><use href="#ck"/></svg><span><b>Dados isolados por clínica</b> e backups.</span></li>
+          <li><svg><use href="#ck"/></svg><span><b>Exportação dos seus dados</b> quando quiser. Eles são seus.</span></li>
+          <li><svg><use href="#ck"/></svg><span><b>LGPD</b>, com contrato de tratamento de dados (DPA) disponível.</span></li>
+          <li><svg><use href="#ck"/></svg><span><b>Pagamento em checkout hospedado</b>, sem dados de cartão no sistema.</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- START -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Implantação</span>
+      <h2>Do teste à rotina <em>em três passos.</em></h2>
+    </div>
+    <div class="start">
+      <div class="s-card rv"><span class="n">1</span><h4>Escolha o plano</h4><p>Comece pelo teste de 7 dias, sem cartão. Troque de plano quando a clínica crescer.</p></div>
+      <div class="s-card rv"><span class="n">2</span><h4>Configure a clínica</h4><p>Profissionais, horários, procedimentos e permissões da equipe.</p></div>
+      <div class="s-card rv"><span class="n">3</span><h4>Opere</h4><p>Agenda, prontuário e financeiro rodando no navegador, no computador ou no celular.</p></div>
+    </div>
+    <div class="migr rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg><span><b>Já usa planilha?</b> Nosso suporte faz a importação dos seus dados com você e valida tudo antes de você começar.</span></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="sec pricing" id="planos">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-left:auto;margin-right:auto;text-align:center;justify-items:center">
+      <span class="eyebrow">Planos</span>
+      <h2>Um plano para cada <em>tamanho de clínica.</em></h2>
+      <p class="lead">Todos começam com 7 dias grátis, sem cartão. Mensal ou anual, com 2 meses grátis no anual. Recepção e financeiro com usuários ilimitados.</p>
+    </div>
+    <div class="plans">
+      <article class="plan rv">
+        <h3>Essencial</h3>
+        <p class="for">Para o consultório solo.</p>
+        <div class="price"><b>1</b><span>dentista incluso</span></div>
+        <div class="specs">
+          <div><b>R$ 59</b>por dentista extra/mês</div><div><b>5 GB</b>de armazenamento</div>
+          <div><b>400</b>mensagens WhatsApp/mês</div><div><b>40</b>usos de IA/mês</div>
+        </div>
+        <ul class="li">
+          <li>Agenda, pacientes e prontuário com odontograma</li>
+          <li>Financeiro e lembretes no WhatsApp</li>
+                    <li class="no">Convênios, comissões e automações</li>
+        </ul>
+        <a class="btn btn-line" href="https://gestodonto.com.br/#planos">Testar o Essencial</a>
+      </article>
+      <article class="plan hl rv">
+        <span class="badge">Recomendado</span>
+        <h3>Profissional</h3>
+        <p class="for">Para a clínica em crescimento.</p>
+        <div class="price"><b>3</b><span>dentistas inclusos</span></div>
+        <div class="specs">
+          <div><b>R$ 49</b>por dentista extra/mês</div><div><b>50 GB</b>de armazenamento</div>
+          <div><b>1.500</b>mensagens WhatsApp/mês</div><div><b>500</b>usos de IA/mês</div>
+        </div>
+        <ul class="li">
+          <li>Tudo do Essencial</li>
+          <li>Convênios e comissões</li>
+          <li>Automações e chat da equipe</li>
+          <li>Suporte pela equipe GestOdonto</li>
+        </ul>
+        <a class="btn btn-gold" href="https://gestodonto.com.br/#planos">Testar o Profissional</a>
+      </article>
+      <article class="plan rv">
+        <h3>Clínica</h3>
+        <p class="for">Para clínicas com equipe.</p>
+        <div class="price"><b>8</b><span>dentistas inclusos</span></div>
+        <div class="specs">
+          <div><b>R$ 39</b>por dentista extra/mês</div><div><b>200 GB</b>de armazenamento</div>
+          <div><b>3.000</b>mensagens WhatsApp/mês</div><div><b>1.500</b>usos de IA/mês</div>
+        </div>
+        <ul class="li">
+          <li>Tudo do Profissional</li>
+          <li>Relatório “dinheiro em risco” e funil de orçamentos</li>
+          <li>Importação assistida e suporte prioritário</li>
+        </ul>
+        <a class="btn btn-line" href="https://gestodonto.com.br/#planos">Testar o Clínica</a>
+      </article>
+    </div>
+    <div class="terms rv">
+      <span><svg><use href="#ck"/></svg>Sem taxa de adesão</span>
+      <span><svg><use href="#ck"/></svg>Sem fidelidade nem multa</span>
+      <span><svg><use href="#ck"/></svg>Pix, boleto ou cartão</span>
+      <span><svg><use href="#ck"/></svg>Anual com 2 meses grátis</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="duvidas">
+  <div class="wrap faq-grid">
+    <div class="faq-side rv">
+      <div class="sec-head" style="margin:0">
+        <span class="eyebrow">Dúvidas</span>
+        <h2>Perguntas <em>frequentes.</em></h2>
+      </div>
+      <div class="card sand">
+        <b style="font:400 22px var(--f-title)">Ficou alguma dúvida?</b>
+        <p style="font-size:15px">Fale com a gente no WhatsApp. Quem responde conhece a rotina de uma clínica.</p>
+        <a class="btn btn-ink" href="https://wa.me/5562996410568?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20GestOdonto." target="_blank" rel="noopener"><svg><use href="#wa"/></svg> Tirar dúvida agora</a>
+      </div>
+    </div>
+    <div class="rv">
+      <details><summary>Como funciona o teste grátis?</summary><p>São 7 dias com o sistema liberado, sem pedir cartão. No fim do teste você escolhe o plano e segue com os dados que já cadastrou.</p></details>
+      <details><summary>Tem taxa de adesão, fidelidade ou multa?</summary><p>Não. Se cancelar, o acesso vale até o fim do período já pago.</p></details>
+      <details><summary>Quais as formas de pagamento?</summary><p>Pix, boleto ou cartão de crédito, num checkout hospedado e seguro. Mensal ou anual, com 2 meses grátis no anual.</p></details>
+      <details><summary>E se um pagamento atrasar?</summary><p>A conta entra em modo somente leitura até a regularização. Você não perde nenhum dado.</p></details>
+      <details><summary>Consigo trazer meus dados de planilha?</summary><p>Sim. O suporte faz a importação com você e valida os dados antes de a clínica começar a operar.</p></details>
+      <details><summary>O sistema está de acordo com a LGPD?</summary><p>Sim. Há permissões por função, auditoria, isolamento de dados por clínica, backups e exportação. O contrato de tratamento de dados (DPA) está disponível.</p></details>
+      <details><summary>A IA faz diagnóstico?</summary><p>Não. A IA é assistiva: organiza e agiliza o registro, mas não diagnostica nem prescreve. Tudo passa pela revisão do profissional.</p></details>
+      <details><summary>Quantas pessoas da equipe podem usar?</summary><p>Usuários administrativos, como recepção e financeiro, são ilimitados. O número de dentistas inclusos depende do plano, e dá para adicionar dentistas extras.</p></details>
+      <details><summary>Preciso instalar alguma coisa?</summary><p>Não. A GestOdonto roda no navegador, no computador e no celular.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="sec final dark">
+  <svg class="arco-bg" viewBox="0 0 680 340" aria-hidden="true"><use href="#arco" fill="#1A3A5C"/><circle cx="366" cy="27" r="13" fill="#C9A961"/></svg>
+  <div class="wrap" style="padding-top:60px">
+    <h2 class="rv">Sua clínica, <em>no controle.</em><br>A partir de hoje.</h2>
+    <p class="lead rv">Teste a GestOdonto por 7 dias. Sem cartão, sem fidelidade, sem complicação.</p>
+    <div class="hero-ctas rv">
+      <a class="btn btn-gold" href="#planos">Criar conta grátis <svg><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" href="https://wa.me/5562996410568?text=Ol%C3%A1!%20Quero%20conhecer%20a%20GestOdonto." target="_blank" rel="noopener"><svg><use href="#wa"/></svg> (62) 99641-0568</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;color:var(--ivory)"><svg class="logo" viewBox="7 7 66 66" style="width:40px"><use href="#logo"/></svg><span style="font:500 24px var(--f-title)">Gest<span style="font-weight:400;color:var(--champagne)">Odonto</span></span></div>
+        <p style="margin-top:16px;max-width:34ch">Gestão para clínicas odontológicas. Agenda, prontuário, financeiro e WhatsApp num só lugar.</p>
+      </div>
+      <div><h5>Produto</h5><ul><li><a href="#recursos">Recursos</a></li><li><a href="#calculadora">Calculadora</a></li><li><a href="#planos">Planos</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+      <div><h5>Legal</h5><ul><li><a href="https://gestodonto.com.br/termos">Termos de uso</a></li><li><a href="https://gestodonto.com.br/privacidade">Privacidade</a></li><li><a href="https://gestodonto.com.br/seguranca">Segurança</a></li></ul></div>
+      <div><h5>Contato</h5><ul><li><a href="https://wa.me/5562996410568" target="_blank" rel="noopener">WhatsApp (62) 99641-0568</a></li><li><a href="mailto:suporte@gestodonto.com.br">suporte@gestodonto.com.br</a></li><li><a href="https://gestodonto.com.br/contato">Fale conosco</a></li></ul></div>
+    </div>
+    <div class="f-bottom"><span>© 2026 GestOdonto</span><span>Feito para a rotina de quem cuida de sorrisos.</span></div>
+  </div>
+</footer>
+
+<a class="wa-fab" href="https://wa.me/5562996410568?text=Ol%C3%A1!%20Quero%20conhecer%20a%20GestOdonto." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+// nav sólida ao rolar
+const nav=document.getElementById('nav'),hero=document.querySelector('.hero');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-90);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+// wordmark: "Odonto" champagne só sobre fundo escuro
+const od=document.querySelector('.nav .od');
+const paintOd=()=>{od.style.color=nav.classList.contains('solid')?'inherit':'var(--champagne)';nav.querySelector('.wordmark').style.color=nav.classList.contains('solid')?'var(--midnight)':'var(--ivory)'};
+addEventListener('scroll',paintOd,{passive:true});paintOd();
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%5)*70+'ms';io.observe(el)});
+
+// jornada: acende os passos em sequência
+const steps=[...document.querySelectorAll('.step')];
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){steps.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),300+i*380));o.disconnect()}})},{threshold:.4}).observe(document.getElementById('steps'));
+
+// calculadora
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+function fill(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+function calc(){
+  const q=+$('c-q').value,t=+$('c-t').value,f=+$('c-f').value/100;
+  const mes=q*4.33,lost=mes*f*t,recN=mes*Math.min(.05,f),rec=recN*t;
+  $('o-q').textContent=q;$('o-t').textContent=brl(t);$('o-f').textContent=Math.round(f*100)+'%';
+  $('r-lost').textContent=brl(lost);$('r-rec').textContent=brl(rec);$('r-n').textContent=recN.toLocaleString('pt-BR',{maximumFractionDigits:1});
+  ['c-q','c-t','c-f'].forEach(id=>fill($(id)));
+}
+['c-q','c-t','c-f'].forEach(id=>$(id).addEventListener('input',calc));calc();
+
+</script>
+</body>
+</html>
