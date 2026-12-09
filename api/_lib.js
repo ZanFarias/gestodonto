@@ -56,7 +56,7 @@ async function readManifest() {
     const resp = await fetch(blobs[0].url, { cache: 'no-store' });
     if (!resp.ok) return { pending: [], history: [] };
     const data = await resp.json();
-    return { pending: Array.isArray(data.pending) ? data.pending : [], history: Array.isArray(data.history) ? data.history : [] };
+    return { pending: Array.isArray(data.pending) ? data.pending : [], history: Array.isArray(data.history) ? data.history : [], agenda: data.agenda && typeof data.agenda === 'object' ? data.agenda : {} };
   } catch (e) {
     return { pending: [], history: [] };
   }
