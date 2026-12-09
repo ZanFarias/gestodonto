@@ -7,13 +7,21 @@
       "maxDuration": 60
     },
     "api/cron-publish.js": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "content/agenda-ig.json"
     },
     "api/strategic-content.js": {
       "includeFiles": "api/_strategic-content.html"
+    },
+    "api/agenda-status.js": {
+      "maxDuration": 30
     }
   },
   "routes": [
+    {
+      "src": "/api/agenda-status",
+      "dest": "/api/agenda-status.js"
+    },
     {
       "src": "/api/login",
       "dest": "/api/login.js"
