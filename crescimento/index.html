@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano de crescimento do Instagram · 90 dias</title>
+<meta name="theme-color" content="#061a30">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --champ:#c9a961;--champ-claro:#e2c98d;--azul:#8fb6dc;--slate:#1a3a5c;
+  --bg:#061a30;--bg2:#0a2540;--surface:rgba(255,255,255,.045);--surface2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.11);--fg:#faf8f3;--muted:#c9d4e3;--soft:#8ea3bd;
+  --ok:#7fd8a8;--warn:#f2c96b;--bad:#f29b8b;
+  --grad:linear-gradient(100deg,#e2c98d 0%,#c9a961 45%,#8fb6dc 100%);
+  --r:20px;--max:1240px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.1;letter-spacing:-.02em;font-family:Fraunces,Georgia,serif;font-weight:600;text-wrap:balance}
+p{margin:0}
+ul{margin:0;padding-left:20px}
+button{font:inherit;color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(16px,3vw)}
+.eyebrow{font:700 12px "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--champ-claro);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--grad);border-radius:2px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.tnum{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:50;background:rgba(6,26,48,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none}
+.brand .logo{font:600 22px Fraunces,Georgia,serif;letter-spacing:-.01em}
+.brand .logo i{font-style:normal;color:var(--champ)}
+.brand .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700;padding-left:14px;border-left:1px solid var(--line);line-height:1.2}
+.nav{display:flex;gap:22px;font-size:14px;white-space:nowrap}
+.nav a{text-decoration:none;color:var(--muted);font-weight:600}
+.nav a:hover{color:var(--fg)}
+@media (max-width:1000px){.nav{display:none}}
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:96px 0 72px}
+.hero .bgw{position:absolute;z-index:-2;inset:0;background:radial-gradient(900px 600px at 82% 18%,rgba(143,182,220,.28),transparent 65%),radial-gradient(700px 500px at 12% 100%,rgba(201,169,97,.18),transparent 70%),#0a2540}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 0%,transparent 26%)}
+.hero h1{font-size:clamp(40px,6.2vw,76px);margin:20px 0 20px;max-width:960px}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);color:var(--muted);max-width:760px}
+.arco{position:absolute;right:-120px;top:40px;width:560px;height:560px;z-index:-1;opacity:.5}
+@media (max-width:900px){.arco{opacity:.18}}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.stat{min-width:160px;padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.stat b{display:block;font:600 36px Fraunces,Georgia,serif;line-height:1}
+.stat span{font-size:13px;color:var(--soft);font-weight:600}
+section.sec{padding:84px 0;border-top:1px solid var(--line);position:relative}
+.alt{background:radial-gradient(1000px 500px at 85% 0%,rgba(143,182,220,.14),transparent 60%),var(--bg2)}
+.sec-head{max-width:840px;margin-bottom:36px;display:flex;flex-direction:column;gap:12px}
+.sec-head h2{font-size:clamp(30px,4vw,46px)}
+.sec-head p{color:var(--muted);font-size:18px}
+/* diagnóstico */
+.diag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.diag{grid-template-columns:1fr}}
+.dcard{padding:24px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:10px}
+.dcard .k{font:700 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.dcard.f .k{color:var(--ok)}.dcard.w .k{color:var(--warn)}.dcard.t .k{color:var(--azul)}
+.dcard ul{color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:6px}
+.tese{margin-top:26px;padding:24px 28px;border-radius:var(--r);background:linear-gradient(100deg,rgba(201,169,97,.16),rgba(143,182,220,.10));border:1px solid rgba(201,169,97,.4);font:500 clamp(19px,2vw,24px)/1.4 Fraunces,Georgia,serif}
+.tese b{color:var(--champ-claro);font-weight:600}
+/* funil */
+.funil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:1000px){.funil{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.funil{grid-template-columns:1fr 1fr}}
+.etapa{position:relative;padding:18px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.etapa .n{font:700 12px "JetBrains Mono",monospace;color:var(--champ-claro)}
+.etapa b{font:600 19px Fraunces,Georgia,serif}
+.etapa small{color:var(--soft);font-size:13px;font-weight:600;line-height:1.4}
+.etapa .m{margin-top:auto;padding-top:8px;font-size:12px;font-weight:800;color:var(--azul)}
+/* estratégias */
+.filtro{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filtro button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:14px;font-weight:700;color:var(--muted);cursor:pointer}
+.filtro button.on{background:var(--grad);color:#061a30;border-color:transparent}
+.estr{display:flex;flex-direction:column;gap:14px}
+.es{border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));overflow:hidden}
+.es summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:center;padding:20px 22px}
+.es summary::-webkit-details-marker{display:none}
+.es .rk{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:600 24px Fraunces,Georgia,serif;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.es.p1 .rk{background:var(--grad);color:#061a30;border-color:transparent}
+.es h3{font-size:clamp(20px,2.2vw,25px)}
+.es .sub{color:var(--muted);font-size:15px;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.imp{color:var(--ok);border-color:rgba(127,216,168,.4)}
+.chip.esf{color:var(--warn);border-color:rgba(242,201,107,.35)}
+.chip.cus{color:var(--azul);border-color:rgba(143,182,220,.4)}
+.es .mais{font-size:13px;font-weight:800;color:var(--champ-claro);white-space:nowrap}
+.es[open] .mais::after{content:" ▲"}.es:not([open]) .mais::after{content:" ▼"}
+@media (max-width:640px){.es summary{grid-template-columns:44px 1fr}.es .rk{width:44px;height:44px;font-size:19px}.es .mais{display:none}}
+.es .body{padding:0 22px 24px 96px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+@media (max-width:900px){.es .body{grid-template-columns:1fr;padding:0 22px 24px}}
+.es .body h4{font:700 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--champ-claro);margin-bottom:8px}
+.es .body ul,.es .body ol{color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:7px;margin:0;padding-left:20px}
+.es .body p{color:var(--muted);font-size:15px}
+.es .body strong{color:var(--fg)}
+.box{padding:16px 18px;border-radius:14px;background:rgba(6,26,48,.6);border:1px solid var(--line)}
+.box+.box{margin-top:12px}
+.script{font:500 14px/1.6 "JetBrains Mono",monospace;color:#e6edf6;white-space:pre-wrap;background:rgba(0,0,0,.25);border-left:3px solid var(--champ);padding:12px 14px;border-radius:8px;margin-top:8px}
+.kpi{font-size:14px;font-weight:800;color:var(--ok);margin-top:10px}
+/* fases */
+.fases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:980px){.fases{grid-template-columns:1fr}}
+.fase{padding:26px;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.fase::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.fase .dt{font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--champ-claro);text-transform:uppercase}
+.fase h3{font-size:26px}
+.fase .obj{color:var(--fg);font-weight:600;font-size:15px}
+.fase ul{color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:7px}
+.fase .marco{margin-top:auto;padding:12px 14px;border-radius:12px;background:rgba(127,216,168,.08);border:1px solid rgba(127,216,168,.3);font-size:14px;font-weight:700;color:var(--ok)}
+/* semana */
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+@media (max-width:1000px){.semana{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dia{padding:16px;border-radius:16px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.dia b{font:600 18px Fraunces,Georgia,serif}
+.dia .post{font-size:13px;font-weight:800;color:var(--champ-claro)}
+.dia ul{font-size:13px;color:var(--muted);padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.diario{margin-top:18px;padding:20px 22px;border-radius:var(--r);border:1px dashed rgba(201,169,97,.5);display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.diario b{font:600 22px Fraunces,Georgia,serif;color:var(--champ-claro);white-space:nowrap}
+.diario p{color:var(--muted);font-size:15px}
+@media (max-width:640px){.diario{grid-template-columns:1fr}}
+/* metas */
+.tab{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.tab th,.tab td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.tab thead th{background:rgba(255,255,255,.06);font:700 12px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--champ-claro)}
+.tab tbody tr:last-child td{border-bottom:0}
+.tab td:first-child{font-weight:700}
+.tab td small{display:block;color:var(--soft);font-weight:500;font-size:13px}
+.tab .ns{color:var(--ok);font-weight:800}
+.tab td.v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabwrap{overflow-x:auto;border-radius:var(--r)}
+.nota{margin-top:14px;font-size:14px;color:var(--soft)}
+/* collabs + regras */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:900px){.duo{grid-template-columns:1fr}}
+.lista{display:flex;flex-direction:column;gap:10px}
+.li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:15px;color:var(--muted)}
+.li i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.li.sim i{background:rgba(127,216,168,.14);color:var(--ok)}
+.li.nao i{background:rgba(242,155,139,.14);color:var(--bad)}
+.li b{color:var(--fg)}
+/* checklist */
+.check{display:flex;flex-direction:column;gap:10px;max-width:900px}
+.check label{display:grid;grid-template-columns:26px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);cursor:pointer;transition:border-color .2s,background .2s}
+.check label:hover{border-color:rgba(201,169,97,.55)}
+.check input{width:22px;height:22px;accent-color:#c9a961;margin:0}
+.check .t b{display:block;font-size:16px}
+.check .t small{color:var(--soft);font-size:14px}
+.check .q{font:700 12px "JetBrains Mono",monospace;color:var(--champ-claro);white-space:nowrap}
+.check label.done{background:rgba(127,216,168,.06);border-color:rgba(127,216,168,.35)}
+.check label.done .t b{text-decoration:line-through;color:var(--soft)}
+.prog{margin-bottom:18px;display:flex;align-items:center;gap:14px;font-weight:700;color:var(--muted);font-size:14px}
+.prog .bar{flex:1;max-width:420px;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body id="topo">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo"><span class="logo">Gest<i>O</i>donto</span><span class="tag">Crescimento IG<br>uso interno</span></a>
+    <nav class="nav">
+      <a href="#diagnostico">Diagnóstico</a><a href="#funil">Funil</a><a href="#estrategias">Estratégias</a><a href="#fases">90 dias</a><a href="#semana">Rotina</a><a href="#metas">Metas</a><a href="#regras">Regras</a><a href="#agora">Esta semana</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="bgw"></div>
+  <svg class="arco" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="#c9a961" id="pts"></g>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">@gestodonto.com.br · 09/12/2026 a 09/03/2027</span>
+    <h1>De 100 seguidores a <span class="grad-text">um canal que gera teste grátis</span></h1>
+    <p class="lead">Plano de 90 dias para crescer o Instagram com o público certo: dentistas donos de clínica e a recepção. O feed já está no ar. Daqui para frente, o trabalho é <b>distribuir</b>: colocar o conteúdo na frente de quem ainda não segue.</p>
+    <div class="stats">
+      <div class="stat"><b class="tnum">1.000</b><span>seguidores qualificados</span></div>
+      <div class="stat"><b class="tnum">60</b><span>trials vindos do Instagram</span></div>
+      <div class="stat"><b class="tnum">8</b><span>collabs com dentistas</span></div>
+      <div class="stat"><b class="tnum">R$ 1,5 mil</b><span>mídia por mês, no máximo</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="diagnostico">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Ponto de partida</span>
+      <h2>Onde estamos hoje</h2>
+      <p>Perfil novo, nicho B2B e público pequeno. Isso tem lado bom: cada seguidor certo vale muito, e o conteúdo já tem cara de marca.</p>
+    </div>
+    <div class="diag">
+      <div class="dcard f"><span class="k">A favor</span><ul>
+        <li>Feed novo, com sistema visual próprio e 1 post por dia até 19/12, já agendado.</li>
+        <li>Reels com a Dayane prontos: gente de verdade falando da rotina.</li>
+        <li>Iscas fortes: a calculadora de faltas e o tema prontuário.</li>
+        <li>Programa de indicação desenhado para a recepção.</li>
+      </ul></div>
+      <div class="dcard w"><span class="k">Contra</span><ul>
+        <li>100 seguidores: o algoritmo ainda não sabe para quem mostrar o perfil.</li>
+        <li>Nenhuma prova social pública (depoimento, número de clínicas).</li>
+        <li>Postar todo dia sem distribuição cresce devagar (poucos % de alcance fora da base).</li>
+        <li>Dezembro e janeiro são meses mais fracos para clínica decidir compra.</li>
+      </ul></div>
+      <div class="dcard t"><span class="k">Oportunidades</span><ul>
+        <li>Recepcionistas quase não têm conteúdo feito para elas.</li>
+        <li>Dentistas que falam de gestão têm audiência engajada e topam collab.</li>
+        <li>CIOSP em 27/01/2027 (São Paulo): pico de conversa sobre odontologia.</li>
+        <li>Virada do ano: "planejar 2027" é o assunto natural de dezembro.</li>
+      </ul></div>
+    </div>
+    <p class="tese">Para um perfil de 100 seguidores, <b>quem decide o crescimento não é a frequência de posts, é a distribuição</b>: Reels que alcançam não seguidores, posts em collab com quem já tem público, conversa no direct e um empurrão pago pequeno nos posts que já provaram que funcionam.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="funil">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Como o perfil vira trial</span>
+      <h2>O funil do Instagram</h2>
+      <p>Seguidor é meio, não fim. Toda ação deste plano empurra alguém uma etapa para a direita.</p>
+    </div>
+    <div class="funil">
+      <div class="etapa"><span class="n">01</span><b>Alcance</b><small>Reels, collabs e impulsionamento mostram a marca para não seguidores.</small><span class="m">Contas alcançadas fora da base</span></div>
+      <div class="etapa"><span class="n">02</span><b>Perfil</b><small>A pessoa entra, entende em 3 segundos o que é e para quem é.</small><span class="m">Visitas ao perfil</span></div>
+      <div class="etapa"><span class="n">03</span><b>Seguir</b><small>Feed coerente e destaques úteis fazem ela ficar.</small><span class="m">Visita → seguidor ≥ 8%</span></div>
+      <div class="etapa"><span class="n">04</span><b>Conversa</b><small>Comentário com palavra-chave ou direct abre o contato.</small><span class="m">Conversas iniciadas</span></div>
+      <div class="etapa"><span class="n">05</span><b>Isca</b><small>Calculadora de faltas, kit de mensagens ou checklist em troca do WhatsApp.</small><span class="m">Leads com WhatsApp</span></div>
+      <div class="etapa"><span class="n">06</span><b>Trial</b><small>7 dias grátis, sem cartão. Comercial chama no WhatsApp em até 1 hora.</small><span class="m">North Star: trials orgânicos</span></div>
+    </div>
+    <p class="nota">Todo link da bio e do direct leva UTM (utm_source=instagram, utm_medium=bio/dm/collab/ads, utm_campaign=nome-da-acao) para saber qual estratégia trouxe cada trial.</p>
+  </div>
+</section>
+
+<section class="sec" id="estrategias">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Ordem de prioridade</span>
+      <h2>10 estratégias, da mais urgente à de longo prazo</h2>
+      <p>Ordenadas por impacto dividido pelo esforço. As 4 primeiras começam esta semana. Toque em cada uma para ver o passo a passo.</p>
+    </div>
+    <div class="filtro" role="tablist">
+      <button class="on" data-f="">Todas</button>
+      <button data-f="org">Orgânico</button>
+      <button data-f="rel">Relacionamento</button>
+      <button data-f="pago">Pago</button>
+      <button data-f="conv">Conversão</button>
+    </div>
+    <div class="estr" id="estr">
+
+      <details class="es p1" data-t="conv" open>
+        <summary><span class="rk">1</span><div><h3>Perfil que converte</h3><p class="sub">Antes de trazer gente, arrumar a porta de entrada.</p><div class="chips"><span class="chip imp">Impacto alto</span><span class="chip esf">Esforço baixo</span><span class="chip cus">R$ 0</span><span class="chip">Dias 1 a 3</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>O que fazer</h4>
+            <ul>
+              <li><strong>Nome do perfil buscável:</strong> "GestOdonto · Gestão de clínica odontológica" (o campo nome entra na busca do Instagram).</li>
+              <li><strong>Bio em 3 linhas:</strong> para quem, o que resolve e a ação. Sugestão abaixo.</li>
+              <li><strong>Link da bio</strong> com 3 botões: Calcule suas faltas, Teste 7 dias grátis, Fale no WhatsApp. Cada um com UTM.</li>
+              <li><strong>Destaques fixos:</strong> Tour 60s · Calculadora · Recepção · Planos · Clínicas (depoimentos, quando houver).</li>
+              <li><strong>Fixar 3 posts:</strong> calculadora de faltas, Reels da Dayane com melhor retenção e o post de "como funciona".</li>
+              <li>Conta profissional na categoria <strong>Software</strong>, botão de contato com WhatsApp.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="box"><h4>Bio sugerida</h4><div class="script">Gestão para clínica odontológica 🦷
+Agenda, prontuário e financeiro em um lugar só
+↓ Calcule quanto as faltas custam e teste 7 dias grátis</div></div>
+            <div class="box"><h4>Meta</h4><p>Taxa de visita ao perfil que vira seguidor acima de 8% e clique no link acima de 4% das visitas.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="es p1" data-t="org">
+        <summary><span class="rk">2</span><div><h3>Reels de distribuição e Reels de teste</h3><p class="sub">O formato que mais alcança quem ainda não segue.</p><div class="chips"><span class="chip imp">Impacto alto</span><span class="chip esf">Esforço médio</span><span class="chip cus">R$ 0</span><span class="chip">Contínuo</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>O que fazer</h4>
+            <ul>
+              <li><strong>3 Reels por semana</strong> dentro do 1 post por dia: Dayane (rotina e dor), demo de 30 s do sistema com paciente fictício e bastidor do fundador.</li>
+              <li>Usar a opção <strong>Reels de teste</strong> do Instagram: o vídeo vai primeiro só para não seguidores. Teste 2 ganchos diferentes do mesmo vídeo e publique no feed o que reter mais.</li>
+              <li><strong>Gancho nos 2 primeiros segundos</strong>, falado e escrito na tela. Ex.: "Sua recepção confirma consulta pelo WhatsApp pessoal?".</li>
+              <li>Duração de 20 a 45 s, legenda queimada no estilo já aprovado, CTA único no fim.</li>
+              <li>O algoritmo hoje pesa muito <strong>envios por direct</strong>: crie Reels "manda para a sua recepcionista" e "manda para o seu sócio".</li>
+            </ul>
+          </div>
+          <div>
+            <div class="box"><h4>Banco de ganchos</h4><div class="script">1. "3 sinais de que sua agenda está te dando prejuízo"
+2. "Recepcionista, isso aqui vai te poupar 1 hora por dia"
+3. "Quanto custa uma cadeira vazia? Fiz a conta"
+4. "O que o CFO exige no prontuário (e quase ninguém faz)"
+5. "Manda pro dentista que ainda usa caderno"</div></div>
+            <div class="box"><h4>Meta</h4><p>Retenção média acima de 40% e pelo menos 1 Reel por mês com 5 mil contas alcançadas.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="es p1" data-t="conv">
+        <summary><span class="rk">3</span><div><h3>Palavra-chave no comentário, isca no direct</h3><p class="sub">Transforma engajamento em lead com WhatsApp, sem esforço manual.</p><div class="chips"><span class="chip imp">Impacto alto</span><span class="chip esf">Esforço baixo</span><span class="chip cus">R$ 0 a 80/mês</span><span class="chip">Semana 1</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>O que fazer</h4>
+            <ul>
+              <li>Configurar resposta automática por palavra-chave no direct (ferramenta oficial da Meta ou ManyChat).</li>
+              <li>Cada post de valor termina com: <strong>"Comente FALTAS que eu te mando a calculadora"</strong>. Comentário também conta para o alcance.</li>
+              <li>O direct entrega a isca e pede o WhatsApp para mandar a versão completa. O lead cai no comercial.</li>
+              <li><strong>4 iscas</strong>, uma por pilar:
+                <ul>
+                  <li>FALTAS: calculadora de faltas (já existe).</li>
+                  <li>RECEPÇÃO: kit com 10 mensagens prontas de confirmação e retorno.</li>
+                  <li>PRONTUARIO: checklist do prontuário em PDF.</li>
+                  <li>2027: planilha de metas da clínica para o ano novo.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div class="box"><h4>Mensagem automática</h4><div class="script">Oi! Aqui está a calculadora de faltas 👇
+[link com UTM]
+Quer que eu te mande também o resultado comparado com a média das clínicas? É só me passar seu WhatsApp.</div></div>
+            <div class="box"><h4>Meta</h4><p>30% dos comentários com palavra-chave viram WhatsApp e 15% desses viram trial.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="es p1" data-t="rel">
+        <summary><span class="rk">4</span><div><h3>Collabs com dentistas que falam de gestão</h3><p class="sub">Atalho para a audiência de quem já tem a confiança do público.</p><div class="chips"><span class="chip imp">Impacto muito alto</span><span class="chip esf">Esforço médio</span><span class="chip cus">Permuta + comissão</span><span class="chip">A partir da semana 2</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>O que fazer</h4>
+            <ul>
+              <li>Montar lista de <strong>30 perfis</strong>: dentistas com 5 mil a 80 mil seguidores que falam de gestão, carreira ou odontologia empreendedora, e consultorias de gestão odontológica. Priorizar Goiás e capitais.</li>
+              <li>Formato principal: <strong>post Collab</strong> (coautoria): o conteúdo aparece nos dois perfis e soma o alcance.</li>
+              <li>Pautas: "Como organizo minha agenda", "Quanto perdi com faltas", "Uma semana usando a GestOdonto" (com paciente fictício).</li>
+              <li><strong>Oferta:</strong> 6 meses do plano grátis + trilha de parceiro do programa de indicação (15% por 12 meses de quem vier pelo cupom).</li>
+              <li>Meta de <strong>2 a 3 collabs por mês</strong>. Uma live por mês com um deles a partir de fevereiro.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="box"><h4>Primeira mensagem</h4><div class="script">Oi, Dr(a). [nome]! Acompanho seus conteúdos sobre [tema], principalmente o de [post específico].
+Sou da GestOdonto, um sistema de gestão feito para clínica odontológica, aqui de Goiânia.
+Topa um post em collab sobre [pauta]? A gente produz tudo, você só revisa e aprova.</div></div>
+            <div class="box"><h4>Cuidado CFO</h4><p>O dentista não divulga preço, promoção nem garantia de resultado. Paciente sempre fictício. Post pago entra com "parceria paga" marcada.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="es" data-t="org">
+        <summary><span class="rk">5</span><div><h3>Clube da Recepção: conteúdo para quem sente a dor</h3><p class="sub">A recepcionista compartilha, marca a colega e leva o assunto para o dono.</p><div class="chips"><span class="chip imp">Impacto alto</span><span class="chip esf">Esforço baixo</span><span class="chip cus">R$ 0</span><span class="chip">Semana 3 em diante</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>O que fazer</h4>
+            <ul>
+              <li>Quadro fixo semanal <strong>"Recepção sem planilha"</strong>: scripts de WhatsApp, como lidar com falta, cobrança educada, organização do dia.</li>
+              <li>Tom leve e de reconhecimento ("quem trabalha na recepção sabe"). Memes de rotina funcionam bem para envio.</li>
+              <li>Destaque "Recepção" no perfil e ligação direta com o programa de indicação (Pix por clínica indicada que vira cliente).</li>
+              <li>Estimular o compartilhamento: "manda para a recepcionista da sua clínica".</li>
+            </ul>
+          </div>
+          <div>
+            <div class="box"><h4>Ideias de pauta</h4><div class="script">· 5 respostas para "posso remarcar?"
+· O paciente que sempre falta: o que dizer
+· Checklist de abertura da recepção
+· Como pedir avaliação no Google sem constranger
+· Mensagem de aniversário que traz retorno</div></div>
+            <div class="box"><h4>Meta</h4><p>Posts do quadro com taxa de envio acima da média do perfil e 15 recepcionistas no programa de indicação em 90 dias.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="es" data-t="rel">
+        <summary><span class="rk">6</span><div><h3>Social selling: 20 minutos por dia</h3><p class="sub">Conversa de verdade com clínicas, sem disparo e sem pitch na primeira mensagem.</p><div class="chips"><span class="chip imp">Impacto alto em trial</span><span class="chip esf">Esforço contínuo</span><span class="chip cus">R$ 0</span><span class="chip">Diário</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>Rotina diária</h4>
+            <ol>
+              <li><strong>10 interações</strong> em perfis de clínicas (comentário útil, não "lindo trabalho").</li>
+              <li>Responder <strong>todo comentário e direct</strong> em até 2 horas, com pergunta de volta.</li>
+              <li><strong>5 conversas novas</strong> no direct com clínicas que interagiram com a GestOdonto (curtiu, salvou, comentou, viu story).</li>
+              <li>Registrar no CRM: perfil, cidade, nº de dentistas, dor citada, próximo passo.</li>
+            </ol>
+            <p style="margin-top:10px">Começar por Goiânia e Goiás: facilita visita, demonstração presencial e depoimento.</p>
+          </div>
+          <div>
+            <div class="box"><h4>Abertura (sem vender)</h4><div class="script">Oi! Vi que você salvou o post das faltas 🙂
+Curiosidade: na sua clínica a confirmação é feita pela recepção ou por mensagem automática?</div></div>
+            <div class="box"><h4>Meta</h4><p>25 conversas por semana e 1 em cada 10 virando demonstração ou trial.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="es" data-t="pago">
+        <summary><span class="rk">7</span><div><h3>Mídia paga leve, só no que já funcionou</h3><p class="sub">Dinheiro acelera o que provou valor no orgânico, não salva post fraco.</p><div class="chips"><span class="chip imp">Impacto médio-alto</span><span class="chip esf">Esforço baixo</span><span class="chip cus">R$ 30 a 50/dia</span><span class="chip">A partir de 15/12</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>Três camadas</h4>
+            <ul>
+              <li><strong>Impulsionar (R$ 15/dia):</strong> o post com mais salvos e envios da semana, para público frio: 25 a 55 anos, interesse em odontologia e cargos de cirurgião-dentista, Goiás + capitais. Objetivo: visitas ao perfil.</li>
+              <li><strong>Captura (R$ 20/dia, a partir de janeiro):</strong> anúncio da calculadora de faltas com formulário instantâneo ou mensagem para o WhatsApp. Objetivo: leads.</li>
+              <li><strong>Remarketing (R$ 10/dia):</strong> quem engajou com o perfil ou assistiu 50% de um Reel nos últimos 30 dias recebe "Teste 7 dias grátis, sem cartão".</li>
+              <li>Nunca impulsionar post sem prova orgânica (pelo menos acima da média de salvos e envios).</li>
+            </ul>
+          </div>
+          <div>
+            <div class="box"><h4>Teto e corte</h4><p>Teto de <strong>R$ 1.500/mês</strong>. Pausar um anúncio se o custo por lead passar de R$ 25 ou o custo por trial passar de R$ 120 depois de 7 dias.</p></div>
+            <div class="box"><h4>Evitar</h4><p>Campanha de "seguidores" ou sorteio: traz gente fora do público e derruba o alcance dos próximos posts.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="es" data-t="org">
+        <summary><span class="rk">8</span><div><h3>Momentos do calendário: virada do ano e CIOSP</h3><p class="sub">Surfar o assunto que o dentista já está pensando.</p><div class="chips"><span class="chip imp">Impacto médio</span><span class="chip esf">Esforço médio</span><span class="chip cus">Viagem opcional</span><span class="chip">Dez e jan</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>O que fazer</h4>
+            <ul>
+              <li><strong>Dezembro:</strong> série "2027 com a clínica em dia": metas, reajuste de preço, revisão de convênio. Isca: planilha de metas 2027 (palavra-chave 2027).</li>
+              <li><strong>Janeiro:</strong> "Janeiro é mês de faltas": férias e agenda vazia. Reforça a calculadora.</li>
+              <li><strong>CIOSP (27 a 30/01, São Paulo):</strong> stories ao vivo, Reels "o que vi no CIOSP sobre gestão", QR code no crachá e na camiseta levando ao perfil. Combinar collab com 1 dentista que estará lá.</li>
+              <li>Ver o mapa de eventos para as próximas datas regionais.</li>
+            </ul>
+          </div>
+          <div>
+            <div class="box"><h4>Meta</h4><p>Semana do CIOSP com o maior alcance do trimestre e 10 conversas no direct vindas do evento.</p></div>
+            <div class="box"><h4>Link</h4><p><a href="/eventos">Abrir o mapa de eventos 2027 ↗</a></p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="es" data-t="conv">
+        <summary><span class="rk">9</span><div><h3>Prova social e bastidor do fundador</h3><p class="sub">O que falta para o seguidor confiar e testar.</p><div class="chips"><span class="chip imp">Impacto médio, cresce com o tempo</span><span class="chip esf">Esforço médio</span><span class="chip cus">R$ 0</span><span class="chip">A partir de janeiro</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>O que fazer</h4>
+            <ul>
+              <li>Pedir a cada clínica cliente um <strong>depoimento em vídeo de 30 s</strong> sobre rotina (sem preço, promoção ou garantia), com termo de uso de imagem.</li>
+              <li>Destaque "Clínicas" com os depoimentos e prints de mensagens (com dados de pacientes ocultos).</li>
+              <li>Quinzenalmente, <strong>bastidor do fundador</strong>: por que a GestOdonto nasceu em Goiânia, o que mudou no sistema, pedido de feedback. Pessoas seguem pessoas.</li>
+              <li>Números públicos assim que fizer sentido: "X clínicas", "Y consultas confirmadas no mês".</li>
+            </ul>
+          </div>
+          <div>
+            <div class="box"><h4>Meta</h4><p>3 depoimentos publicados até fevereiro e 1 bastidor a cada 15 dias.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="es" data-t="rel">
+        <summary><span class="rk">10</span><div><h3>Stories para relacionamento, LinkedIn para o decisor</h3><p class="sub">Stories aquecem quem já segue. LinkedIn alcança o dono de clínica maior.</p><div class="chips"><span class="chip imp">Impacto médio</span><span class="chip esf">Esforço baixo</span><span class="chip cus">R$ 0</span><span class="chip">Contínuo</span></div></div><span class="mais">Detalhes</span></summary>
+        <div class="body">
+          <div>
+            <h4>O que fazer</h4>
+            <ul>
+              <li><strong>3 a 5 stories por dia útil:</strong> enquete ("quantas faltas você teve hoje?"), caixa de perguntas, repost do post do dia, bastidor.</li>
+              <li>As respostas da enquete viram pauta e abrem conversa no direct (estratégia 6).</li>
+              <li>Fundador repostando os carrosséis no LinkedIn pessoal (ter e qui), com texto próprio.</li>
+              <li>Canal de transmissão no Instagram a partir de 500 seguidores: "dicas de gestão da semana".</li>
+            </ul>
+          </div>
+          <div>
+            <div class="box"><h4>Meta</h4><p>Respostas a stories acima de 3% das visualizações e 10 conversas por semana vindas de stories.</p></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="fases">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Linha do tempo</span>
+      <h2>90 dias em 3 fases</h2>
+      <p>Cada fase só avança quando o marco da anterior foi batido ou entendido.</p>
+    </div>
+    <div class="fases">
+      <div class="fase"><span class="dt">Fase 1 · 09/12 a 05/01</span><h3>Fundação</h3><p class="obj">Deixar o perfil pronto para converter e descobrir quais formatos alcançam.</p><ul>
+        <li>Bio, nome, link com UTM e destaques.</li>
+        <li>Automação FALTAS e 2027 no ar.</li>
+        <li>Lista dos 30 perfis de collab e primeiras 10 abordagens.</li>
+        <li>Reels de teste com os vídeos da Dayane.</li>
+        <li>Primeiro impulsionamento de R$ 15/dia no melhor post.</li>
+        <li>Rotina de 20 min de direct começa.</li>
+      </ul><span class="marco">Marco: 300 seguidores, 10 trials, 1 collab fechada</span></div>
+      <div class="fase"><span class="dt">Fase 2 · 06/01 a 05/02</span><h3>Tração</h3><p class="obj">Usar o que funcionou e plugar as alavancas de terceiros.</p><ul>
+        <li>2 a 3 collabs publicadas.</li>
+        <li>Quadro "Recepção sem planilha" semanal.</li>
+        <li>Anúncio de captura da calculadora + remarketing.</li>
+        <li>Cobertura do CIOSP (27 a 30/01).</li>
+        <li>Primeiros depoimentos gravados.</li>
+      </ul><span class="marco">Marco: 600 seguidores, 30 trials acumulados</span></div>
+      <div class="fase"><span class="dt">Fase 3 · 06/02 a 09/03</span><h3>Escala</h3><p class="obj">Dobrar a aposta nos 2 canais que mais trouxeram trial e cortar o resto.</p><ul>
+        <li>Live mensal com dentista convidado.</li>
+        <li>Canal de transmissão aberto.</li>
+        <li>Verba remanejada para o anúncio com menor custo por trial.</li>
+        <li>Relatório de 90 dias e plano do próximo trimestre.</li>
+      </ul><span class="marco">Marco: 1.000 seguidores, 60 trials acumulados</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="semana">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Semana tipo</span>
+      <h2>A rotina que sustenta o plano</h2>
+      <p>1 post por dia no feed, com o mix dos 5 pilares. Abaixo, o que acontece além do post.</p>
+    </div>
+    <div class="semana">
+      <div class="dia"><b>Seg</b><span class="post">Reels · dor</span><ul><li>Revisar métricas da semana (30 min)</li><li>Escolher o post para impulsionar</li></ul></div>
+      <div class="dia"><b>Ter</b><span class="post">Carrossel · gestão</span><ul><li>Fundador posta no LinkedIn</li><li>3 abordagens de collab</li></ul></div>
+      <div class="dia"><b>Qua</b><span class="post">Recepção sem planilha</span><ul><li>Enquete nos stories</li><li>Responder caixa de perguntas</li></ul></div>
+      <div class="dia"><b>Qui</b><span class="post">Reels · demo 30 s</span><ul><li>Fundador posta no LinkedIn</li><li>Gravar Reels da semana seguinte</li></ul></div>
+      <div class="dia"><b>Sex</b><span class="post">Carrossel · isca</span><ul><li>Post com palavra-chave</li><li>Follow-up dos leads da semana</li></ul></div>
+      <div class="dia"><b>Sáb</b><span class="post">Estático · opinião</span><ul><li>Stories leves</li></ul></div>
+      <div class="dia"><b>Dom</b><span class="post">Reels · bastidor ou collab</span><ul><li>Programar a semana no agendador do site</li></ul></div>
+    </div>
+    <div class="diario"><b>Todo dia, 20 min</b><p>10 interações em perfis de clínicas, responder todos os comentários e directs, 5 conversas novas com quem interagiu, registrar no CRM.</p></div>
+  </div>
+</section>
+
+<section class="sec alt" id="metas">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">O que medir</span>
+      <h2>Metas de 30, 60 e 90 dias</h2>
+      <p>A meta principal é trial. Seguidores e alcance são sinais de que o motor está girando.</p>
+    </div>
+    <div class="tabwrap"><table class="tab">
+      <thead><tr><th>Indicador</th><th>30 dias</th><th>60 dias</th><th>90 dias</th><th>Onde ver</th></tr></thead>
+      <tbody>
+        <tr><td class="ns">Trials vindos do Instagram<small>North Star, acumulado</small></td><td class="v">10</td><td class="v">30</td><td class="v">60</td><td>Sistema + UTM</td></tr>
+        <tr><td>Leads com WhatsApp<small>calculadora, kits, direct</small></td><td class="v">40</td><td class="v">120</td><td class="v">250</td><td>CRM</td></tr>
+        <tr><td>Seguidores<small>público dentista e recepção</small></td><td class="v">300</td><td class="v">600</td><td class="v">1.000</td><td>Insights</td></tr>
+        <tr><td>Contas alcançadas no mês<small>maioria não seguidores</small></td><td class="v">8 mil</td><td class="v">20 mil</td><td class="v">40 mil</td><td>Insights</td></tr>
+        <tr><td>Envios + salvos por alcance<small>sinal de conteúdo útil</small></td><td class="v">≥ 3%</td><td class="v">≥ 3,5%</td><td class="v">≥ 4%</td><td>Insights por post</td></tr>
+        <tr><td>Visita ao perfil → seguidor</td><td class="v">≥ 8%</td><td class="v">≥ 9%</td><td class="v">≥ 10%</td><td>Insights</td></tr>
+        <tr><td>Conversas no direct<small>acumulado</small></td><td class="v">60</td><td class="v">160</td><td class="v">280</td><td>Direct + CRM</td></tr>
+        <tr><td>Collabs publicadas<small>acumulado</small></td><td class="v">1</td><td class="v">4</td><td class="v">8</td><td>Planilha de parceiros</td></tr>
+        <tr><td>Custo por trial pago</td><td class="v">—</td><td class="v">≤ R$ 120</td><td class="v">≤ R$ 90</td><td>Gerenciador de anúncios</td></tr>
+      </tbody>
+    </table></div>
+    <p class="nota">São metas de partida para um perfil de 100 seguidores. Na revisão de 30 dias, ajustar para cima ou para baixo com base no que os primeiros números mostrarem.</p>
+  </div>
+</section>
+
+<section class="sec" id="regras">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Limites</span>
+      <h2>O que fazemos e o que não fazemos</h2>
+      <p>Crescer rápido não pode custar a confiança do dentista. Regras do CFO, da LGPD e da própria marca.</p>
+    </div>
+    <div class="duo">
+      <div class="lista">
+        <div class="li sim"><i>✓</i><span><b>Paciente sempre fictício</b> em demo, print e vídeo.</span></div>
+        <div class="li sim"><i>✓</i><span><b>Termo de uso de imagem</b> para dentista, recepção e criadora.</span></div>
+        <div class="li sim"><i>✓</i><span><b>Parceria paga marcada</b> em toda collab com contrapartida.</span></div>
+        <div class="li sim"><i>✓</i><span><b>Indicação declarada ao dono</b> da clínica, como no programa de indicação.</span></div>
+        <div class="li sim"><i>✓</i><span><b>Exemplo ilustrativo</b> sinalizado quando houver número simulado.</span></div>
+      </div>
+      <div class="lista">
+        <div class="li nao"><i>✕</i><span><b>Sem antes e depois</b> e sem imagem de paciente real.</span></div>
+        <div class="li nao"><i>✕</i><span><b>Depoimento sem preço, promoção ou garantia</b> de resultado.</span></div>
+        <div class="li nao"><i>✕</i><span><b>Sem comprar seguidor</b>, sem seguir e deixar de seguir em massa.</span></div>
+        <div class="li nao"><i>✕</i><span><b>Sem sorteio</b> para ganhar seguidor (público errado e exige autorização).</span></div>
+        <div class="li nao"><i>✕</i><span><b>Sem disparo em massa</b> no direct nem mensagem colada igual para todos.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="agora">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Para começar</span>
+      <h2>Esta semana</h2>
+      <p>As 7 ações que destravam o resto. O progresso fica salvo neste navegador.</p>
+    </div>
+    <div class="prog"><span id="pc">0 de 7</span><span class="bar"><i id="pb"></i></span></div>
+    <div class="check" id="check">
+      <label><input type="checkbox" data-id="c1"><span class="t"><b>Trocar nome, bio e link da bio</b><small>Com os 3 botões e UTM em cada um.</small></span><span class="q">30 min</span></label>
+      <label><input type="checkbox" data-id="c2"><span class="t"><b>Criar os destaques</b><small>Tour 60s, Calculadora, Recepção, Planos.</small></span><span class="q">1 h</span></label>
+      <label><input type="checkbox" data-id="c3"><span class="t"><b>Ligar a automação FALTAS no direct</b><small>Testar com um perfil pessoal antes.</small></span><span class="q">1 h</span></label>
+      <label><input type="checkbox" data-id="c4"><span class="t"><b>Subir o primeiro Reel como Reel de teste</b><small>Roteiro 3 da Dayane, com 2 ganchos diferentes.</small></span><span class="q">20 min</span></label>
+      <label><input type="checkbox" data-id="c5"><span class="t"><b>Listar 30 perfis para collab</b><small>Nome, seguidores, cidade, tema, contato.</small></span><span class="q">2 h</span></label>
+      <label><input type="checkbox" data-id="c6"><span class="t"><b>Mandar as 5 primeiras abordagens de collab</b><small>Começar pelos de Goiânia.</small></span><span class="q">40 min</span></label>
+      <label><input type="checkbox" data-id="c7"><span class="t"><b>Começar a rotina de 20 min de direct</b><small>E registrar as conversas no CRM.</small></span><span class="q">diário</span></label>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>GestOdonto · Plano de crescimento do Instagram · revisão em 09/01/2027</span>
+    <span><a href="/eventos">Mapa de eventos</a> · <a href="/manual">Manual de marca</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+// Arco de 16 pontos
+var g=document.getElementById('pts'),h='';
+for(var i=0;i<16;i++){var a=Math.PI+i*(Math.PI/15),r=170;h+='<circle cx="'+(200+r*Math.cos(a)).toFixed(1)+'" cy="'+(230+r*Math.sin(a)).toFixed(1)+'" r="'+(i%5===0?7:4.5)+'" opacity="'+(0.35+i/24).toFixed(2)+'"/>'}
+g.innerHTML=h;
+// filtro
+var bs=document.querySelectorAll('.filtro button');
+bs.forEach(function(b){b.onclick=function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('#estr .es').forEach(function(e){e.style.display=(!f||e.dataset.t===f)?'':'none'})}});
+// checklist
+var K='gd-crescimento-check',st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+var cs=document.querySelectorAll('#check input');
+function upd(){var n=0;cs.forEach(function(c){c.parentNode.classList.toggle('done',c.checked);if(c.checked)n++});document.getElementById('pc').textContent=n+' de '+cs.length;document.getElementById('pb').style.width=(n/cs.length*100)+'%'}
+cs.forEach(function(c){c.checked=!!st[c.dataset.id];c.onchange=function(){st[c.dataset.id]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}upd()}});
+upd();
+})();
+</script>
+</body>
+</html>
