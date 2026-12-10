@@ -79,6 +79,14 @@
       "dest": "/eventos/index.html"
     },
     {
+      "src": "/apresentacao/?",
+      "dest": "/apresentacao/index.html"
+    },
+    {
+      "src": "/feed-dezembro/?",
+      "dest": "/feed-dezembro/index.html"
+    },
+    {
       "src": "/estrutura/?",
       "dest": "/index.html"
     },
