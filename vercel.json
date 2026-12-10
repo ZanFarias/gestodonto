@@ -79,6 +79,10 @@
       "dest": "/eventos/index.html"
     },
     {
+      "src": "/crescimento/?",
+      "dest": "/crescimento/index.html"
+    },
+    {
       "src": "/estrutura/?",
       "dest": "/index.html"
     },
