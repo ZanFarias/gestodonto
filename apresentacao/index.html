@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GestOdonto · Apresentação comercial</title>
+<meta name="description" content="Agenda cheia. Prontuário em dia. Financeiro no controle. A gestão da clínica odontológica num sistema só.">
+<meta name="theme-color" content="#0A2540">
+<meta property="og:title" content="GestOdonto · Apresentação comercial">
+<meta property="og:description" content="A gestão da clínica odontológica num sistema só, sem planilha paralela.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#061A30;overflow:hidden}
+*{box-sizing:border-box}
+#palco{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#palco section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#palco section.ativo{display:flex}
+#palco section aside{display:none}
+#palco h1,#palco h2,#palco h3,#palco p{margin:0}
+#palco img{display:block}
+.ctrl{position:fixed;bottom:16px;right:16px;display:flex;gap:8px;align-items:center;font:500 14px/1 Inter,system-ui,sans-serif;color:#C2CFDC;z-index:5;opacity:.85}
+.ctrl button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:20px;background:rgba(255,255,255,.1);color:#FAF8F3;display:grid;place-items:center;font-size:18px}
+.ctrl button:hover{background:rgba(255,255,255,.2)}
+.ctrl button:focus-visible{outline:2px solid #C9A961;outline-offset:2px}
+.ctrl span{min-width:56px;text-align:center;font-family:'JetBrains Mono',monospace}
+@media print{
+  html,body{height:auto;overflow:visible;background:none}
+  @page{size:1920px 1080px;margin:0}
+  #palco{position:static;transform:none!important;box-shadow:none;width:auto;height:auto;overflow:visible}
+  #palco section{position:relative;display:flex!important;page-break-after:always;break-after:page}
+  .ctrl{display:none}
+}
+:root {
+  --midnight: #0A2540;
+  --slate: #1A3A5C;
+  --slate-2: #133050;
+  --champagne: #C9A961;
+  --marfim: #FAF8F3;
+  --areia: #F5F2EA;
+  --ceu: #8FB6DC;
+  --texto-escuro: #4F6378;
+  --texto-claro: #C2CFDC;
+  --linha: #E6E1D6;
+  --linha-escura: #24476B;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: var(--midnight); }
+
+section {
+  padding: 128px 128px 160px;
+  background: var(--marfim);
+  color: var(--midnight);
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+}
+section.escuro { background: var(--midnight); color: var(--marfim); }
+section.areia { background: var(--areia); }
+section.champ { background: var(--champagne); color: var(--midnight); }
+
+/* tipografia: 88 / 64 / 36 / 30 / 24 */
+.eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #8A6D2C; }
+.escuro .eyebrow { color: var(--champagne); }
+.champ .eyebrow { color: var(--midnight); }
+.titulo { font-family: 'Fraunces', Georgia, serif; font-size: 64px; font-weight: 500; line-height: 1.08; letter-spacing: -0.015em; margin-top: 20px; }
+.destaque { font-family: 'Fraunces', Georgia, serif; font-size: 88px; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
+.ouro { color: var(--champagne); }
+.ouro-esc { color: #8A6D2C; }
+.texto { font-size: 30px; font-weight: 500; line-height: 1.45; }
+.suave { color: var(--texto-escuro); }
+.escuro .suave { color: var(--texto-claro); }
+.peq { font-size: 24px; font-weight: 500; line-height: 1.4; }
+.bloco { font-size: 36px; font-weight: 700; line-height: 1.15; }
+.num { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 500; letter-spacing: 0.08em; color: #8A6D2C; }
+.escuro .num { color: var(--champagne); }
+
+/* rodapé */
+.rodape { position: absolute; left: 128px; bottom: 64px; width: 1664px; height: 40px; display: flex; justify-content: space-between; align-items: center; }
+.rodape img { width: auto; height: 40px; }
+.pag { font-size: 24px; font-weight: 600; color: var(--texto-escuro); }
+.escuro .pag { color: var(--texto-claro); }
+.pag::after { content: counter(page, decimal-leading-zero); }
+
+/* arco: grafismo de 16 pontos */
+.arco { position: absolute; right: -40px; top: -60px; width: 1020px; height: 510px; }
+.arco-baixo { position: absolute; left: 900px; top: 640px; width: 1020px; height: 510px; }
+
+/* capa */
+section.capa { padding: 120px 120px 104px; }
+.capa .titulo-capa { margin-top: auto; width: 1180px; }
+.capa .sub { margin-top: 32px; width: 900px; }
+.capa .logo-capa { margin-top: auto; width: auto; height: 84px; align-self: flex-start; }
+
+/* duas colunas */
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; margin-top: auto; margin-bottom: auto; align-items: center; }
+.lista-sig { display: flex; flex-direction: column; }
+.sig { padding: 26px 0; border-top: 2px solid var(--linha); display: flex; flex-direction: column; gap: 6px; }
+.escuro .sig { border-top: 2px solid var(--linha-escura); }
+
+/* cartões */
+.grade3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: auto; margin-bottom: auto; }
+.cartao { background: #FFFDF9; border: 1px solid var(--linha); border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+.cartao .peq { color: var(--texto-escuro); }
+.cartao .marca { width: 18px; height: 18px; border-radius: 9px; background: var(--champagne); }
+
+/* etapas */
+.etapas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: auto; margin-bottom: auto; }
+.etapa { border-top: 4px solid var(--slate); padding-top: 28px; display: flex; flex-direction: column; gap: 12px; }
+.etapa.ouro-top { border-top: 4px solid var(--champagne); }
+.etapa .grande { font-family: 'Fraunces', Georgia, serif; font-size: 64px; font-weight: 500; line-height: 1; color: var(--slate); }
+.etapa.ouro-top .grande { color: #8A6D2C; }
+.etapa .bloco { font-size: 30px; }
+.etapa .peq { color: var(--texto-escuro); }
+
+/* passos no escuro */
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: auto; margin-bottom: auto; }
+.passos.quatro { grid-template-columns: repeat(4, 1fr); }
+.passo { background: var(--slate-2); border: 1px solid var(--linha-escura); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 14px; }
+.passo .peq { color: var(--texto-claro); }
+
+/* números grandes */
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: auto; margin-bottom: auto; }
+.numero { border-top: 2px solid var(--midnight); padding-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+.numero .valor { font-family: 'Fraunces', Georgia, serif; font-size: 88px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; }
+
+/* planos */
+.plano { background: #FFFDF9; border: 1px solid var(--linha); border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.plano.forte { background: var(--midnight); color: var(--marfim); border: 1px solid var(--midnight); }
+.plano .preco { font-family: 'Fraunces', Georgia, serif; font-size: 64px; font-weight: 500; line-height: 1.05; }
+.plano .preco span { font-size: 30px; font-weight: 600; }
+.plano .peq { color: var(--texto-escuro); }
+.plano.forte .peq { color: var(--texto-claro); }
+.plano.forte .num { color: var(--champagne); }
+.selo { font-size: 24px; font-weight: 700; background: var(--champagne); color: var(--midnight); padding: 6px 16px; border-radius: 999px; align-self: flex-start; }
+
+/* tabela de planos */
+.tabela { font-size: 26px; color: var(--midnight); margin-top: auto; margin-bottom: auto; width: 1664px; }
+
+/* fechamento */
+.contatos { display: flex; flex-direction: column; gap: 12px; margin-top: 48px; }
+.contatos .texto { font-weight: 600; }
+
+/* movimento: chegada suave */
+@keyframes sobe { from { opacity: 0; transform: translateY(24px); } }
+.sobe { animation: sobe 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes acende { from { opacity: 0; } }
+.acende { animation: acende 900ms ease both; animation-delay: 200ms; }
+
+</style>
+</head>
+<body>
+<main id="palco" aria-label="Apresentação comercial GestOdonto">
+<section data-i="0" style="counter-reset:page 0" id="capa" class="capa escuro" data-transition="fade">
+<svg class="arco acende" width="1020" height="510" viewBox="0 0 680 340" aria-label="Grafismo do Arco: dezesseis pontos em arcada, um em champagne"><g fill="#1A3A5C"><circle cx="60" cy="300" r="9"/><circle cx="72" cy="240" r="9"/><circle cx="94" cy="184" r="9"/><circle cx="126" cy="134" r="9"/><circle cx="166" cy="92" r="9"/><circle cx="212" cy="60" r="9"/><circle cx="262" cy="38" r="9"/><circle cx="314" cy="27" r="9"/><circle cx="366" cy="27" r="9"/><circle cx="418" cy="38" r="9"/><circle cx="514" cy="92" r="9"/><circle cx="554" cy="134" r="9"/><circle cx="586" cy="184" r="9"/><circle cx="608" cy="240" r="9"/><circle cx="620" cy="300" r="9"/></g><circle cx="468" cy="60" r="13" fill="#C9A961"/></svg>
+<p class="eyebrow sobe">Apresentação comercial · 2027</p>
+<h1 class="destaque titulo-capa sobe" style="--i:1">Agenda cheia. Prontuário em dia. <span class="ouro">Financeiro no controle.</span></h1>
+<p class="texto sub suave sobe" style="--i:2">A gestão da clínica odontológica num sistema só, sem planilha paralela.</p>
+<img class="logo-capa sobe" style="--i:3" src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto">
+<aside>Abertura. A GestOdonto junta agenda, pacientes, prontuário, financeiro e WhatsApp para que o tempo da clínica vá para a cadeira, não para a planilha.</aside>
+</section>
+
+<section data-i="1" style="counter-reset:page 1" id="rotina">
+<p class="eyebrow">O problema</p>
+<div class="duas">
+<div style="display:flex;flex-direction:column;gap:32px">
+<h2 class="destaque sobe">A rotina da clínica vive em <span class="ouro-esc">cinco lugares.</span></h2>
+<p class="texto suave sobe" style="--i:1">E a equipe passa o dia procurando o que já foi agendado, atendido, cobrado e registrado.</p>
+</div>
+<div class="lista-sig">
+<div class="sig sobe" style="--i:2"><p class="bloco">Agenda no caderno ou no Google</p><p class="peq suave">Confirmação feita uma a uma, na mão.</p></div>
+<div class="sig sobe" style="--i:3"><p class="bloco">WhatsApp no celular da recepção</p><p class="peq suave">Histórico do paciente espalhado em conversas.</p></div>
+<div class="sig sobe" style="--i:4"><p class="bloco">Prontuário em papel ou PDF solto</p><p class="peq suave">Difícil achar, fácil perder.</p></div>
+<div class="sig sobe" style="--i:5"><p class="bloco">Financeiro na planilha paralela</p><p class="peq suave">Convênio, comissão e inadimplência no olho.</p></div>
+</div>
+</div>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag"></div></div>
+</section>
+
+<section data-i="2" style="counter-reset:page 2" id="faltas" class="champ">
+<p class="eyebrow">O custo invisível</p>
+<h2 class="destaque sobe" style="margin-top:auto;width:1400px">Cada falta é uma cadeira vazia que a clínica já pagou.</h2>
+<p class="texto sobe" style="--i:1;margin-top:36px;margin-bottom:auto;width:1100px">No setor, de 15% a 30% das consultas marcadas não acontecem. Dentista, equipe, aluguel e equipamento custam o mesmo com ou sem paciente na cadeira.</p>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag" style="color:#0A2540"></div></div>
+<aside>Faixa de 15% a 30% de faltas citada na calculadora de ROI do site da GestOdonto.</aside>
+</section>
+
+<section data-i="3" style="counter-reset:page 3" id="solucao" class="escuro">
+<svg class="arco-baixo acende" width="1020" height="510" viewBox="0 0 680 340" aria-label="Grafismo do Arco"><g fill="#1A3A5C"><circle cx="60" cy="300" r="9"/><circle cx="72" cy="240" r="9"/><circle cx="94" cy="184" r="9"/><circle cx="126" cy="134" r="9"/><circle cx="212" cy="60" r="9"/><circle cx="262" cy="38" r="9"/><circle cx="314" cy="27" r="9"/><circle cx="366" cy="27" r="9"/><circle cx="418" cy="38" r="9"/><circle cx="468" cy="60" r="9"/><circle cx="514" cy="92" r="9"/><circle cx="554" cy="134" r="9"/><circle cx="586" cy="184" r="9"/><circle cx="608" cy="240" r="9"/><circle cx="620" cy="300" r="9"/></g><circle cx="166" cy="92" r="13" fill="#C9A961"/></svg>
+<p class="eyebrow">A GestOdonto</p>
+<h2 class="destaque sobe" style="margin-top:auto;width:1300px">Um sistema só, do agendamento à cobrança.</h2>
+<p class="texto suave sobe" style="--i:1;margin-top:36px;margin-bottom:auto;width:1000px">Agenda, pacientes, prontuário com odontograma, financeiro e WhatsApp conectados. Roda no navegador, no computador e no celular, sem instalar nada.</p>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto"><div class="pag"></div></div>
+</section>
+
+<section data-i="4" style="counter-reset:page 4" id="modulos">
+<p class="eyebrow">O que tem dentro</p>
+<h2 class="titulo">Seis frentes da clínica no mesmo lugar</h2>
+<div class="grade3">
+<div class="cartao sobe"><div class="marca"></div><h3 class="bloco">Agenda</h3><p class="peq">Dia, semana e lista, filtro por profissional, resumo diário e horários de atendimento.</p></div>
+<div class="cartao sobe" style="--i:1"><div class="marca"></div><h3 class="bloco">Pacientes</h3><p class="peq">Linha do tempo, documentos, consultas, orçamentos, anamneses e tarefas.</p></div>
+<div class="cartao sobe" style="--i:2"><div class="marca"></div><h3 class="bloco">Prontuário e odontograma</h3><p class="peq">Evoluções assinadas, atestados, receitas e PDF, ligados ao odontograma.</p></div>
+<div class="cartao sobe" style="--i:3"><div class="marca"></div><h3 class="bloco">Financeiro</h3><p class="peq">Contas a pagar e receber, convênios, comissões e relatórios.</p></div>
+<div class="cartao sobe" style="--i:4"><div class="marca"></div><h3 class="bloco">WhatsApp</h3><p class="peq">Lembretes, confirmações e histórico de mensagens de cada paciente.</p></div>
+<div class="cartao sobe" style="--i:5"><div class="marca"></div><h3 class="bloco">IA assistiva</h3><p class="peq">Ajuda a escrever o prontuário. Não diagnostica nem prescreve: o dentista revisa.</p></div>
+</div>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag"></div></div>
+<aside>A IA assistiva depende do plano: 40, 500 ou 1.500 usos por mês.</aside>
+</section>
+
+<section data-i="5" style="counter-reset:page 5" id="dia" class="areia">
+<p class="eyebrow">Um dia com a GestOdonto</p>
+<h2 class="titulo">Da véspera ao recebimento, sem trocar de tela</h2>
+<div class="etapas">
+<div class="etapa sobe"><p class="grande">01</p><h3 class="bloco">Lembrete</h3><p class="peq">Na véspera, o paciente recebe a mensagem no WhatsApp.</p></div>
+<div class="etapa sobe" style="--i:1"><p class="grande">02</p><h3 class="bloco">Confirmação</h3><p class="peq">Ele responde e a agenda já mostra quem vem.</p></div>
+<div class="etapa sobe" style="--i:2"><p class="grande">03</p><h3 class="bloco">Atendimento</h3><p class="peq">O histórico e o odontograma abrem com um clique.</p></div>
+<div class="etapa sobe" style="--i:3"><p class="grande">04</p><h3 class="bloco">Prontuário</h3><p class="peq">Evolução assinada, receita e atestado na hora.</p></div>
+<div class="etapa ouro-top sobe" style="--i:4"><p class="grande">05</p><h3 class="bloco">Cobrança</h3><p class="peq">O valor cai no financeiro, com convênio e comissão.</p></div>
+</div>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag"></div></div>
+</section>
+
+<section data-i="6" style="counter-reset:page 6" id="seguranca">
+<p class="eyebrow">Segurança e LGPD</p>
+<div class="duas">
+<div style="display:flex;flex-direction:column;gap:32px">
+<h2 class="destaque sobe">Dado de paciente tratado como <span class="ouro-esc">dado de saúde.</span></h2>
+<p class="texto suave sobe" style="--i:1">Cada clínica vê só o que é dela, cada pessoa vê só o que a função permite, e tudo fica registrado.</p>
+</div>
+<div class="lista-sig">
+<div class="sig sobe" style="--i:2"><p class="bloco">Permissões por função</p><p class="peq suave">Recepção, financeiro e dentista com acessos diferentes.</p></div>
+<div class="sig sobe" style="--i:3"><p class="bloco">Auditoria</p><p class="peq suave">Quem fez o quê e quando, em cada registro.</p></div>
+<div class="sig sobe" style="--i:4"><p class="bloco">Isolamento e backups</p><p class="peq suave">Dados separados por clínica, com cópias de segurança.</p></div>
+<div class="sig sobe" style="--i:5"><p class="bloco">LGPD com contrato</p><p class="peq suave">Acordo de tratamento de dados (DPA) e exportação quando quiser.</p></div>
+</div>
+</div>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag"></div></div>
+</section>
+
+<section data-i="7" style="counter-reset:page 7" id="implantacao" class="escuro">
+<p class="eyebrow">Implantação</p>
+<h2 class="titulo">Operando em três passos, com a gente do lado</h2>
+<div class="passos">
+<div class="passo sobe"><p class="num">PASSO 1</p><h3 class="bloco">Escolha o plano</h3><p class="peq">Comece pelo teste grátis de 7 dias, sem cartão. Escolha o plano quando a equipe já estiver usando.</p></div>
+<div class="passo sobe" style="--i:1"><p class="num">PASSO 2</p><h3 class="bloco">Configure a clínica</h3><p class="peq">Profissionais, horários, convênios e permissões. O suporte importa a sua planilha e confere com você.</p></div>
+<div class="passo sobe" style="--i:2"><p class="num">PASSO 3</p><h3 class="bloco">Opere</h3><p class="peq">A recepção agenda e confirma, o dentista registra, o financeiro fecha o dia. Tudo no mesmo sistema.</p></div>
+</div>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto"><div class="pag"></div></div>
+<aside>A migração de planilhas é feita pelo suporte, com validação antes de virar a chave.</aside>
+</section>
+
+<section data-i="8" style="counter-reset:page 8" id="roi">
+<p class="eyebrow">Retorno</p>
+<h2 class="titulo">Quanto a clínica recupera reduzindo faltas</h2>
+<div class="numeros">
+<div class="numero sobe"><p class="valor">R$ 8.660</p><p class="bloco" style="font-size:30px">perdidos por mês com faltas</p><p class="peq suave">Exemplo: 40 consultas por semana, ticket de R$ 250 e 20% de faltas.</p></div>
+<div class="numero sobe" style="--i:1"><p class="valor">5 pts</p><p class="bloco" style="font-size:30px">a menos na taxa de falta</p><p class="peq suave">Redução conservadora com lembrete e confirmação pelo WhatsApp.</p></div>
+<div class="numero sobe" style="--i:2;border-top:2px solid #C9A961"><p class="valor ouro-esc">R$ 2.165</p><p class="bloco" style="font-size:30px">recuperados por mês</p><p class="peq suave">Cerca de 8,7 consultas a mais por mês na cadeira.</p></div>
+</div>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag"></div></div>
+<aside>Números do exemplo da calculadora de faltas do site gestodonto.com.br. Na reunião, refaça a conta com consultas por semana, ticket médio e taxa de falta da clínica do prospect.</aside>
+</section>
+
+<section data-i="9" style="counter-reset:page 9" id="conta" class="areia">
+<p class="eyebrow">Como chegamos nesses números</p>
+<h2 class="titulo">A conta, passo a passo</h2>
+<div class="duas" style="align-items:start;gap:80px">
+<div class="lista-sig">
+<p class="num" style="margin-bottom:16px">PREMISSAS DO EXEMPLO</p>
+<div class="sig sobe"><p class="bloco">40 consultas por semana</p><p class="peq suave">× 4,33 semanas = 173 consultas no mês</p></div>
+<div class="sig sobe" style="--i:1"><p class="bloco">Ticket médio de R$ 250</p><p class="peq suave">Valor médio de cada consulta</p></div>
+<div class="sig sobe" style="--i:2"><p class="bloco">20% de faltas</p><p class="peq suave">Dentro da faixa de 15% a 30% do setor</p></div>
+</div>
+<div class="lista-sig">
+<p class="num" style="margin-bottom:16px">O CÁLCULO</p>
+<div class="sig sobe" style="--i:3"><p class="bloco">173 × 20% = 34,6 faltas</p><p class="peq suave">× R$ 250 = <b>R$ 8.660 perdidos por mês</b></p></div>
+<div class="sig sobe" style="--i:4"><p class="bloco">173 × 5% = 8,7 consultas</p><p class="peq suave">Redução conservadora de 5 pontos com lembrete e confirmação</p></div>
+<div class="sig sobe" style="--i:5;border-top:2px solid #C9A961"><p class="bloco ouro-esc">8,7 × R$ 250 = R$ 2.165</p><p class="peq suave">Recuperados por mês, ou cerca de R$ 26 mil por ano</p></div>
+</div>
+</div>
+<p class="peq suave sobe" style="--i:6;margin-bottom:8px">Simulação com dados de exemplo, não é resultado de cliente. Na conversa, refazemos a conta com a agenda, o ticket e as faltas da sua clínica.</p>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag"></div></div>
+<aside>Premissas reconstruídas a partir do exemplo da calculadora de faltas do site gestodonto.com.br. Substituir pelos números do prospect na reunião.</aside>
+</section>
+
+<section data-i="10" style="counter-reset:page 10" id="para-quem" class="areia">
+<p class="eyebrow">Para quem</p>
+<h2 class="titulo">Do consultório solo à clínica com equipe</h2>
+<div class="grade3">
+<div class="cartao sobe"><p class="num">1 DENTISTA</p><h3 class="bloco">Consultório solo</h3><p class="peq">Quem atende e administra ao mesmo tempo e precisa de agenda confirmada e prontuário em dia.</p></div>
+<div class="cartao sobe" style="--i:1"><p class="num">ATÉ 3 DENTISTAS</p><h3 class="bloco">Clínica em crescimento</h3><p class="peq">Convênios, comissões e automações começam a pesar. Hora de sair da planilha.</p></div>
+<div class="cartao sobe" style="--i:2"><p class="num">ATÉ 8 DENTISTAS</p><h3 class="bloco">Clínica com equipe</h3><p class="peq">Gestão de orçamentos, dinheiro em risco e suporte prioritário para uma operação maior.</p></div>
+</div>
+<p class="peq suave sobe" style="--i:3">Recepção e financeiro entram com usuários ilimitados em todos os planos.</p>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag"></div></div>
+</section>
+
+<section data-i="11" style="counter-reset:page 11" id="planos">
+<p class="eyebrow">Investimento</p>
+<h2 class="titulo">Três planos, mensal ou anual</h2>
+<div class="grade3">
+<div class="plano sobe"><p class="num">ESSENCIAL</p><p class="preco">[R$ __]<span>/mês</span></p><p class="peq">1 dentista incluso, extra a R$ 59. Agenda, pacientes, prontuário, financeiro e 400 mensagens de WhatsApp por mês.</p></div>
+<div class="plano forte sobe" style="--i:1"><p class="selo">Mais escolhido</p><p class="num">PROFISSIONAL</p><p class="preco">[R$ __]<span>/mês</span></p><p class="peq">3 dentistas, extra a R$ 49. Soma convênios, comissões, automações, chat da equipe e 1.500 mensagens.</p></div>
+<div class="plano sobe" style="--i:2"><p class="num">CLÍNICA</p><p class="preco">[R$ __]<span>/mês</span></p><p class="peq">8 dentistas, extra a R$ 39. Soma dinheiro em risco, funil de orçamentos, importação assistida e suporte prioritário.</p></div>
+</div>
+<p class="peq suave sobe" style="--i:3">No anual, 2 meses grátis.</p>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag"></div></div>
+<aside>Preencher os preços base com a tabela oficial: no site eles carregam dinamicamente e não puderam ser lidos. O selo “Mais escolhido” é uma sugestão de ancoragem; tirar se não fizer sentido.</aside>
+</section>
+
+<section data-i="12" style="counter-reset:page 12" id="condicoes" class="areia">
+<p class="eyebrow">Condições</p>
+<div class="duas">
+<div style="display:flex;flex-direction:column;gap:32px">
+<h2 class="destaque sobe">Risco zero para <span class="ouro-esc">começar.</span></h2>
+<p class="texto suave sobe" style="--i:1">Sem taxa de adesão, sem fidelidade e sem multa de cancelamento.</p>
+</div>
+<div class="lista-sig">
+<div class="sig sobe" style="--i:2"><p class="bloco">7 dias grátis, sem cartão</p><p class="peq suave">A equipe testa com a agenda de verdade.</p></div>
+<div class="sig sobe" style="--i:3"><p class="bloco">Pix, boleto ou cartão</p><p class="peq suave">Pagamento em checkout seguro.</p></div>
+<div class="sig sobe" style="--i:4"><p class="bloco">Cancele quando quiser</p><p class="peq suave">O acesso vale até o fim do período pago.</p></div>
+<div class="sig sobe" style="--i:5"><p class="bloco">Seus dados nunca somem</p><p class="peq suave">Com pagamento atrasado, o sistema fica só em leitura.</p></div>
+</div>
+</div>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-dark.svg" alt="GestOdonto"><div class="pag"></div></div>
+</section>
+
+<section data-i="13" style="counter-reset:page 13" id="comecar" class="escuro">
+<p class="eyebrow">Próximo passo</p>
+<h2 class="titulo">Como começamos juntos</h2>
+<div class="passos quatro">
+<div class="passo sobe"><p class="num">01</p><h3 class="bloco">Conversa</h3><p class="peq">Entendemos a rotina, o número de dentistas e o sistema de hoje.</p></div>
+<div class="passo sobe" style="--i:1"><p class="num">02</p><h3 class="bloco">Conta de faltas</h3><p class="peq">Calculamos quanto a sua clínica perde e pode recuperar.</p></div>
+<div class="passo sobe" style="--i:2"><p class="num">03</p><h3 class="bloco">Teste de 7 dias</h3><p class="peq">Primeira agenda montada e primeiro lembrete enviado em até 48h.</p></div>
+<div class="passo sobe" style="--i:3"><p class="num">04</p><h3 class="bloco">Virada</h3><p class="peq">Escolha do plano e importação da planilha pelo suporte.</p></div>
+</div>
+<div class="rodape"><img src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto"><div class="pag"></div></div>
+</section>
+
+<section data-i="14" style="counter-reset:page 14" id="fechamento" class="capa escuro">
+<svg class="arco acende" width="1020" height="510" viewBox="0 0 680 340" aria-label="Grafismo do Arco"><g fill="#1A3A5C"><circle cx="60" cy="300" r="9"/><circle cx="72" cy="240" r="9"/><circle cx="94" cy="184" r="9"/><circle cx="126" cy="134" r="9"/><circle cx="166" cy="92" r="9"/><circle cx="212" cy="60" r="9"/><circle cx="262" cy="38" r="9"/><circle cx="314" cy="27" r="9"/><circle cx="366" cy="27" r="9"/><circle cx="418" cy="38" r="9"/><circle cx="468" cy="60" r="9"/><circle cx="514" cy="92" r="9"/><circle cx="554" cy="134" r="9"/><circle cx="586" cy="184" r="9"/><circle cx="608" cy="240" r="9"/></g><circle cx="620" cy="300" r="13" fill="#C9A961"/></svg>
+<p class="eyebrow">Vamos conversar?</p>
+<h2 class="destaque titulo-capa sobe">Obrigado pelo seu tempo. <span class="ouro">Vamos encher a sua agenda?</span></h2>
+<div class="contatos sobe" style="--i:1">
+<p class="texto">WhatsApp +55 (62) 99641-0568</p>
+<p class="texto">Instagram @gestodonto.com.br</p>
+<p class="texto">gestodonto.com.br · suporte@gestodonto.com.br</p>
+</div>
+<img class="logo-capa sobe" style="--i:2" src="/brand/gestodonto-horizontal-light.svg" alt="GestOdonto">
+</section>
+
+</main>
+<nav class="ctrl" aria-label="Navegação dos slides">
+<button id="ant" aria-label="Slide anterior">&#8592;</button>
+<span id="cont">01 / 15</span>
+<button id="prox" aria-label="Próximo slide">&#8594;</button>
+<button id="tela" aria-label="Tela cheia">&#x26F6;</button>
+</nav>
+<script>
+(function(){
+  var palco=document.getElementById('palco');
+  var s=[].slice.call(palco.querySelectorAll(':scope > section'));
+  var n=s.length,i=0;
+  function pad(x){return (x<10?'0':'')+x}
+  function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);palco.style.transform='translate(-50%,-50%) scale('+k+')'}
+  function ir(j,semHash){
+    j=Math.max(0,Math.min(n-1,j));
+    s[i].classList.remove('ativo');i=j;s[i].classList.add('ativo');
+    document.getElementById('cont').textContent=pad(i+1)+' / '+pad(n);
+    if(!semHash)history.replaceState(null,'','#'+(i+1));
+  }
+  var h=parseInt(location.hash.slice(1),10);
+  s[0].classList.add('ativo');ir(isNaN(h)?0:h-1,true);
+  fit();addEventListener('resize',fit);
+  document.getElementById('ant').onclick=function(){ir(i-1)};
+  document.getElementById('prox').onclick=function(){ir(i+1)};
+  document.getElementById('tela').onclick=function(){
+    if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  };
+  addEventListener('keydown',function(e){
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();ir(i+1)}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();ir(i-1)}
+    else if(e.key==='Home')ir(0);else if(e.key==='End')ir(n-1);
+    else if(e.key==='f'||e.key==='F')document.getElementById('tela').click();
+  });
+  palco.addEventListener('click',function(e){
+    if(e.target.closest('a'))return;
+    var r=palco.getBoundingClientRect();ir(e.clientX<r.left+r.width*0.3?i-1:i+1);
+  });
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)ir(dx<0?i+1:i-1);x0=null},{passive:true});
+})();
+</script>
+</body>
+</html>
