@@ -1,4 +1,5 @@
 const { requireCronSecret, readManifest, writeManifest, metaFetch } = require('./_lib');
+const { runAgenda } = require('./_agenda');
 
 const IG_USER_ID = process.env.IG_USER_ID;
 const META_TOKEN = process.env.META_ACCESS_TOKEN;
@@ -65,7 +66,10 @@ module.exports = async (req, res) => {
 
   manifest.pending = stillPending;
   manifest.history = manifest.history.slice(0, 200);
-  await writeManifest(manifest);
 
-  res.status(200).json({ ok: true, checked: manifest.pending.length + published + errors, published, errors });
+  // Agenda fixa do Instagram (content/agenda-ig.json)
+  const ag = await runAgenda(manifest, now);
+  try { await writeManifest(manifest); } catch (e) { console.error('manifest não salvo:', e.message); }
+
+  res.status(200).json({ ok: true, checked: manifest.pending.length + published + errors, published, errors, agenda: ag });
 };
