@@ -2,7 +2,7 @@
 // ({ id, at, image } ou { id, at, video }), com os arquivos servidos pelo próprio site.
 // O cron publica cada story na hora marcada (media_type STORIES da Graph API).
 // Stories não têm legenda, então o "já publicado" é checado pelos stories ativos da conta:
-// uma entrada conta como publicada se há um story ativo criado entre o horário dela e o da próxima.
+// cada entrada vencida é casada, em ordem, com um story ativo criado depois do horário dela.
 // Só entram entradas das últimas 20 h (story some em 24 h; depois disso não republica nada).
 const { metaFetch } = require('./_lib');
 
@@ -26,7 +26,17 @@ async function storiesAtivos() {
   return (d.data || []).map((m) => ts(m.timestamp)).filter((n) => !Number.isNaN(n));
 }
 
-const publicado = (l, ativos) => ativos.some((t) => t >= l.de && t < l.ate);
+// Casa cada entrada (em ordem) com o story ativo mais antigo ainda não usado criado depois do horário dela.
+// Assim uma leva atrasada (várias entradas já vencidas) não é confundida com uma entrada só.
+function casar(lista, ativos) {
+  const livres = ativos.slice().sort((a, b) => a - b);
+  const feitos = new Set();
+  for (const l of lista) {
+    const i = livres.findIndex((t) => t >= l.de);
+    if (i >= 0) { feitos.add(l.s.id); livres.splice(i, 1); }
+  }
+  return feitos;
+}
 
 async function containerStatus(id) {
   const d = await metaFetch(`/${id}?fields=status_code&access_token=${encodeURIComponent(META_TOKEN)}`);
@@ -39,9 +49,21 @@ async function runStories(manifest, now = Date.now()) {
   if (!due.length) return { published: 0, errors: 0 };
   let ativos;
   try { ativos = await storiesAtivos(); } catch (e) { return { published: 0, errors: 1, error: e.message }; }
-  const pend = due.filter((l) => !publicado(l, ativos));
-  if (!pend.length) return { published: 0, errors: 0 };
-  const story = pend[0].s;
+  const feitos = casar(due, ativos);
+  const pend = due.filter((l) => !feitos.has(l.s.id));
+  let published = 0;
+  let errors = 0;
+  let lastError = null;
+  // Imagem é rápida: publica até 12 por execução (cobre uma leva atrasada de uma vez).
+  for (const l of pend.slice(0, 12)) {
+    const r = await publicarUm(st, l.s, now);
+    published += r.published; errors += r.errors; if (r.error) lastError = r.error;
+    if (r.errors || (!r.published && l.s.video)) break; // vídeo ainda processando ou erro: tenta no próximo tick
+  }
+  return { published, errors, error: lastError };
+}
+
+async function publicarUm(st, story, now) {
   const s = st[story.id] || (st[story.id] = { attempts: 0 });
   try {
     if (!s.containerId || s.status === 'expired') {
@@ -76,10 +98,12 @@ async function statusStories(manifest, now = Date.now()) {
   const st = manifest.stories || {};
   let ativos = [];
   try { ativos = await storiesAtivos(); } catch (e) { /* conexão aparece no status geral */ }
-  return limites().map((l) => {
+  const lim = limites();
+  const feitos = casar(lim.filter((l) => l.de <= now), ativos);
+  return lim.map((l) => {
     let status = 'agendado';
     if (l.de <= now) {
-      if (publicado(l, ativos)) status = 'publicado';
+      if (feitos.has(l.s.id)) status = 'publicado';
       else if (l.de <= now - JANELA) status = (st[l.s.id] && st[l.s.id].status === 'published') ? 'publicado (expirou)' : 'perdido';
       else status = (st[l.s.id] && st[l.s.id].status === 'published') ? 'publicado' : ((st[l.s.id] && st[l.s.id].status) || 'pendente');
     }

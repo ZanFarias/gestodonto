@@ -6,6 +6,8 @@ Uso (na raiz do repo):  python3 scripts/stories/gerar.py [--todos]
   e que ainda não tem story, cria feed/AAAA-MM/stories/<id>.jpg (1080x1920)
   a partir da 1ª tela do post (ou da capa do Reels) e adiciona a entrada em
   content/agenda-stories.json, 30 min depois do post.
+- Com --atrasados AAAA-MM-DDTHH:MM-03:00, cria stories "Já viu no feed?" para os posts
+  que já saíram sem story, agendados a partir desse horário (1 min entre cada).
 - Stories feitos à mão também podem ser adicionados direto no JSON
   ({"id", "at", "image"} ou {"id", "at", "video"}).
 Precisa do Google Chrome instalado (render headless) e do Pillow.
@@ -48,6 +50,9 @@ def render(src_img, out_jpg, tag, titulo, cta):
 
 def main():
     todos = '--todos' in sys.argv
+    atras = None
+    if '--atrasados' in sys.argv:
+        atras = datetime.fromisoformat(sys.argv[sys.argv.index('--atrasados') + 1])
     agenda = json.load(open(os.path.join(ROOT, 'content', 'agenda-ig.json'), encoding='utf-8'))
     sp = os.path.join(ROOT, 'content', 'agenda-stories.json')
     stories = json.load(open(sp, encoding='utf-8')) if os.path.exists(sp) else []
@@ -55,19 +60,25 @@ def main():
     now = datetime.now(timezone.utc)
     for p in agenda:
         at = datetime.fromisoformat(p['at'])
-        if p['id'] in ja or (not todos and at <= now):
+        passado = at <= now
+        if p['id'] in ja or (passado and not todos and not atras) or (atras and not passado):
             continue
         video = bool(p.get('video'))
         src = p['cover'] if video else p['images'][0]
         mes = at.strftime('%Y-%m')
         rel = f'/feed/{mes}/stories/{p["id"]}.jpg'
         os.makedirs(os.path.join(ROOT, 'feed', mes, 'stories'), exist_ok=True)
+        if atras:
+            tag, tit = ('Reels no perfil', 'Já viu <em>esse Reels</em>?') if video else ('No feed', 'Já viu <em>esse post</em>?')
+            quando = atras
+            atras = atras + timedelta(minutes=1)
+        else:
+            tag, tit = ('Reels novo', 'Reels novo <em>no ar</em>.') if video else ('Novo no feed', 'Acabou de sair <em>no feed</em>.')
+            quando = at + OFFSET
         render(os.path.join(ROOT, src.lstrip('/')), os.path.join(ROOT, rel.lstrip('/')),
-               'Reels novo' if video else 'Novo no feed',
-               'Acabou de sair <em>no feed</em>.' if not video else 'Reels novo <em>no ar</em>.',
-               'Toque em <b>@gestodonto.com.br</b> e veja completo')
+               tag, tit, 'Toque em <b>@gestodonto.com.br</b> e veja completo')
         stories.append({'id': f'story-{p["id"]}', 'de': p['id'],
-                        'at': (at + OFFSET).isoformat(), 'image': rel})
+                        'at': quando.isoformat(), 'image': rel})
         print('story gerado:', rel)
     stories.sort(key=lambda s: s['at'])
     json.dump(stories, open(sp, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
