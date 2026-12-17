@@ -8,13 +8,14 @@
     },
     "api/cron-publish.js": {
       "maxDuration": 300,
-      "includeFiles": "content/agenda-ig.json"
+      "includeFiles": "content/*.json"
     },
     "api/strategic-content.js": {
       "includeFiles": "api/_strategic-content.html"
     },
     "api/agenda-status.js": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "includeFiles": "content/*.json"
     }
   },
   "routes": [
