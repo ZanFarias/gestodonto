@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+body{--mid:#0A2540;--ivory:#FAF8F3;--champ:#C9A961;--ceu:#8FB6DC;position:relative;font-family:Inter,sans-serif}
+body.dark{background:var(--mid);color:var(--ivory)}
+body.light{background:var(--ivory);color:var(--mid)}
+.k{position:absolute;left:96px;top:250px;font:500 30px/1 "JetBrains Mono",monospace;letter-spacing:.02em;display:flex;align-items:center;gap:18px}
+.k i{width:16px;height:16px;border-radius:50%;background:var(--champ);display:block}
+.h{position:absolute;left:96px;right:96px;top:310px;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:84px;line-height:1.02;letter-spacing:-.01em;font-variation-settings:"opsz" 96}
+.h em{color:var(--champ);font-style:italic}
+.card{position:absolute;left:150px;top:520px;width:780px;height:975px;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(6,26,48,.45),0 0 0 2px rgba(201,169,97,.55)}
+body.light .card{box-shadow:0 40px 90px rgba(10,37,64,.25),0 0 0 2px rgba(201,169,97,.7)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.cta{position:absolute;left:96px;right:96px;top:1545px;text-align:center;font:500 36px/1.3 Inter,sans-serif}
+.cta b{font-weight:600;color:var(--champ)}
+.logo{position:absolute;left:50%;transform:translateX(-50%);top:1650px;height:52px}
+.dots{position:absolute;right:0;top:0;width:420px;height:420px}
+</style></head>
+<body class="{{TEMA}}">
+<svg class="dots" viewBox="0 0 420 420">{{DOTS}}</svg>
+<div class="k"><i></i>{{TAG}}</div>
+<div class="h">{{TITULO}}</div>
+<div class="card"><img src="{{IMG}}"></div>
+<div class="cta">{{CTA}}</div>
+<img class="logo" src="{{LOGO}}">
+</body></html>
