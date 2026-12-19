@@ -104,7 +104,7 @@ async function statusStories(manifest, now = Date.now()) {
     let status = 'agendado';
     if (l.de <= now) {
       if (feitos.has(l.s.id)) status = 'publicado';
-      else if (l.de <= now - JANELA) status = (st[l.s.id] && st[l.s.id].status === 'published') ? 'publicado (expirou)' : 'perdido';
+      else if (l.de <= now - JANELA) status = 'encerrado (24h)';
       else status = (st[l.s.id] && st[l.s.id].status === 'published') ? 'publicado' : ((st[l.s.id] && st[l.s.id].status) || 'pendente');
     }
     return { id: l.s.id, quando: l.s.at, formato: l.s.video ? 'video' : 'imagem', status, erro: (st[l.s.id] && st[l.s.id].error) || null };
