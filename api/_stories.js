@@ -99,7 +99,7 @@ async function statusStories(manifest, now = Date.now()) {
   let ativos = [];
   try { ativos = await storiesAtivos(); } catch (e) { /* conexão aparece no status geral */ }
   const lim = limites();
-  const feitos = casar(lim.filter((l) => l.de <= now), ativos);
+  const feitos = casar(lim.filter((l) => l.de <= now && l.de > now - JANELA), ativos);
   return lim.map((l) => {
     let status = 'agendado';
     if (l.de <= now) {
