@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Gera os stories "Novo no feed" de cada post da agenda do Instagram e agenda cada um.
+"""Gera os stories "Novo no feed" de cada post da agenda do Instagram e agenda cada um no mesmo horário do post.
 
 Uso (na raiz do repo):  python3 scripts/stories/gerar.py [--todos]
 - Para cada post de content/agenda-ig.json que ainda vai sair (ou todos, com --todos)
   e que ainda não tem story, cria feed/AAAA-MM/stories/<id>.jpg (1080x1920)
   a partir da 1ª tela do post (ou da capa do Reels) e adiciona a entrada em
-  content/agenda-stories.json, 30 min depois do post.
+  content/agenda-stories.json, no mesmo horário do post
+  (o cron publica o post e o story na mesma execução).
 - Com --atrasados AAAA-MM-DDTHH:MM-03:00, cria stories "Já viu no feed?" para os posts
   que já saíram sem story, agendados a partir desse horário (1 min entre cada).
 - Stories feitos à mão também podem ser adicionados direto no JSON
@@ -18,7 +19,7 @@ from PIL import Image, ImageStat
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 TPL = open(os.path.join(os.path.dirname(__file__), 'template.html'), encoding='utf-8').read()
-OFFSET = timedelta(minutes=30)
+OFFSET = timedelta(0)  # story sai na mesma execução que publica o post
 
 def dots(color):
     out = []
