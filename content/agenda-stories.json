@@ -64,5 +64,65 @@
     "de": "11-comece-2027",
     "at": "2026-12-19T20:00:00-03:00",
     "image": "/feed/2026-12/stories/11-comece-2027.jpg"
+  },
+  {
+    "id": "story-12-recesso",
+    "de": "12-recesso",
+    "at": "2026-12-23T12:00:00-03:00",
+    "image": "/feed/2026-12/stories/12-recesso.jpg"
+  },
+  {
+    "id": "story-13-mensagens-prontas",
+    "de": "13-mensagens-prontas",
+    "at": "2026-12-24T08:00:00-03:00",
+    "image": "/feed/2026-12/stories/13-mensagens-prontas.jpg"
+  },
+  {
+    "id": "story-14-indicadores",
+    "de": "14-indicadores",
+    "at": "2026-12-26T20:00:00-03:00",
+    "image": "/feed/2026-12/stories/14-indicadores.jpg"
+  },
+  {
+    "id": "story-15-inadimplencia",
+    "de": "15-inadimplencia",
+    "at": "2026-12-27T20:00:00-03:00",
+    "image": "/feed/2026-12/stories/15-inadimplencia.jpg"
+  },
+  {
+    "id": "story-16-anamnese-digital",
+    "de": "16-anamnese-digital",
+    "at": "2026-12-28T19:00:00-03:00",
+    "image": "/feed/2026-12/stories/16-anamnese-digital.jpg"
+  },
+  {
+    "id": "story-17-metas-2027",
+    "de": "17-metas-2027",
+    "at": "2026-12-29T19:00:00-03:00",
+    "image": "/feed/2026-12/stories/17-metas-2027.jpg"
+  },
+  {
+    "id": "story-18-dados-seguros",
+    "de": "18-dados-seguros",
+    "at": "2026-12-30T12:00:00-03:00",
+    "image": "/feed/2026-12/stories/18-dados-seguros.jpg"
+  },
+  {
+    "id": "story-19-primeira-consulta",
+    "de": "19-primeira-consulta",
+    "at": "2027-01-02T20:00:00-03:00",
+    "image": "/feed/2027-01/stories/19-primeira-consulta.jpg"
+  },
+  {
+    "id": "story-20-convenio-particular",
+    "de": "20-convenio-particular",
+    "at": "2027-01-03T20:00:00-03:00",
+    "image": "/feed/2027-01/stories/20-convenio-particular.jpg"
+  },
+  {
+    "id": "story-21-escolher-software",
+    "de": "21-escolher-software",
+    "at": "2027-01-04T19:00:00-03:00",
+    "image": "/feed/2027-01/stories/21-escolher-software.jpg"
   }
 ]
